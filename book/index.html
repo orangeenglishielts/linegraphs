@@ -609,6 +609,8 @@ body.printing{background:#fff}
 .cc-card .tk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green-ink);color:#fff;font-weight:800}
 .vtools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-6px 0 14px}
 .vspeed{display:flex;gap:6px;align-items:center}
+.vcycle{display:none;min-height:30px;padding:3px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+@media (max-width:819px){.vcycle{display:inline-flex;order:2;margin-left:auto;flex:none}.vtools{flex-wrap:nowrap!important;align-items:flex-start!important}.vtools .vsum{flex:1}}
 .vspeed .chip{min-height:30px;padding:3px 10px;font-size:12.5px}
 .vspeed .chip[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
 .vsum{flex:1 1 100%;font-size:14.5px}
@@ -2760,11 +2762,11 @@ const VSUM={
 let vspeed=S.get('vspeed',1);
 $$('.vid video').forEach(v=>{const src=(v.querySelector('source')||{}).src||v.currentSrc||'';const key=(src.split('/').pop()||'').replace(/\.mp4.*$/,'');const sum=VSUM[key];
   const box=document.createElement('div');box.className='vtools';
-  box.innerHTML=`<div class="vspeed" role="group" aria-label="Playback speed"><span class="small">Speed</span>${[1,1.25,1.5].map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===vspeed}">${r}×</button>`).join('')}</div>`+(sum?`<details class="vsum"><summary>In this video: 3 points</summary><ul>${sum.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'');
+  box.innerHTML=`<button type="button" class="chip vcycle" aria-label="Video speed: ${vspeed}× (tap to change)">Speed ${vspeed}×</button><div class="vspeed" role="group" aria-label="Playback speed"><span class="small">Speed</span>${[1,1.25,1.5].map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===vspeed}">${r}×</button>`).join('')}</div>`+(sum?`<details class="vsum"><summary>In this video: 3 points</summary><ul>${sum.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'');
   v.closest('.vid').after(box);
   const apply=()=>{try{v.defaultPlaybackRate=vspeed;v.playbackRate=vspeed}catch(e){}};apply();v.addEventListener('play',apply)});
-document.addEventListener('click',e=>{const b=e.target.closest('.vspeed [data-r]');if(!b)return;vspeed=+b.dataset.r;S.set('vspeed',vspeed);
-  $$('.vspeed [data-r]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===vspeed));$$('.vid video').forEach(v=>{try{v.defaultPlaybackRate=vspeed;v.playbackRate=vspeed}catch(err){}})});
+document.addEventListener('click',e=>{const c=e.target.closest('.vcycle'),b=e.target.closest('.vspeed [data-r]');if(!b&&!c)return;vspeed=c?({1:1.25,1.25:1.5}[vspeed]||1):+b.dataset.r;S.set('vspeed',vspeed);
+  $$('.vcycle').forEach(x=>{x.textContent='Speed '+vspeed+'×';x.setAttribute('aria-label','Video speed: '+vspeed+'× (tap to change)')});$$('.vspeed [data-r]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===vspeed));$$('.vid video').forEach(v=>{try{v.defaultPlaybackRate=vspeed;v.playbackRate=vspeed}catch(err){}})});
 
 /* writing: one part at a time, and an optional 5-minute timer */
 const STAGED=['c1-write','c5-write','c6-practice'];
