@@ -138,5 +138,21 @@ document.getElementById('ccn').addEventListener('click',function(){set('no');});
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"04123d0ed8c6454fad508cd4f80114e0"}'></script>
+<script>
+/* Instagram / Facebook in-app browser: a slim bar offering to open the sign-up page in the phone's own browser.
+   Kept small so the headline and sign-up form stay on screen. "Not now" (×) hides it for this visit. */
+(function(){try{
+  var ua=navigator.userAgent||'';var app=/Instagram/i.test(ua)?'Instagram':(/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)?'Facebook':'');
+  if(!app)return;try{if(sessionStorage.getItem('oe-iab-later'))return}catch(e){}
+  var ios=/iPhone|iPad|iPod/i.test(ua),url=location.href,bare=url.replace(/^https?:\/\//,'');
+  var openHref=ios?'x-safari-https://'+bare:'intent://'+bare.split('#')[0]+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+  var st=document.createElement('style');st.textContent='#iabtip{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:10px 8px 10px 14px;background:#FFF1E6;border:1.5px solid #F88B48;border-radius:12px;font:14.5px/1.35 Inter,system-ui,sans-serif;color:#292929}#iabtip span{flex:1}#iabtip a{flex:none;background:#F88B48;color:#fff;font-weight:700;padding:9px 12px;border-radius:9px;text-decoration:none;white-space:nowrap}#iabtip button{flex:none;width:36px;height:36px;border:0;background:none;font-size:20px;color:#292929}';
+  document.head.appendChild(st);
+  var b=document.createElement('div');b.id='iabtip';b.setAttribute('role','note');
+  b.innerHTML='<span><b>In '+app+'?</b> Sign up in your web browser instead.</span><a href="'+openHref+'">Open</a><button type="button" aria-label="Not now">×</button>';
+  b.querySelector('button').onclick=function(){b.remove();try{sessionStorage.setItem('oe-iab-later','1')}catch(e){}};
+  var m=document.querySelector('main');if(m)m.insertBefore(b,m.firstChild);else document.body.insertBefore(b,document.body.firstChild);
+}catch(e){}})();
+</script>
 </body>
 </html>
