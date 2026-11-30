@@ -239,6 +239,9 @@ body{background:var(--desk)}
 /* ---------- the book ---------- */
 .book-wrap{max-width:1240px;margin:0 auto;padding:6px max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
 .book{position:relative}
+/* While the book is still being built (slow phones), hold the space so the footer does not show first and then jump, and say what is happening */
+.book:empty{min-height:100vh}
+.book:empty::before{content:"Opening your book…";display:block;padding:72px 18px 0;text-align:center;font:600 16px/1.4 var(--ui);color:var(--soft)}
 .spread{display:none}
 .spread.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
 .page{position:relative;background:var(--page);padding:44px 46px 40px;min-height:640px;min-width:0}
@@ -606,6 +609,8 @@ body.printing{background:#fff}
 .cc-card .tk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green-ink);color:#fff;font-weight:800}
 .vtools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-6px 0 14px}
 .vspeed{display:flex;gap:6px;align-items:center}
+.vcycle{display:none;min-height:30px;padding:3px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+@media (max-width:819px){.vcycle{display:inline-flex;order:2;margin-left:auto;flex:none}.vtools{flex-wrap:nowrap!important;align-items:flex-start!important}.vtools .vsum{flex:1}}
 .vspeed .chip{min-height:30px;padding:3px 10px;font-size:12.5px}
 .vspeed .chip[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
 .vsum{flex:1 1 100%;font-size:14.5px}
@@ -733,6 +738,23 @@ body.printing{background:#fff}
    14 Ch6 Spread 2 Planning in two minutes · 15 Ch6 Spread 5 The 20-minute budget */
 window.VIDEO_LINKS=['videos/c1-meet-the-line-graph.mp4','videos/c1-read-the-axes.mp4','videos/c1-find-the-overall-trend.mp4','videos/c2-up-down-or-stable.mp4','videos/c2-choosing-the-precise-word.mp4','videos/c2-building-a-description.mp4','videos/c3-which-tense.mp4','videos/c3-prepositions-for-amounts.mp4','videos/c3-linking-two-trends.mp4','videos/c4-like-with-like.mp4','videos/c4-multiples-and-fractions.mp4','videos/c4-crossovers-and-turning-points.mp4','videos/c5-the-four-part-shape.mp4','videos/c5-writing-the-overview.mp4','videos/c6-planning-in-two-minutes.mp4','videos/c6-the-20-minute-budget.mp4'];
 </script>
+<style id="calm-phone">
+/* Calmer phone layout (28 Nov 2026): slim light recording bar, no speed/table/tap-hint extras, one label per page, contents as step names only. Computers unchanged. */
+@media (max-width:819px){
+ .oe-cq{background:#FBF7F0!important;color:#292929!important;border:1px solid #E6DCCB!important;box-shadow:0 4px 14px rgba(0,0,0,.08)!important;padding:8px 10px 8px 14px!important;border-radius:12px!important;font-size:13px!important;line-height:1.35!important;align-items:center!important;flex-wrap:nowrap!important}
+ .oe-cq p,.oe-cq p *{margin:0!important;color:#292929!important;opacity:1!important}.oe-cq p{flex:1}
+ .oe-cq button{padding:6px 12px!important;min-height:34px!important;font-size:13px!important;border-radius:999px!important}
+ .oe-cq button:not(.y){background:transparent!important;color:#292929!important;border:1px solid #CFC6B4!important}
+ .vspeed{display:none!important}
+ .vtools{margin-top:6px}
+ .legend-note{display:none!important}
+ details.chdata{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
+ .pghead .side{display:none!important}
+ .meta{display:none!important}
+ .contents small,.contents .ph{display:none!important}
+ .contents button{padding-top:12px!important;padding-bottom:12px!important}
+}
+</style>
 </head>
 <body>
 <a href="#book" class="sr-only">Skip to the book</a>
@@ -866,7 +888,7 @@ const illus=(d1,d2)=>`<svg class="illus" viewBox="0 0 400 150" aria-hidden="true
 
 const SPREADS=[
 /* 0 */ {id:'c1-open',ch:1,chLabel:P1,chTitle:CT1,title:'Chapter 1 opening',
- left:`<div class="opening"><div class="bignum">1</div><p class="chap">Chapter 1</p><h1>Understanding Line Graphs</h1><p class="lede">Before you can describe a graph well, you need to read it well. In this chapter I'll show you how examiners read a line graph, and you'll write your first introduction and overview.</p><h3>By the end of this chapter, you can</h3><ul class="clean"><li>read a line graph’s title, axes, ${T('units')} and ${T('legend')} accurately</li><li>select the key features worth reporting, and leave out the rest</li><li>find ${T('overall trend','the overall trend')} of each line</li><li>write an introduction and an overview for a two-line graph</li></ul><div class="oe-insight" style="margin-top:10px"><span class="lab">Your progress</span>Your answers, drafts and scores are saved in this browser on this device. Use the same device and browser each time, and use Copy or Download under each writing task to keep your own copy.</div>${illus('M20,112 L90,96 L160,74 L230,54 L300,34 L380,28','M20,36 L90,42 L160,54 L230,72 L300,88 L380,96')}</div>`,
+ left:`<div class="opening"><div class="bignum">1</div><p class="chap">Chapter 1</p><h1>Understanding Line Graphs</h1><p class="lede">Before you can describe a graph well, you need to read it well. In this chapter I'll show you how examiners read a line graph, and you'll write your first introduction and overview.</p><p style="margin:16px 0 8px"><button type="button" class="btn" data-go="c1-s1" data-side="right">Start with a quick challenge →</button></p><h3>By the end of this chapter, you can</h3><ul class="clean"><li>read a line graph’s title, axes, ${T('units')} and ${T('legend')} accurately</li><li>select the key features worth reporting, and leave out the rest</li><li>find ${T('overall trend','the overall trend')} of each line</li><li>write an introduction and an overview for a two-line graph</li></ul><div class="oe-insight" style="margin-top:10px"><span class="lab">Your progress</span>Your answers, drafts and scores are saved in this browser on this device. Use the same device and browser each time, and use Copy or Download under each writing task to keep your own copy.</div>${illus('M20,112 L90,96 L160,74 L230,54 L300,34 L380,28','M20,36 L90,42 L160,54 L230,72 L300,88 L380,96')}</div>`,
  right:`<div class="opening">${head('In this chapter','Contents')}<h2>Five steps, one skill each</h2>${contents([[1,1,'Meet the line graph','Start with a challenge','Discover'],[2,2,'Read the axes','Find the parts of a graph','Understand'],[3,3,'Identify the key features','Select what matters','Understand'],[4,4,'Spot the overall trend','Worked example and practice','Practise'],[5,5,'Chapter challenge','Write an introduction and overview','Apply'],['R',6,'Chapter review','Your results and your two drafts','Improve']])}<h3>How this book works</h3><p style="margin:-4px 0 12px"><button type="button" class="btn ghost" data-tour>▶ Take the 1-minute tour</button></p><div class="hw"><div class="hw-book"><div class="hw-pg hw-l"><span class="hw-tag">Left page</span><svg class="hw-ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F88B48"/><path d="M16 13 L28 20 L16 27 Z" fill="#fff"/></svg><b>Learn</b><span>A short video or illustration, one idea and a key takeaway</span></div><div class="hw-pg hw-r"><span class="hw-tag">Right page</span><svg class="hw-ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#5FB27B"/><path d="M12 20.5 L18 26 L28.5 14.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Explore</b><span>An activity with feedback on every answer</span></div></div><div class="hw-row"><div class="hw-item"><span class="hw-note"><i>Examiner’s note</i>Mention the overall trend early.</span><span class="hw-cap">Orange notes give you exam technique</span></div><div class="hw-item"><span class="hw-word">Prices <u>fluctuated</u> …</span><span class="hw-cap">Select dotted words to open the glossary</span></div></div><div class="hw-err"><div class="hw-flow"><span class="hw-save">Save to my journal</span><span class="hw-to"><svg class="hw-arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 6 H24 M19 1.5 L25 6 L19 10.5" fill="none" stroke="#A84A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hw-book2"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="5" y="2" width="21" height="28" rx="3" fill="#F88B48"/><rect x="5" y="2" width="5" height="28" rx="2" fill="#A84A12"/><path d="M14 10 H22 M14 15 H22 M14 20 H19" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>My error dictionary</span></span></div><span class="hw-cap"><b>Made a mistake? Save it.</b> When you get an answer wrong, this button appears under the feedback. Select it, and the mistake goes into your error dictionary with a better version and the reason. Read it before you write, and win those marks back.</span></div><div class="hw-nav"><div><span class="hw-keys"><kbd aria-label="Left arrow">←</kbd><kbd aria-label="Right arrow">→</kbd></span><span>Turn the page with the arrows or your arrow keys</span></div><div><svg class="hw-rib" viewBox="0 0 22 46" aria-hidden="true"><path d="M2 0 H20 V44 L11 35 L2 44 Z" fill="#F88B48"/></svg><span>Select the ribbon on a page to bookmark it</span></div></div><div class="hw-nav hw-extra"><div><span class="hw-ico" aria-hidden="true">☁</span><span><b>Save progress</b> (top bar) to carry on from your phone or another computer</span></div><div><span class="hw-ico" aria-hidden="true">◎</span><span><b>Focus mode</b> (top bar) hides the notes, pictures and glossary underlines</span></div><div><span class="hw-ico" aria-hidden="true">✓</span><span><b>Good place to stop</b> signs show where to take a break</span></div><div><span class="hw-ico" aria-hidden="true">⏱</span><span>When you write, use an <b>optional timer</b> or <b>Show the task and graph</b></span></div></div></div></div>`},
 
 /* 1 */ {id:'c1-s1',ch:1,chLabel:P1,chTitle:CT1,title:'Meet the line graph',exploreFirst:true,
@@ -2365,7 +2387,7 @@ Object.entries(C.ACTS).forEach(([id,o])=>{o.id=id;const el=$(`[data-act="${id}"]
 $$('[data-warmup]').forEach(warmup);enhanceCharts(document);applyGates();
 // go-to links & contents
 const spreadIndex=v=>/^\d+$/.test(v)?+v:C.SPREADS.findIndex(x=>x.id===v);
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const s=spreadIndex(g.dataset.go);if(s<0)return;closeOverlay();go(s,'left',1)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const s=spreadIndex(g.dataset.go);if(s<0)return;closeOverlay();go(s,(mobile()&&g.dataset.side)||'left',1)}});
 $$('.dict-print').forEach(b=>b.onclick=printDict);$$('.dict-pdf').forEach(b=>b.onclick=()=>dictPDF(b));renderDict();refreshReviews();
 
 /* ---------------- navigation ---------------- */
@@ -2389,13 +2411,19 @@ function render(dir,focus){$$('.spread',book).forEach(d=>{const on=+d.dataset.s=
   {const nb=$('#next .lab-short');if(nb){let lab='Next';if(mobile()&&k<v.length-1){const nx=v[k+1],nsp=C.SPREADS[nx.s],isStep=/-s\d+$/.test(sp.id);
     if(nx.s===pos.s){const np=$('.spread.active .page.'+nx.side);if(np&&$('textarea',np))lab='Start writing';else if(np&&$('.oe-try,.oe-workshop,.abq',np))lab='Try the activity'}
     else if(/-review$/.test(nsp.id))lab='Review chapter';else if(/-open$/.test(nsp.id))lab='Next chapter';else if(isStep&&/-s\d+$/.test(nsp.id))lab='Next step'}
-    nb.textContent=lab}}
+    if(pendingAct())lab='Try the exercise';nb.textContent=lab}}
   const bm=S.get('bm',null);$$('.ribbon').forEach(r=>{const s=+r.closest('.spread').dataset.s,side=r.closest('.page').classList.contains('right')?'right':'left';const on=!!bm&&bm.s===s&&(!mobile()||bm.side===side||(!bm.side));r.setAttribute('aria-pressed',on);r.setAttribute('aria-label',on?'Bookmarked page (select to remove)':'Bookmark this page')});
   S.set('pos',pos);S.set('last',Date.now());setHash(sp);
   if(focus){const pg=$(`.spread.active .page.${mobile()?pos.side:'left'}`);const h=pg&&$('h1,h2',pg);if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}window.scrollTo({top:Math.max(0,$('#book').getBoundingClientRect().top+window.scrollY-70),behavior:'auto'})}}
 function step(d){const v=views(),k=vIndex(),n=k+d;if(n<0||n>=v.length)return;pos={s:v[n].s,side:v[n].side};render(d,1)}
 function go(s,side,focus){const dir=s>pos.s?1:(s<pos.s?-1:0);const sp=C.SPREADS[s];pos={s,side:side||(mobile()&&sp&&sp.exploreFirst?'right':'left')};render(dir,focus)}
-$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>{if(nudgeAct(1))return;step(1)};
+/* phones: if this page has an activity the student hasn't tried, the first tap on Next scrolls down to it (once per page per visit) */
+const nudged=new Set();
+function pendingAct(){if(!mobile())return null;const pg=$('.spread.active .page.'+pos.side);if(!pg)return null;const el=$$('[data-act]',pg).find(x=>!x.closest('[hidden]'));if(!el)return null;const id=el.dataset.act;
+  if(nudged.has(pos.s+pos.side))return null;if(Object.keys(results).some(k=>k===id||k.startsWith(id+':')))return null;let a=null;try{a=localStorage.getItem('oe-linebook-v1-a-'+id)}catch(e){}if(a!==null)return null;return el}
+function nudgeAct(go){const el=pendingAct();if(!el)return false;const top=el.getBoundingClientRect().top;if(top<window.innerHeight*0.55){nudged.add(pos.s+pos.side);return false}
+  if(go){nudged.add(pos.s+pos.side);window.scrollTo({top:Math.max(0,top+window.scrollY-80),behavior:'smooth'});const nb=$('#next .lab-short');if(nb)nb.textContent='Next';try{ga('nudge_to_activity',{page:pos.s+pos.side})}catch(e){}}return true}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeGloss();closeOverlay();return}
   if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t.closest('input,textarea,select,[contenteditable]')||!$('#ov').hidden)return;
   if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
@@ -2734,11 +2762,11 @@ const VSUM={
 let vspeed=S.get('vspeed',1);
 $$('.vid video').forEach(v=>{const src=(v.querySelector('source')||{}).src||v.currentSrc||'';const key=(src.split('/').pop()||'').replace(/\.mp4.*$/,'');const sum=VSUM[key];
   const box=document.createElement('div');box.className='vtools';
-  box.innerHTML=`<div class="vspeed" role="group" aria-label="Playback speed"><span class="small">Speed</span>${[1,1.25,1.5].map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===vspeed}">${r}×</button>`).join('')}</div>`+(sum?`<details class="vsum"><summary>In this video: 3 points</summary><ul>${sum.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'');
+  box.innerHTML=`<button type="button" class="chip vcycle" aria-label="Video speed: ${vspeed}× (tap to change)">Speed ${vspeed}×</button><div class="vspeed" role="group" aria-label="Playback speed"><span class="small">Speed</span>${[1,1.25,1.5].map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===vspeed}">${r}×</button>`).join('')}</div>`+(sum?`<details class="vsum"><summary>In this video: 3 points</summary><ul>${sum.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'');
   v.closest('.vid').after(box);
   const apply=()=>{try{v.defaultPlaybackRate=vspeed;v.playbackRate=vspeed}catch(e){}};apply();v.addEventListener('play',apply)});
-document.addEventListener('click',e=>{const b=e.target.closest('.vspeed [data-r]');if(!b)return;vspeed=+b.dataset.r;S.set('vspeed',vspeed);
-  $$('.vspeed [data-r]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===vspeed));$$('.vid video').forEach(v=>{try{v.defaultPlaybackRate=vspeed;v.playbackRate=vspeed}catch(err){}})});
+document.addEventListener('click',e=>{const c=e.target.closest('.vcycle'),b=e.target.closest('.vspeed [data-r]');if(!b&&!c)return;vspeed=c?({1:1.25,1.25:1.5}[vspeed]||1):+b.dataset.r;S.set('vspeed',vspeed);
+  $$('.vcycle').forEach(x=>{x.textContent='Speed '+vspeed+'×';x.setAttribute('aria-label','Video speed: '+vspeed+'× (tap to change)')});$$('.vspeed [data-r]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===vspeed));$$('.vid video').forEach(v=>{try{v.defaultPlaybackRate=vspeed;v.playbackRate=vspeed}catch(err){}})});
 
 /* writing: one part at a time, and an optional 5-minute timer */
 const STAGED=['c1-write','c5-write','c6-practice'];
@@ -3084,6 +3112,21 @@ if(window.OESync&&OESync.mountPanel){
    var row=b?b.closest('.row'):null;var num=pg.querySelector(':scope>.pgnum');
    if(row)row.parentNode.insertBefore(n,row.nextSibling);else if(num)pg.insertBefore(n,num);else pg.appendChild(n);});
 })();
+</script>
+<script src="../site-images/oe-shift.js"></script>
+<script>
+/* Instagram / Facebook in-app browser: a small tip to open the course in the phone's own browser, so students can find it again.
+   Shown once until closed; remembered in this browser. */
+(function(){try{
+  var ua=navigator.userAgent||'';var app=/Instagram/i.test(ua)?'Instagram':(/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)?'Facebook':'');
+  if(!app||localStorage.getItem('oe-linebook-v1-iabtip'))return;
+  var ios=/iPhone|iPad|iPod/i.test(ua);var b=document.createElement('div');b.id='iabtip';b.setAttribute('role','note');
+  b.style.cssText='position:relative;z-index:30;margin:8px 12px 0;padding:12px 40px 12px 14px;background:#FFF1E6;border:1px solid #F88B48;border-radius:12px;font:14.5px/1.45 Inter,system-ui,sans-serif;color:#292929';
+  b.innerHTML='<b>Reading this inside '+app+'?</b> To find the course again easily, open it in '+(ios?'Safari':'Chrome')+': tap <b>⋯</b> at the top right, then <b>Open in '+(ios?'browser':'Chrome')+'</b>. Log in to Orange English and your progress comes with you.'+
+    '<button type="button" aria-label="Close" style="position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;font-size:20px;line-height:1;color:#292929;cursor:pointer">×</button>';
+  b.querySelector('button').onclick=function(){b.remove();try{localStorage.setItem('oe-linebook-v1-iabtip','1')}catch(e){}};
+  var top=document.querySelector('.bk-top');if(top&&top.parentNode)top.parentNode.insertBefore(b,top.nextSibling);else document.body.insertBefore(b,document.body.firstChild);
+}catch(e){}})();
 </script>
 </body>
 </html>
