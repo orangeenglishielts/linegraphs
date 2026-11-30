@@ -3142,15 +3142,15 @@ if(window.OESync&&OESync.mountPanel){
   var ua=navigator.userAgent||'';var app=/Instagram/i.test(ua)?'Instagram':(/FBAN|FBAV|FB_IAB|FBIOS|FB4A|FBAN\/Messenger/i.test(ua)?'Facebook':'');
   if(!app)return;try{if(sessionStorage.getItem('oe-iab-later'))return}catch(e){}
   var ios=/iPhone|iPad|iPod/i.test(ua),url=location.href,bare=url.replace(/^https?:\/\//,'');
-  var openHref=ios?'x-safari-https://'+bare:'intent://'+bare.split('#')[0]+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
-  var br=ios?'Safari':'Chrome';
+  var openHref=ios?'x-safari-https://'+bare:'intent://'+bare.split('#')[0]+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+  var br='your web browser';
   var st=document.createElement('style');st.textContent='#iabtip{position:relative;z-index:30;margin:10px 12px 4px;padding:18px 18px 16px;background:#FFF1E6;border:2px solid #F88B48;border-radius:16px;font:16px/1.5 Inter,system-ui,sans-serif;color:#292929;box-shadow:0 4px 14px rgba(41,41,41,.12)}#iabtip h2{font:700 21px/1.25 Fraunces,Georgia,serif;margin:0 0 6px}#iabtip p{margin:0 0 12px}#iabtip .go{display:block;text-align:center;background:#F88B48;color:#fff;font-weight:700;font-size:17px;padding:14px;border-radius:12px;text-decoration:none;margin-bottom:10px}#iabtip .row{display:flex;gap:8px}#iabtip .row button{flex:1;min-height:44px;border:1px solid #29292933;background:#fff;border-radius:10px;font:600 15px Inter,system-ui,sans-serif;color:#292929}#iabtip small{display:block;margin-top:10px;font-size:14px;color:#555}';
   document.head.appendChild(st);
   var b=document.createElement('div');b.id='iabtip';b.setAttribute('role','note');
-  b.innerHTML='<h2>Open the course in '+br+'</h2><p>You\'re reading inside '+app+', which can lose your place and makes the course hard to find again. It works best in '+br+'.</p>'+
-   '<a class="go" href="'+openHref+'">Open in '+br+' →</a>'+
+  b.innerHTML='<h2>Open the course in your web browser</h2><p>You\'re reading inside '+app+', which can lose your place and makes the course hard to find again. It works best in your phone\'s own web browser.</p>'+
+   '<a class="go" href="'+openHref+'">Open in my browser →</a>'+
    '<div class="row"><button type="button" data-a="copy">Copy link</button><button type="button" data-a="later">Not now</button></div>'+
-   '<small>If the button doesn\'t work: tap <b>⋯</b> at the top right, then <b>'+(ios?'Open in external browser':'Open in Chrome')+'</b>. Log in with the same email and your progress comes with you.</small>';
+   '<small>If the button doesn\'t work: tap <b>⋯</b> at the top right, then <b>Open in external browser</b> (or <b>Open in browser</b>). Log in with the same email and your progress comes with you.</small>';
   b.querySelector('[data-a=later]').onclick=function(){b.remove();try{sessionStorage.setItem('oe-iab-later','1')}catch(e){}};
   b.querySelector('[data-a=copy]').onclick=function(){var t=this;function ok(){t.textContent='Link copied ✓'}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,function(){prompt('Copy this link:',url)})}else{prompt('Copy this link:',url)}};
