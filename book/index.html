@@ -2539,9 +2539,13 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
    helpful:`<fieldset><legend>Which parts helped most? <span class="small" style="font-weight:400">(choose any)</span></legend>${fbCheck(id+'helpful',['Videos','Activities','Examples','Writing tasks','Reference guides','Error dictionary'])}</fieldset>`,
    focus:`<fieldset><legend><label for="${id}-f">Where did you lose focus, if anywhere?</label></legend><textarea id="${id}-f" maxlength="1000" rows="2" placeholder="For example: a long page, a video or an activity"></textarea></fieldset>`,
    problems:`<fieldset><legend><label for="${id}-p">Was anything confusing, broken or too hard?</label></legend><textarea id="${id}-p" maxlength="1500" rows="2" placeholder="For example: a page, an activity or a video"></textarea></fieldset>`,
-   comments:`<fieldset><legend><label for="${id}-c">What would make this chapter better? <span class="small" style="font-weight:400">(optional)</span></label></legend><textarea id="${id}-c" maxlength="1500" rows="2" placeholder="What you liked, what you didn’t, or anything else"></textarea></fieldset>`};
+   comments:`<fieldset><legend><label for="${id}-c">What would make this chapter better? <span class="small" style="font-weight:400">(optional)</span></label></legend><textarea id="${id}-c" maxlength="1500" rows="2" placeholder="What you liked, what you didn’t, or anything else"></textarea></fieldset>`,
+   about:`<div class="fbsec"><span class="lab">About your test</span><p class="small" style="margin:0">Optional, but it helps me make the course fit your exam.</p></div>
+   <fieldset><legend>When is your IELTS test?</legend>${fbRadio(id+'when',['Within a month','In 1 to 3 months','In more than 3 months','Not booked yet'].map(t=>[t,t]))}</fieldset>
+   <fieldset><legend>Which band do you need in Writing?</legend>${fbRadio(id+'need',['5.5 or below','6','6.5','7','7.5 or above','Not sure'].map(t=>[t,t]))}</fieldset>
+   <fieldset><legend><label for="${id}-country">Which country will you take IELTS in?</label></legend><input type="text" id="${id}-country" maxlength="60" autocomplete="country-name"></fieldset>`};
   const first=n==='1';
-  const chapterQs=first?Q.enjoy+Q.clarity+Q.time+Q.ease+Q.helpful+Q.focus+Q.problems+Q.comments
+  const chapterQs=first?Q.enjoy+Q.clarity+Q.time+Q.ease+Q.helpful+Q.focus+Q.problems+Q.comments+Q.about
    :Q.enjoy+Q.clarity+Q.comments+`<details class="fbmore"><summary>A few more quick questions <span class="small" style="font-weight:400">(optional)</span></summary>${Q.focus+Q.problems+Q.helpful+Q.ease}</details>`;
   const courseQs=`
    <fieldset><legend>How confident were you about Task 1 line graphs <b>before</b> the course? <span class="small" style="font-weight:400">(1 = not at all, 5 = very)</span></legend>${conf('cb')}</fieldset>
@@ -2583,6 +2587,9 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
     else{Object.assign(d,{enjoy:val('enjoy'),clarity:val('clarity'),ease:val('ease'),device:val('device'),helpful:$$(`input[name="${id}helpful"]:checked`,f).map(x=>x.value).join(', '),problems:$('#'+id+'-p',f).value.trim(),focus:$('#'+id+'-f',f).value.trim(),comments:$('#'+id+'-c',f).value.trim()});
       const tm=val('time');if(tm)d.comments='Time taken: '+tm+(d.comments?'\n\n'+d.comments:'');
       if(d.focus)d.comments=('Where I lost focus: '+d.focus+(d.comments?'\n\n'+d.comments:''));
+      if(first){const cy=$('#'+id+'-country',f),ab={testDate:val('when'),bandNeeded:val('need'),country:cy?cy.value.replace(/\s+/g,' ').trim():''};
+        const lab={testDate:'Test date',bandNeeded:'Band needed',country:'Country'},ak=Object.keys(ab).filter(k=>ab[k]);
+        if(ak.length){Object.assign(d,ab);d.comments=(d.comments?d.comments+'\n\n':'')+'ABOUT ME\n'+ak.map(k=>lab[k]+': '+ab[k]).join('\n')}}
       if(n==='1'&&(!d.enjoy||!d.clarity||!tm)){err.textContent='Please answer the first three questions: the face, how clear it was and how long it took.';return}
       if(!d.enjoy&&!d.clarity&&!d.problems&&!d.comments){err.textContent='Please answer at least one question first.';return}}
     const b=$('button',f);b.disabled=true;b.textContent='Sending…';err.textContent='';
