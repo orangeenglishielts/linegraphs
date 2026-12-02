@@ -7,7 +7,7 @@
 <title>Mastering Line Graphs · IELTS Academic Writing Task 1 · Orange English</title>
 <meta name="description" content="Mastering Line Graphs, an interactive book for IELTS Academic Writing Task 1 in six chapters: Understanding Line Graphs, Describing Trends, Grammar for Data Description, Making Comparisons, Structuring the Response and Writing a Complete Answer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet">
 <style>
 /* ==========================================================================
    ORANGE ENGLISH COMPONENTS · CSS  (Design System v4, "Option C" standard)
@@ -3118,7 +3118,17 @@ if(window.OESync&&OESync.mountPanel){
  window.oeTour=start;
  document.addEventListener('click',e=>{if(e.target.closest('[data-tour]')){e.preventDefault();start()}});
  let tries=0;const auto=()=>{if(seen()||root)return;const ov=document.querySelector('#ov');let asking=false;try{asking=window.oeClarity&&oeClarity.state()===null}catch(e){}
-  if(asking||(ov&&!ov.hidden)){if(++tries<300)setTimeout(auto,1000);return}setTimeout(()=>{if(!seen()&&!root)start()},500)};setTimeout(auto,1400);
+  if(asking||(ov&&!ov.hidden)){if(++tries<300)setTimeout(auto,1000);return}
+  /* Phones: no full-screen tour on arrival (Clarity, Dec 2026). After the student's first tap, show a small hint they can open or dismiss. */
+  const phone=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches;
+  if(phone){const once=()=>{removeEventListener('pointerdown',once,true);setTimeout(hint,1200)};addEventListener('pointerdown',once,true);return}
+  setTimeout(()=>{if(!seen()&&!root)start()},500)};setTimeout(auto,1400);
+ function hint(){if(seen()||root||document.getElementById('tourhint'))return;const h=document.createElement('div');h.id='tourhint';h.setAttribute('role','status');
+  h.innerHTML='<span>New here? Take the 1-minute tour</span><button type="button" class="th-go">Show me</button><button type="button" class="th-x" aria-label="Close">×</button>';
+  h.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:60;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 8px 8px 14px;border-radius:999px;background:#292929;color:#fff;font:500 14px/1.3 var(--ui,system-ui,sans-serif);box-shadow:0 6px 20px rgba(0,0,0,.2)';
+  const bs='border:0;border-radius:999px;font:600 14px/1 var(--ui,system-ui,sans-serif);cursor:pointer;padding:8px 12px';
+  const g=h.querySelector('.th-go'),x=h.querySelector('.th-x');g.style.cssText=bs+';background:#F88B48;color:#292929';x.style.cssText=bs+';background:transparent;color:#fff;font-size:18px;padding:6px 8px';
+  g.onclick=()=>{h.remove();start()};x.onclick=()=>{h.remove();done()};document.body.appendChild(h);setTimeout(()=>{if(h.isConnected){h.remove()}},15000)}
 })();
 </script>
 <style>.oe-tk-note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--peach,#FEF0E6);font:500 14px/1.45 var(--ui);color:var(--dark)}.oe-tk-note b{color:var(--orange-ink,#B9541A)}</style>

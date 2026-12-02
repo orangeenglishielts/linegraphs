@@ -35,6 +35,7 @@ small a{color:#5E564E}
 .e{color:#A3361A;font-size:15px;margin:10px 0 0}
 .done{display:none;background:#DCE8D8}
 .done.show{display:block}
+.done h2,.done>p:first-of-type{cursor:pointer}
 .done h2{margin:0 0 6px;font:800 26px/1.15 Fraunces,Georgia,serif}
 .done p{margin:0 0 14px}
 .done .b{margin-bottom:10px}
@@ -153,6 +154,10 @@ document.getElementById('ccn').addEventListener('click',function(){set('no');});
   b.querySelector('button').onclick=function(){b.remove();try{sessionStorage.setItem('oe-iab-later','1')}catch(e){}};
   var m=document.querySelector('main');if(m)m.insertBefore(b,m.firstChild);else document.body.insertBefore(b,document.body.firstChild);
 }catch(e){}})();
+</script>
+<script>
+/* Taps on the "You're in!" heading or text start the course too (Clarity showed dead taps there). */
+(function(){var d=document.getElementById('done');if(!d)return;d.addEventListener('click',function(ev){var t=ev.target;if(t.closest('a,button,input,.ask'))return;if(t.closest('h2')||t.closest('p')===d.querySelector('p')){var a=d.querySelector('a.b');if(a)a.click();}});})();
 </script>
 </body>
 </html>
