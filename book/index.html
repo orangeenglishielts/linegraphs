@@ -3131,10 +3131,10 @@ if(window.OESync&&OESync.mountPanel){
   g.onclick=()=>{h.remove();start()};x.onclick=()=>{h.remove();done()};document.body.appendChild(h);setTimeout(()=>{if(h.isConnected){h.remove()}},15000)}
 })();
 </script>
-<style>.oe-tk-note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--peach,#FEF0E6);font:500 14px/1.45 var(--ui);color:var(--dark)}.oe-tk-note b{color:var(--orange-ink,#B9541A)}</style>
+<style>/* inside Thinkific the footer only moved up and down on every page turn (Clarity: poor layout shift, Dec 2026) */html.in-tk .bk-foot{display:none}.oe-tk-note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--peach,#FEF0E6);font:500 14px/1.45 var(--ui);color:var(--dark)}.oe-tk-note b{color:var(--orange-ink,#B9541A)}</style>
 <script>
 /* inside Thinkific: tell students when to press the course player's "I've finished this lesson" button (added Nov 2026) */
-(function(){var inT=false;try{inT=window.self!==window.top}catch(e){inT=true}if(!inT)return;
+(function(){var inT=false;try{inT=window.self!==window.top}catch(e){inT=true}if(!inT)return;document.documentElement.classList.add('in-tk');
  var pages=[].slice.call(document.querySelectorAll('.page'));
  pages.forEach(function(pg){var b=[].slice.call(pg.querySelectorAll('button,a')).find(function(x){return /^Start Chapter \d/.test(x.textContent.trim())});
    var h=pg.querySelector('h1,h2,h3');var isEnd=h&&h.textContent.trim()==='Course review';
