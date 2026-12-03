@@ -587,6 +587,11 @@ body.printing{background:#fff}
 .oe-fb .done{background:var(--mint);border-radius:8px;padding:12px 14px;margin-top:6px}
 .oe-fb .err{color:var(--orange-ink);font-size:14px;margin-top:8px}
 .oe-review{margin-top:16px;padding:14px 16px;background:var(--cream);border:1.5px solid var(--line);border-top:4px solid var(--orange);border-radius:var(--r)}.oe-review .lab{font-family:var(--ui);font-weight:800;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink,#2f7a4a)}
+.pgrate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:22px 0 6px;font-family:var(--ui);font-size:13.5px;color:var(--mid)}
+.pgrate button{font-size:22px;line-height:1;min-width:44px;min-height:40px;padding:4px 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--cream);cursor:pointer}
+.pgrate button:hover{border-color:var(--green-ink)}.pgrate button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pgrate .ok{color:var(--green-ink);font-weight:700}
+.focus-mode .pgrate{display:none!important}
 .oe-fb .fbsec{margin-top:22px;padding-top:16px;border-top:1.5px dashed var(--line)}
 .oe-fb .fbmoney{display:flex;align-items:center;gap:8px;max-width:220px}.oe-fb .fbmoney span{font-family:var(--ui);font-weight:700}
 /* ---------- attention helpers (added Nov 2026) ---------- */
@@ -2544,23 +2549,23 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
   const sent=S.get('fb-'+key,null);
   const thanks=`<div class="done"><b>Thank you!</b> Your feedback has reached me, and I read every reply. It helps me make the course better for the next students.</div>`;
   const head=course?`<span class="lab">Course survey · 3 minutes</span><h3>How was the whole course?</h3><p class="small" style="margin:0">Your honest answers shape the next version of this book. To get your certificate, answer three questions: how confident you are now, whether you’d recommend the course, and what you’d pay. Everything else is optional.</p>`
-    :(n==='1'?`<span class="lab">Your feedback · one tap</span><h3>How was Chapter 1?</h3><p class="small" style="margin:0">Tap a face to unlock Chapter 2. The other questions are optional, but they’re the most useful feedback you can give me: the first chapter shapes the whole course.</p>`
-      :`<span class="lab">Your feedback · 20 seconds</span><h3>How was Chapter ${n}?</h3><p class="small" style="margin:0">Tap a face and answer one question. Add a comment if you like.</p>`);
+    :(n==='1'?`<span class="lab">Your feedback · one tap</span><h3>How was Chapter 1?</h3><p class="small" style="margin:0">Tap a number to unlock Chapter 2. The other questions are optional, but they’re the most useful feedback you can give me: the first chapter shapes the whole course.</p>`
+      :`<span class="lab">Your feedback · 20 seconds</span><h3>How was Chapter ${n}?</h3><p class="small" style="margin:0">Tap a number and answer one question. Add a comment if you like.</p>`);
   if(sent){box.innerHTML=`<div class="oe-fb">${head}${thanks}</div>`;return}
   const face=[[1,'😞','1 of 5: not at all'],[2,'🙁','2 of 5'],[3,'😐','3 of 5'],[4,'🙂','4 of 5'],[5,'😍','5 of 5: loved it']];
   const conf=v=>fbRadio(id+v,[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']]);
   const Q={
-   enjoy:`<fieldset><legend>How was this chapter?</legend>${fbRadio(id+'enjoy',face,'faces')}</fieldset>`,
+   ready:`<fieldset><legend>After this chapter, how ready do you feel to try a real Task 1? <span class="small" style="font-weight:400">(1 = not yet, 5 = ready)</span></legend>${fbRadio(id+'ready',[[1,'1','1 of 5: not yet'],[2,'2','2 of 5'],[3,'3','3 of 5'],[4,'4','4 of 5'],[5,'5','5 of 5: ready']])}</fieldset>`,
    clarity:`<fieldset><legend>How clear was it?</legend>${fbRadio(id+'clarity',[['Very clear','Very clear'],['Mostly clear','Mostly clear'],['Confusing','Confusing']])}</fieldset>`,
    time:`<fieldset><legend>How long did it take you?</legend>${fbRadio(id+'time',[['Under 30 minutes','Under 30 minutes'],['30 to 60 minutes','30 to 60 minutes'],['Over an hour','Over an hour'],['Spread over several days','Spread over several days']])}</fieldset>`,
    ease:`<fieldset><legend>Was the book easy to use on your device?</legend>${fbRadio(id+'ease',[['Yes','Yes'],['Mostly','Mostly'],['No','No']])}<div style="height:8px"></div>${fbRadio(id+'device',[['Phone','Phone'],['Tablet','Tablet'],['Computer','Computer']])}</fieldset>`,
    helpful:`<fieldset><legend>Which parts helped most? <span class="small" style="font-weight:400">(choose any)</span></legend>${fbCheck(id+'helpful',['Videos','Activities','Examples','Writing tasks','Reference guides','Error dictionary'])}</fieldset>`,
    focus:`<fieldset><legend><label for="${id}-f">Where did you lose focus, if anywhere?</label></legend><textarea id="${id}-f" maxlength="1000" rows="2" placeholder="For example: a long page, a video or an activity"></textarea></fieldset>`,
-   problems:`<fieldset><legend><label for="${id}-p">Was anything confusing, broken or too hard?</label></legend><textarea id="${id}-p" maxlength="1500" rows="2" placeholder="For example: a page, an activity or a video"></textarea></fieldset>`,
-   comments:`<fieldset><legend><label for="${id}-c">What would make this chapter better? <span class="small" style="font-weight:400">(optional)</span></label></legend><textarea id="${id}-c" maxlength="1500" rows="2" placeholder="What you liked, what you didn’t, or anything else"></textarea></fieldset>`};
+   problems:`<fieldset><legend>Was anything confusing, broken or too hard?</legend>${fbRadio(id+'pany',[['No','No'],['Yes','Yes']])}<div data-pwrap hidden style="margin-top:10px"><label for="${id}-p" class="small">What was it? Tell me the page, activity or video.</label><textarea id="${id}-p" maxlength="1500" rows="2"></textarea></div></fieldset>`,
+   comments:`<fieldset><legend><label for="${id}-c">What’s one thing you’d change? <span class="small" style="font-weight:400">(optional)</span></label></legend><textarea id="${id}-c" maxlength="1500" rows="2" placeholder="For example: a page, an activity, a video or the design"></textarea></fieldset>`};
   const first=n==='1';
-  const chapterQs=first?Q.enjoy+Q.clarity+Q.time+Q.ease+Q.helpful+Q.focus+Q.problems+Q.comments
-   :Q.enjoy+Q.clarity+Q.comments+`<details class="fbmore"><summary>A few more quick questions <span class="small" style="font-weight:400">(optional)</span></summary>${Q.focus+Q.problems+Q.helpful+Q.ease}</details>`;
+  const chapterQs=first?Q.ready+Q.clarity+Q.time+Q.ease+Q.helpful+Q.focus+Q.problems+Q.comments
+   :Q.ready+Q.clarity+Q.comments+`<details class="fbmore"><summary>A few more quick questions <span class="small" style="font-weight:400">(optional)</span></summary>${Q.focus+Q.problems+Q.helpful+Q.ease}</details>`;
   const courseQs=`
    <fieldset><legend>How confident were you about Task 1 line graphs <b>before</b> the course? <span class="small" style="font-weight:400">(1 = not at all, 5 = very)</span></legend>${conf('cb')}</fieldset>
    <fieldset><legend>How confident are you <b>now</b>?</legend>${conf('cn')}</fieldset>
@@ -2587,9 +2592,10 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
    <div class="row" style="margin-top:14px"><button type="submit" class="btn">Send my feedback</button></div><div class="err" aria-live="polite"></div>
    <p class="note">Your answers go straight to me at Orange English. ${course?'Your first name is only used if you choose to share your comment.':'They don’t include your name or your writing.'}</p></form>`;
   const f=$('form',box),val=nm=>{const x=f.querySelector(`input[name="${id+nm}"]:checked`);return x?x.value:''};
+  if(!course){const pw=f.querySelector('[data-pwrap]');$$(`input[name="${id}pany"]`,f).forEach(r=>r.onchange=()=>{pw.hidden=val('pany')!=='Yes'})}
   if(course){const pw=f.querySelector('[data-paidwrap]'),paid=['A paid online course','A private tutor','A language school'];$$(`input[name="${id}used"]`,f).forEach(c=>c.onchange=()=>{pw.hidden=!$$(`input[name="${id}used"]:checked`,f).some(x=>paid.includes(x.value))});
     $$(`input[name="${id}tm"]`,f).forEach(r=>r.onchange=()=>{f.querySelector('[data-namewrap]').hidden=r.value!=='Yes, with my first name'||!r.checked})}
-  f.onsubmit=async ev=>{ev.preventDefault();const err=$('.err',f);
+  f.onsubmit=async ev=>{ev.preventDefault();if(f._sending)return;const err=$('.err',f);
     const d={type:course?'course':'chapter',chapter:course?'Course':n,sid:fbSid()};
     if(course){Object.assign(d,{confBefore:val('cb'),confNow:val('cn'),recommend:val('rec'),testimonial:val('tm'),comments:$('#'+id+'-c',f).value.trim(),name:val('tm')==='Yes, with my first name'?$('#'+id+'-name',f).value.trim():''});
       const tx=k=>{const x=$('#'+id+'-'+k,f);return x?x.value.replace(/\s+/g,' ').trim():''},all=k=>$$(`input[name="${id+k}"]:checked`,f).map(x=>x.value).join(', ');
@@ -2598,16 +2604,14 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
       const mk=Object.keys(m).filter(k=>m[k]);const mt=mk.map(k=>lab[k]+': '+m[k]).join('\n');Object.assign(d,m,{market:mt});
       if(!d.confNow||!d.recommend||!d.payWould){err.textContent='To get your certificate, please answer: how confident you are now, whether you’d recommend the course, and what you’d pay.';return}
       if(mt)d.comments=(d.comments?d.comments+'\n\n':'')+'MARKET RESEARCH\n'+mt}
-    else{Object.assign(d,{enjoy:val('enjoy'),clarity:val('clarity'),ease:val('ease'),device:val('device'),helpful:$$(`input[name="${id}helpful"]:checked`,f).map(x=>x.value).join(', '),problems:$('#'+id+'-p',f).value.trim(),focus:$('#'+id+'-f',f).value.trim(),comments:$('#'+id+'-c',f).value.trim()});
-      const tm=val('time');if(tm)d.comments='Time taken: '+tm+(d.comments?'\n\n'+d.comments:'');
-      if(d.focus)d.comments=('Where I lost focus: '+d.focus+(d.comments?'\n\n'+d.comments:''));
-      if(n==='1'&&!d.enjoy){err.textContent='Please tap a face first.';return}
-      if(!d.enjoy&&!d.clarity&&!d.problems&&!d.comments){err.textContent='Please answer at least one question first.';return}}
-    const b=$('button',f);b.disabled=true;b.textContent='Sending…';err.textContent='';
+    else{const pany=val('pany');Object.assign(d,{ready:val('ready'),clarity:val('clarity'),ease:val('ease'),device:val('device'),helpful:$$(`input[name="${id}helpful"]:checked`,f).map(x=>x.value).join(', '),problemsAny:pany,problems:pany==='Yes'?$('#'+id+'-p',f).value.trim():'',focus:$('#'+id+'-f',f).value.trim(),change:$('#'+id+'-c',f).value.trim(),time:val('time')});
+      if(n==='1'&&!d.ready){err.textContent='Please tap a number first.';return}
+      if(!d.ready&&!d.clarity&&!d.problemsAny&&!d.change){err.textContent='Please answer at least one question first.';return}}
+    const b=$('button[type=submit]',f);f._sending=1;b.disabled=true;b.textContent='Sending…';err.textContent='';
     try{if(!FB_URL||FB_URL.startsWith('__'))throw new Error('no endpoint');
       await fetch(FB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
       S.set('fb-'+key,Date.now());f.outerHTML=`<div class="oe-fb">${head}${thanks}</div>`}
-    catch(e){b.disabled=false;b.textContent='Send my feedback';err.textContent='Sorry, that didn’t send. Check your connection and try again.'}};
+    catch(e){f._sending=0;b.disabled=false;b.textContent='Send my feedback';err.textContent='Sorry, that didn’t send. Check your connection and try again.'}};
 }
 $$('[data-feedback]').forEach(fbBox);
 /* ---------------- share your sentence (chapter-end class discussion, added Nov 2026) ---------------- */
@@ -2712,6 +2716,19 @@ C.SPREADS.forEach((sp,i)=>{const f=spInfo(i);if(f.kind!=='open')return;const ul=
 C.SPREADS.forEach((sp,i)=>{const f=spInfo(i);if(f.kind!=='step'||(f.n!==2&&f.n!==4))return;const nx=C.SPREADS[i+1];if(!nx)return;
   const pg=$(`.spread[data-s="${i}"] .page.${sp.exploreFirst?'left':'right'}`);if(!pg)return;
   pg.querySelector('.pgnum').insertAdjacentHTML('beforebegin',`<div class="stopcard"><b>Good place to stop</b><span>Your answers are saved in this browser. Next: Step ${f.n+1}, <a href="#" data-go="${nx.id}">${esc(nx.title)}</a> <span class="small">(about ${MINS[i+1]} min)</span>.</span></div>`)});
+
+/* one-tap page rating on every step (Dec 2026): sent to the course feedback sheet */
+C.SPREADS.forEach((sp,i)=>{const f=spInfo(i);if(f.kind!=='step')return;
+  const pg=$(`.spread[data-s="${i}"] .page.${sp.exploreFirst?'left':'right'}`);if(!pg)return;const num=pg.querySelector(':scope>.pgnum');if(!num)return;
+  const box=document.createElement('div');box.className='pgrate';
+  const done=()=>{box.innerHTML='<span class="ok">Thanks for rating this page!</span>'};
+  if(S.get('pr-'+sp.id,null)){done()}
+  else{box.innerHTML=`<span>How was this page?</span>${[[1,'🙁','Not good'],[2,'😐','OK'],[3,'🙂','Good']].map(([v,e,t])=>`<button type="button" data-r="${v}" aria-label="${t}" title="${t}">${e}</button>`).join('')}`;
+    box.onclick=ev=>{const b=ev.target.closest('button[data-r]');if(!b||box._sent)return;box._sent=1;const r=b.dataset.r;
+      S.set('pr-'+sp.id,{r:+r,t:Date.now()});done();
+      try{if(FB_URL&&!FB_URL.startsWith('__'))fetch(FB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'page',chapter:String(f.ch),page:sp.id+(sp.title?' · '+strip(sp.title):''),pageRating:r,sid:fbSid()})}).catch(()=>{})}catch(e){}
+      try{ga('page_rating',{chapter:String(f.ch),page_id:sp.id,rating:+r})}catch(e){}}}
+  pg.insertBefore(box,num)});
 
 /* "More below" on long pages (laptop and desktop) */
 document.body.insertAdjacentHTML('beforeend','<button type="button" id="morebelow" hidden aria-label="Scroll down: there is more on this page">More below <span aria-hidden="true">↓</span></button>');
