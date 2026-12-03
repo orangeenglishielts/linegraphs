@@ -2655,7 +2655,19 @@ const ga=(()=>{try{
 }catch(e){return ()=>{}}})();
 { // page turns: one event per spread the student lands on
   let lastSeen=-1;const _render=render;
+  /* time on each page: counts seconds only while the book is on screen and the student
+     is active (touched, scrolled or typed in the last 2 minutes, or a video is playing).
+     Sent as 'page_time' when they turn the page, and when they switch tab/app or leave.
+     Report: total seconds per page_id ÷ book_page views = average time per page. */
+  const pt={sp:null,secs:0,act:Date.now()};
+  ['pointerdown','keydown','scroll','touchstart','wheel','input'].forEach(e=>addEventListener(e,()=>{pt.act=Date.now()},{passive:true,capture:true}));
+  setInterval(()=>{if(pt.sp&&document.visibilityState==='visible'&&(Date.now()-pt.act<120000||[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)))pt.secs++},1000);
+  const ptSend=()=>{const sp=pt.sp,s=pt.secs;pt.secs=0;if(!sp||s<1)return;
+    ga('page_time',{chapter:String(sp.ch||0),page_id:sp.id||'',page_name:sp.title||'',seconds:s,transport_type:'beacon'})};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ptSend();else pt.act=Date.now()});
+  addEventListener('pagehide',ptSend);
   render=function(dir,focus){_render(dir,focus);if(pos.s===lastSeen)return;lastSeen=pos.s;const sp=C.SPREADS[pos.s]||{};
+    ptSend();pt.sp=sp;pt.act=Date.now();
     ga('book_page',{chapter:String(sp.ch||0),page_id:sp.id||String(pos.s),page_name:sp.title||'',page_number:pos.s+1});
     try{if(window.oeClarity){oeClarity.tag('chapter',String(sp.ch||0));oeClarity.tag('page',sp.id||String(pos.s))}}catch(e){}
     if(/^c\d-review$/.test(sp.id||'')){ga('chapter_review_reached',{chapter:String(sp.ch)});try{if(window.oeClarity)oeClarity.event('chapter_'+sp.ch+'_review_reached')}catch(e){}}};
