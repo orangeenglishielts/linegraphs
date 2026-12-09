@@ -61,6 +61,8 @@
 
   function hide() { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; }
   function ask() {
+    /* never over the book's warm-up: ask once it's closed (Dec 2026) */
+    if (d.readyState === 'loading' || d.getElementById('warmup')) { setTimeout(ask, 800); return; }
     if (bar || get() || !d.body) return;
     var bottom = parseInt(me && me.getAttribute('data-bottom'), 10) || 12;
     var st = d.createElement('style');
