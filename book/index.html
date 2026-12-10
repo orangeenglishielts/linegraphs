@@ -620,6 +620,14 @@ body.printing{background:#fff}
 .cc-card.done{background:var(--mint);border-color:#BFDCC9}
 .cc-card .tk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green-ink);color:#fff;font-weight:800}
 .vtools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-6px 0 14px}
+/* notes as I talk (trial, Chapter 1): each note appears when the video reaches it */
+.nt-wait{display:none!important}
+.nt-bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;clear:both;border:1.5px dashed var(--line);border-radius:8px;padding:8px 14px;margin:12px 0;font-size:14.5px;color:var(--mid)}
+.nt-bar button{background:none;border:0;padding:0;min-height:44px;font-family:var(--ui);font-weight:700;font-size:14px;color:var(--orange-ink);text-decoration:underline;cursor:pointer}
+.nt-new{animation:ntIn .5s ease-out}
+@keyframes ntIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nt-new{animation:none}}
+body.focus-mode .nt-new{animation:none}
 .vspeed{display:flex;gap:6px;align-items:center}
 .vcycle{display:none;min-height:30px;padding:3px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
 @media (max-width:819px){.vcycle{display:inline-flex;order:2;margin-left:auto;flex:none}.vtools{flex-wrap:nowrap!important;align-items:flex-start!important}.vtools .vsum{flex:1}}
@@ -2355,6 +2363,45 @@ $$('[data-video]').forEach(v=>{const k=+v.dataset.video,url=(VL[k]||'').trim(),m
   if(src&&/\.mp4(\?|$)/i.test(src)){v.outerHTML=vidHTML(src.replace(/\.mp4(\?.*)?$/i,''),meta.title,true);return}
   v.outerHTML=src?`<div class="vid"><iframe src="${esc(src)}" title="${esc(meta.title)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:
    (/[?&]scripts\b/.test(location.search)?`<div class="vid" role="img" aria-label="Video placeholder: ${esc(meta.title)}"><span class="play"></span><span class="cap">${esc(meta.title)}</span><span class="len">Video · about ${esc(meta.len)}</span></div><div class="script"><b>Draft video script (only visible with ?scripts)</b><ol>${meta.script.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:'')});
+// ---------------- notes as I talk (trial, Chapter 1 only) ----------------
+// Each note under a video appears when the video reaches its time (seconds, taken from the subtitles).
+// On only with ?notes in the address or window.OE_NOTES_TEST, so the live book is unchanged until Lindsey approves.
+// "Read instead" shows everything; once a student has seen all the notes for a video they stay open.
+const NOTE_CUES={
+  'c1-meet-the-line-graph':[10,18,43,69,73],
+  'c1-read-the-axes':[10,13.7,24.4,33,40.7,50,62,82],
+  'c1-find-the-overall-trend':[21,21,29,44,59,73,94]
+};
+(function(){
+  let on=false;try{on=/[?&]notes\b/.test(location.search)||!!window.OE_NOTES_TEST}catch(e){}
+  if(!on)return;
+  const SKIP='.vtools,.clear,.pgrate,.pgnum,.stopcard,.ribbon,.nt-bar';
+  const sets=new Map();
+  $$('.vid video').forEach(v=>{
+    const srcEl=v.querySelector('source');if(!srcEl)return;
+    const key=(srcEl.getAttribute('src')||'').split('/').pop().replace(/(-sd)?\.mp4.*$/,'');
+    const cues=NOTE_CUES[key],box=v.closest('.vid');if(!cues||!box)return;
+    if(S.get('nt-'+key,0))return;
+    const units=[];let n=box.nextElementSibling;
+    for(;n;n=n.nextElementSibling){if(n.matches(SKIP))continue;if(/^(UL|OL)$/.test(n.tagName))[...n.children].forEach(li=>units.push(li));else units.push(n)}
+    if(!units.length)return;
+    const bar=document.createElement('div');bar.className='nt-bar';bar.innerHTML='<span></span><button type="button">Read instead</button>';
+    const last=units[units.length-1];(/^LI$/.test(last.tagName)?last.parentNode:last).after(bar);
+    const st={key,units,cues,bar,v};sets.set(v,st);
+    bar.querySelector('button').onclick=()=>{all(st);try{ga('notes_read_instead',{video:key})}catch(e){}};
+    units.forEach(u=>u.classList.add('nt-wait'));paint(st);
+  });
+  function all(st){st.units.forEach(u=>u.classList.remove('nt-wait'));st.bar.remove();S.set('nt-'+st.key,1);sets.delete(st.v)}
+  function paint(st){
+    const t=st.v.currentTime||0;let left=0;
+    st.units.forEach((u,i)=>{const due=st.cues[i]!==undefined&&t>=st.cues[i];
+      if(due){if(u.classList.contains('nt-wait')){u.classList.remove('nt-wait');u.classList.add('nt-new');setTimeout(()=>u.classList.remove('nt-new'),700)}}else if(u.classList.contains('nt-wait'))left++});
+    if(!left){all(st);return}
+    st.bar.firstChild.textContent=left===st.units.length?'The notes appear here as I talk.':left+' more to come as the video plays.';
+  }
+  ['timeupdate','seeked'].forEach(ev=>document.addEventListener(ev,e=>{const st=sets.get(e.target);if(st)paint(st)},true));
+  ['ended','error'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target,v=t&&t.tagName==='SOURCE'?t.parentNode:t;const st=sets.get(v);if(st)all(st)},true));
+})();
 // activities
 // ---------------- deeper writing feedback (chapter challenges) ----------------
 // 1) extra automatic checks  2) spot three differences  3) rate it like an examiner  4) €15 feedback offer
