@@ -2,6 +2,17 @@
 <!-- © 2026 Orange English (orangeenglish.nl). All rights reserved. This course material and its code may not be copied, shared or reused without written permission. -->
 <html lang="en-GB">
 <head>
+<script>/* oeBig: hands the student's saved work (localStorage keys starting "oe-") between the book inside Thinkific and the
+   same book opened in its own tab by the Full screen button. Browsers keep these two copies of storage separate. */
+(function(){function dump(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('oe-')===0)o[k]=localStorage.getItem(k)}}catch(e){}return o}
+ function load(o){try{for(var k in o)if(k.indexOf('oe-')===0)localStorage.setItem(k,o[k])}catch(e){}}
+ window.__oeDump=dump;var big=/[?&]big=1/.test(location.search),op=null;try{op=window.opener}catch(e){}
+ if(big&&op){try{load(op.__oeDump())}catch(e){}
+   var send=function(){try{op.postMessage({oeBig:dump()},location.origin)}catch(e){}};
+   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send()});addEventListener('pagehide',send);setInterval(send,20000)}
+ var stale=false;addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.oeBig)return;load(e.data.oeBig);stale=true});
+ document.addEventListener('visibilitychange',function(){if(stale&&document.visibilityState==='visible'){stale=false;location.reload()}});
+})();</script>
 <meta charset="utf-8"><meta name="copyright" content="© 2026 Orange English (orangeenglish.nl). All rights reserved.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mastering Line Graphs · IELTS Academic Writing Task 1 · Orange English</title>
@@ -2484,7 +2495,16 @@ mq.addEventListener?mq.addEventListener('change',()=>{redrawCharts();render(0,0)
 document.addEventListener('click',e=>{const r=e.target.closest('.ribbon');if(!r)return;const s=+r.closest('.spread').dataset.s,side=r.closest('.page').classList.contains('right')?'right':'left';
   const bm=S.get('bm',null);if(bm&&bm.s===s&&(!mobile()||bm.side===side))S.set('bm',null);else S.set('bm',{s,side:mobile()?side:'left'});render(0,0)});
 // fullscreen
-$('#fs').onclick=()=>{try{const w=$('.book-wrap');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().catch(()=>{})}catch(e){}};
+/* Full screen (Dec 2026: a student said the screen was distracting and asked for full screen).
+   Inside Thinkific the browser can refuse full screen for an embedded page, so the button then opens
+   the book in its own tab instead, carrying the student's progress there and back (see oeBig in <head>). */
+const oeOwnTab=()=>{const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+  if(!inFrame){toast('<span>Press <b>F11</b> (or <b>Ctrl+Cmd+F</b> on a Mac) for full screen.</span>');return}
+  let w=null;try{w=window.open(location.pathname+'?big=1'+location.hash,'_blank')}catch(e){}
+  if(w)toast('<span>The book is open in its own tab. Your progress comes back here when you return.</span>');
+  else toast('<span>Your browser blocked the new tab. Use the full screen option in Thinkific, or press <b>F11</b>.</span>',true)};
+$('#fs').onclick=()=>{try{const w=$('.book-wrap');if(document.fullscreenElement){document.exitFullscreen();return}
+  if(document.fullscreenEnabled&&w.requestFullscreen)w.requestFullscreen().catch(oeOwnTab);else oeOwnTab()}catch(e){oeOwnTab()}};
 
 /* ---------------- overlays: contents, resume, retrieval ---------------- */
 function closeOverlay(){const ov=$('#ov');if(ov.hidden)return;ov.hidden=true;ov.innerHTML='';if(ov._ret&&ov._ret.focus)ov._ret.focus()}
