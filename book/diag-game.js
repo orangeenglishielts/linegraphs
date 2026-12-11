@@ -60,11 +60,13 @@
 
   var MISTAKES = [
     { s: 'Online reading rised steadily over the period.', w: 2, fix: 'rose', why: '“Rise” is irregular: rise, rose, risen.' },
-    { s: 'In 2024, print reading fell by 26%.', w: 5, fix: 'to', why: 'It fell <b>to</b> 26% (the new level). It fell <b>by</b> 38 points.' },
-    { s: 'Online reading reached 74 in 2024.', w: 3, fix: '74%', why: 'A figure without its unit is incomplete.' },
-    { s: 'In 2004, print reading is at 64%.', w: 4, fix: 'was', why: 'A finished time in the past needs the past tense.' },
     { s: 'Print reading droped sharply after 2012.', w: 2, fix: 'dropped', why: 'Double the p: drop, dropped.' },
-    { s: 'Online reading overtook print in 2012 and 2016.', w: 4, fix: 'between', why: 'The crossover happened <b>between</b> the two years.' }
+    { s: 'In 2004, print reading is at 64%.', w: 4, fix: 'was', why: '2004 is finished, so use the past tense.' },
+    { s: 'The number of online readers were higher in 2024.', w: 5, fix: 'was', why: 'The subject is “the number”, which is singular.' },
+    { s: 'Print reading fell to 26% at 2024.', w: 5, fix: 'in', why: 'Years always take “in”.' },
+    { s: 'Online reading saw an steady rise over the period.', w: 3, fix: 'a', art: 1, why: '“Steady” starts with a consonant sound.' },
+    { s: 'There was a sharp fall in the print reading after 2012.', w: 6, fix: 'no article', art: 1, why: '“Print reading” is general here, so it doesn’t need “the”.' },
+    { s: 'Online reading overtook a print between 2012 and 2016.', w: 3, fix: 'no article', art: 1, why: '“Print” is uncountable here, so it can’t take “a”.' }
   ];
 
   var FACTS = [
@@ -328,8 +330,8 @@
   /* ---------------- round 4: tap the mistake ---------------- */
   function gramRound() {
     round = 3; progress(0);
-    var set_ = [{ s: 'Sales rised in March.', w: 1, fix: 'rose', why: 'Now the real ones.', practice: 1 }].concat(pick(MISTAKES, 4)), i = 0, right = 0, REAL = set_.length - 1;
-    var w = screen('<div class="tag">Game 4 of 5 · Tap the mistake</div><h1>Find the <em>wrong</em> word</h1><p class="lede">Each sentence about the news graph has one mistake. Tap it.</p>' +
+    var set_ = [{ s: 'Sales rised in March.', w: 1, fix: 'rose', why: 'Now the real ones.', practice: 1 }].concat(shuffle(pick(MISTAKES.filter(function (m) { return m.art; }), 2).concat(pick(MISTAKES.filter(function (m) { return !m.art; }), 2)))), i = 0, right = 0, REAL = set_.length - 1;
+    var w = screen('<div class="tag">Game 4 of 5 · Tap the mistake</div><h1>Find the <em>wrong</em> word</h1><p class="lede">Each sentence has one grammar mistake. Tap the word that’s wrong.</p>' +
       '<div class="sent" data-s></div><p class="tip" data-tip></p><div class="fb" data-fb></div><div class="push"><button type="button" class="btn or" data-n hidden>Next →</button></div>');
     var fb = q(w, '[data-fb]'), nb = q(w, '[data-n]');
     function show() {
@@ -340,7 +342,7 @@
           var ok = k === m.w; if (!m.practice) { if (ok) right++; hit(ok); }
           [].forEach.call(box.querySelectorAll('.w'), function (c, j) { c.disabled = true; if (j === m.w) c.classList.add('ok'); });
           if (!ok) { b.classList.add('bad'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
-          fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = '<b>' + (ok ? 'Got it! ' : 'It was “' + m.s.split(' ')[m.w].replace(/[.]$/, '') + '”. ') + '</b>Use <b>' + m.fix + '</b>. ' + m.why;
+          fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = '<b>' + (ok ? 'Got it! ' : 'It was “' + m.s.split(' ')[m.w].replace(/[.]$/, '') + '”. ') + '</b>' + (m.fix === 'no article' ? 'Delete it. ' : 'Use <b>' + m.fix + '</b>. ') + m.why;
           progress(i / REAL); nb.hidden = false; nb.textContent = m.practice ? 'Now the real ones →' : i < set_.length - 1 ? 'Next →' : 'Last game →';
         };
         box.appendChild(b); box.appendChild(document.createTextNode(' '));
