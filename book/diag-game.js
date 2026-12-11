@@ -294,22 +294,23 @@
     })();
     q(w, '[data-startt]').onclick = function () {
       q(w, '[data-ready]').hidden = true; q(w, '[data-pr]').hidden = true; q(w, '[data-game]').hidden = false; next();
-      var bar = q(w, '.timer i');
+      var bar = q(q(w, '[data-game]'), '.timer i');
       timers.push(setInterval(function () { left--; bar.style.width = (left / 30 * 100) + '%'; progress(1 - left / 30); if (left <= 0) end(); }, 1000));
     };
     function next() {
+      var G = q(w, '[data-game]'), fb0 = q(G, '[data-fb]'); fb0.className = 'fb'; fb0.innerHTML = '';
       locked = false; var s = order[n % order.length]; n++;
-      q(w, 'svg').innerHTML = '<line x1="0" y1="118" x2="300" y2="118" stroke="#ccc"/><polyline fill="none" stroke="#F88B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="' +
+      q(G, 'svg').innerHTML = '<line x1="0" y1="118" x2="300" y2="118" stroke="#ccc"/><polyline fill="none" stroke="#F88B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="' +
         shapePts(s) + '"/>';
       var opts = shuffle([s].concat(pick(SHAPES.filter(function (x) { return x !== s; }), 3)));
-      var box = q(w, '.opts'); box.innerHTML = '';
+      var box = q(G, '.opts'); box.innerHTML = '';
       opts.forEach(function (o) {
         var b = h('button', 'opt', o.v); b.type = 'button';
         b.onclick = function () {
           if (locked) return; locked = true; seen++; var ok = o === s; if (ok) right++; hit(ok);
           b.classList.add(ok ? 'ok' : 'bad');
           if (!ok) [].forEach.call(box.children, function (c) { if (c.textContent === s.v) c.classList.add('ok'); });
-          var fb = q(w, '[data-fb]'); fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = ok ? '<b>Yes!</b>' : 'That line <b>' + s.v + '</b>.';
+          var fb = q(G, '[data-fb]'); fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = ok ? '<b>Yes!</b>' : 'That line <b>' + s.v + '</b>.';
           timers.push(setTimeout(function () { if (left > 0) next(); }, ok ? 450 : 1200));
         };
         box.appendChild(b);
