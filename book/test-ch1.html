@@ -3313,6 +3313,30 @@ if(window.OESync&&OESync.mountPanel){
 .spread.active .oe-dot{animation:oeFade .4s 1.4s both}
 }
 @keyframes oeLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){
+/* replay a card's drawing when the mouse moves onto it (or it's tapped) */
+.spread.active .tl-c.oe-hA .tl-ln{animation:oeDrawA .7s ease-out both}
+.spread.active .tl-c.oe-hA .tl-hi{animation:oeDrawSA .5s .45s ease-out both}
+.spread.active .tl-c.oe-hA .tl-pt,.spread.active .tl-c.oe-hA .tl-flag,.spread.active .tl-c.oe-hA .tl-pole{animation:oePopA .35s .6s cubic-bezier(.3,1.6,.5,1) both}
+.spread.active .tl-c.oe-hA .tl-dash,.spread.active .tl-c.oe-hA .tl-br,.spread.active .tl-c.oe-hA .tl-head{animation:oeFadeA .35s .7s both}
+@keyframes oeDrawA{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@keyframes oeDrawSA{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+@keyframes oePopA{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes oeFadeA{from{opacity:0}to{opacity:1}}
+.spread.active .tl-c.oe-hB .tl-ln{animation:oeDrawB .7s ease-out both}
+.spread.active .tl-c.oe-hB .tl-hi{animation:oeDrawSB .5s .45s ease-out both}
+.spread.active .tl-c.oe-hB .tl-pt,.spread.active .tl-c.oe-hB .tl-flag,.spread.active .tl-c.oe-hB .tl-pole{animation:oePopB .35s .6s cubic-bezier(.3,1.6,.5,1) both}
+.spread.active .tl-c.oe-hB .tl-dash,.spread.active .tl-c.oe-hB .tl-br,.spread.active .tl-c.oe-hB .tl-head{animation:oeFadeB .35s .7s both}
+@keyframes oeDrawB{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@keyframes oeDrawSB{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+@keyframes oePopB{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes oeFadeB{from{opacity:0}to{opacity:1}}
+.tl-c{cursor:default}
+}
 </style>
+<script>
+document.addEventListener('mouseover',function(e){var c=e.target.closest&&e.target.closest('.spread.active .tl-c');if(!c||(e.relatedTarget&&c.contains(e.relatedTarget)))return;
+  var a=c.classList.contains('oe-hA');c.classList.remove('oe-hA','oe-hB');c.classList.add(a?'oe-hB':'oe-hA')});
+</script>
 </body>
 </html>
