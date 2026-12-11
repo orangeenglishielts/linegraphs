@@ -2978,6 +2978,17 @@ function fbGate(){const sp=C.SPREADS[pos.s]||{};const did1=Object.values(results
   bk.onclick=()=>{fin();closeOverlay()};
   const iv=setInterval(()=>{if($('#ov').hidden||!$('#fbg-back')){fin();return}if(S.get('fb-1',null)&&!shown){shown=1;bk.textContent='Continue to Chapter 2';bk.className='btn'}},400)}
 {const _r2=render;render=function(dir,focus){_r2(dir,focus);paintFb1Nudge();setTimeout(fbGate,400)}}
+/* Test copy (Dec 2026): chapter feedback pops up when a student reaches a chapter review page and hasn't sent it yet. */
+const FB_POPPED={};
+function fbPop(){const sp=C.SPREADS[pos.s]||{};const m=/^c(\d)-review$/.exec(sp.id||'');if(!m)return;const n=m[1];
+  if(S.get('fb-'+n,null)||FB_POPPED[n]||!$('#ov').hidden||!FB_URL||FB_URL.startsWith('__'))return;FB_POPPED[n]=1;
+  openOverlay(`<span class="eyebrow">You’ve finished Chapter ${n}! 🎉</span><div data-feedback="${n}" class="fbgate"></div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="fbp-later">${n==='1'?'Back to the review page':'Not now'}</button></div>`,'Feedback on Chapter '+n);
+  const cd=$('#ov .card');if(cd)cd.classList.add('wide');const pageBoxes=$$('.spread [data-feedback="'+n+'"]');pageBoxes.forEach(x=>x.innerHTML='');fbBox($('#ov [data-feedback="'+n+'"]'));
+  let gone=0,shown=0;const bk=$('#fbp-later');
+  const fin=()=>{if(gone)return;gone=1;clearInterval(iv);pageBoxes.forEach(fbBox);paintFb1Nudge()};
+  bk.onclick=()=>{fin();closeOverlay()};
+  const iv=setInterval(()=>{if($('#ov').hidden||!$('#fbp-later')){fin();return}if(S.get('fb-'+n,null)&&!shown){shown=1;bk.textContent=n<'6'?'Continue':'Close';bk.className='btn'}},400)}
+{const _r3=render;render=function(dir,focus){_r3(dir,focus);setTimeout(fbPop,1200)}}
 paintAll();
 
 /* ---------------- phones: one activity at a time, writing steps, folded reviews ----------------
