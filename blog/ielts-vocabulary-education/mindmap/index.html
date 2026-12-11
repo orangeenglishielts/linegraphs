@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education vocabulary mind map</title>
+<meta name="claude:search" content="An interactive mind map of IELTS vocabulary for the topic of education. Six branches such as stages of education, ways of learning and assessment lead to collocations; tapping one opens a card with a watercolour picture, its band level, meaning, example sentence and related phrases. You can pan, zoom, test yourself with the words hidden and mark phrases as known.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF7F0,#1f1c19);--card:light-dark(#fff,#2a2622);--ink:light-dark(#292929,#f3eee6);--mute:light-dark(#5e5a55,#bdb5aa);--line:light-dark(#E7DFD2,#3c3631);--or:#F88B48;--ord:light-dark(#B4501A,#ffa774);--grbg:light-dark(#E3F3E8,#1f3326);--grd:light-dark(#2E6B43,#8fd4a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+mark{background:none;color:var(--ord);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-color:var(--or)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line);flex-wrap:wrap;background:var(--bg);z-index:2}
+.logo{height:40px;background:#FBF7F0;border-radius:8px;padding:2px 6px}
+.bar h1{font-size:clamp(20px,4.5vw,28px);flex:1 1 180px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tb{min-height:44px;min-width:44px;border:2px solid var(--line);border-radius:12px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-weight:700;font-size:14px}
+.tb i{font-size:20px}
+.tb[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#292929}
+.prog{font-size:14px;color:var(--mute);font-weight:500}
+</style>
+<header class="bar">
+<img class="logo" src="images/logo.png" alt="Orange English">
+<h1>Education vocabulary</h1>
+<div class="tools">
+<span class="prog" id="prog" style="align-self:center"></span>
+<button class="tb" id="test" aria-pressed="false" title="Hide the words and test yourself"><i class="ti ti-eye-off"></i>Test me</button>
+<button class="tb" id="zin" aria-label="Zoom in"><i class="ti ti-zoom-in"></i></button>
+<button class="tb" id="zout" aria-label="Zoom out"><i class="ti ti-zoom-out"></i></button>
+<button class="tb" id="fit" aria-label="Show the whole map"><i class="ti ti-arrows-maximize"></i></button>
+</div>
+</header>
+
+<style>
+.vp{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background-image:radial-gradient(light-dark(#E8DFD0,#34302b) 1px,transparent 1px);background-size:22px 22px}
+.vp.drag{cursor:grabbing}
+.world{position:absolute;left:0;top:0;width:1400px;height:1100px;transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.world.nt{transition:none}
+.world svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0}
+.ctr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ctr img,.ctr .ph{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid var(--or);background:#FDF5EB}
+.ctr span{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:34px;background:var(--bg);padding:0 10px;border-radius:10px}
+.br{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:18px;color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.18);white-space:nowrap}
+.br i{font-size:22px}
+.lf{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--card);border:2.5px solid var(--c);font-weight:700;font-size:16px;white-space:nowrap;transition:transform .15s,opacity .3s}
+.lf:hover{transform:translate(-50%,-50%) scale(1.06)}
+.th{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#FDF5EB;display:grid;place-items:center;flex:none;color:var(--c);font-size:24px}
+.th img{width:100%;height:100%;object-fit:cover}
+.lf .tx{transition:filter .2s}
+body.test .lf .tx{filter:blur(6px);opacity:.5}
+.lf.known::after{content:'';position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--grd) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.dim .lf:not(.on),.dim .br:not(.on){opacity:.25}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;font-size:14px;pointer-events:none;white-space:nowrap;opacity:.9}
+</style>
+<main class="vp" id="vp" aria-label="Mind map. Drag to move, use the zoom buttons to zoom.">
+<div class="world" id="world"><svg id="lines" aria-hidden="true"></svg></div>
+<div class="hint" id="hint">Tap a branch to zoom in. Tap a phrase to open it.</div>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(30,25,20,.45);display:grid;place-items:end center;z-index:5;animation:fi .2s}
+@media(min-width:700px){.scrim{place-items:center}}
+@keyframes fi{from{opacity:0}}
+.card{background:var(--card);width:min(440px,100%);max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;animation:up .25s cubic-bezier(.2,.7,.2,1)}
+@media(min-width:700px){.card{border-radius:26px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.card .pic{align-self:center;width:180px;height:180px;border-radius:24px;overflow:hidden;background:#FDF5EB;display:grid;place-items:center;font-size:80px;color:var(--c)}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.chead{display:flex;align-items:center;gap:10px}
+.chead h2{font-size:30px;flex:1}
+.kick{font-size:13px;font-weight:700;color:var(--c2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.band{font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--grbg);color:var(--grd)}
+.band.b8{background:light-dark(#FCE9DD,#3a2619);color:var(--ord)}
+.card p{margin:0}
+.exs{border-top:2px dashed var(--line);padding-top:10px;font-size:17px}
+.also{font-size:15px;color:var(--mute)}
+.also b{color:var(--ink)}
+.say,.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:inline-grid;place-items:center;font-size:22px;flex:none}
+.say{color:var(--ord)}
+.cbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cb{min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.cb.go{background:var(--or);border-color:var(--or);color:#292929}
+.cb.on{background:var(--grbg);border-color:var(--grd);color:var(--grd)}
+</style>
+<div id="pop"></div>
+
+<script>
+{
+const MAP={centre:{p:'Education',img:'topic-education'},branches:[
+{name:'Stages of education',icon:'stairs-up',col:'#F88B48',leaves:[
+{id:'nursery-school',p:'nursery school',k:'nursery',def:'a school for children aged about 3 to 5, before primary school',ex:'Many working parents send their children to nursery school from the age of three.',also:'go to / attend nursery'},
+{id:'primary-school',p:'primary school',k:'primary',def:'the first school children attend, usually from about 5 to 11',ex:'Children learn to read and write at primary school.',also:'primary education, primary teacher'},
+{id:'compulsory-education',p:'compulsory education',k:'compulsory',def:'the years of school that children must attend by law',ex:'In many countries, compulsory education lasts until the age of 16.',also:'compulsory subjects, make something compulsory'},
+{id:'higher-education',p:'higher education',def:'study at a university or college after school',ex:'More young people now go on to higher education than ever before.',also:'access to higher education'},
+{id:'further-education',p:'further education',def:'study after school that is not at university level, such as college courses',ex:'Adults can return to further education to learn new skills.',also:'a further education college'}]},
+{name:'Ways of learning',icon:'bulb',col:'#5FB27B',leaves:[
+{id:'distance-learning',p:'distance learning',def:'studying from home, with lessons delivered online or by post',ex:'For people in rural areas, distance learning offers a way to gain a degree.',also:'online learning, a distance-learning course'},
+{id:'face-to-face-learning',p:'face-to-face learning',k:'face-to-face',def:'learning with the teacher and students in the same room',ex:'Many students still prefer face-to-face learning to online classes.',also:'face-to-face classes / teaching'},
+{id:'rote-learning',p:'rote learning',k:'rote-learning',def:'learning by repeating something until you remember it, without understanding it',ex:'Critics argue that rote learning does not teach children to think for themselves.',also:'learn something by rote'},
+{id:'group-work',p:'group work',def:'tasks that students do together in small groups',ex:'Group work helps students develop teamwork and communication skills.',also:'work in groups, a group project'},
+{id:'autonomous-learning',p:'autonomous learning',def:'learning that students organise and control themselves',ex:'University courses expect a high level of autonomous learning.',also:'independent learning, learn at your own speed'}]},
+{name:'In the classroom',icon:'chalkboard',col:'#7B8FD1',leaves:[
+{id:'attention-span',p:'attention span',def:'how long someone can concentrate on one thing',ex:'Some teachers believe smartphones are shortening children’s attention span.',also:'a short / long attention span'},
+{id:'student-engagement',p:'student engagement',def:'how interested and involved students are in learning',ex:'Interactive lessons can increase student engagement.',also:'engage students, engaging lessons'},
+{id:'teacher-led-lessons',p:'teacher-led lessons',def:'lessons where the teacher talks and directs most of the activity',ex:'Teacher-led lessons can be efficient, but students may become passive.',also:'student-centred lessons (the opposite)'},
+{id:'fall-behind',p:'fall behind',def:'make less progress than others in your class',ex:'Pupils who miss lessons through illness can quickly fall behind.',also:'catch up (the opposite), fall behind with your work'},
+{id:'play-truant',p:'play truant',def:'stay away from school without permission',ex:'Children who play truant are more likely to leave school without qualifications.',also:'truancy, skip school (informal)'}]},
+{name:'Assessment',icon:'clipboard-check',col:'#D1677B',leaves:[
+{id:'sit-an-exam',p:'sit an exam',k:'exam',def:'take an exam',ex:'Students sit their final exams in June.',also:'take / pass / fail / resit an exam'},
+{id:'hand-in-an-assignment',p:'hand in an assignment',k:'hand in',def:'give your finished work to the teacher',ex:'Students must hand in their assignments by Friday.',also:'submit an assignment, a deadline'},
+{id:'practical-assessment',p:'practical assessment',def:'testing students by asking them to do a real task, not a written exam',ex:'Nursing students are tested through practical assessment in hospitals.',also:'continuous assessment, written assessment'},
+{id:'academic-performance',p:'academic performance',def:'how well a student does in their studies',ex:'Lack of sleep can have a negative effect on academic performance.',also:'academic achievement, academic results'},
+{id:'mark-students-work',p:'mark students’ work',k:'mark',def:'check and give a score to students’ work',ex:'Teachers often spend their evenings marking students’ work.',also:'a high / low mark, mark an essay'}]},
+{name:'University life',icon:'building-community',col:'#C9973A',leaves:[
+{id:'tuition-fees',p:'tuition fees',k:'tuition',def:'the money you pay to study at a university or college',ex:'Rising tuition fees may stop poorer students from going to university.',also:'pay / charge / abolish tuition fees'},
+{id:'study-abroad',p:'study abroad',def:'go to another country to study',ex:'Many students choose to study abroad to improve their language skills.',also:'an exchange programme, international students'},
+{id:'attend-a-lecture',p:'attend a lecture',k:'lecture',def:'go to a talk given by a university teacher',ex:'First-year students are expected to attend every lecture.',also:'give a lecture, a lecture hall, a lecturer'},
+{id:'office-hours',p:'office hours',def:'times when a lecturer is available to meet students',ex:'If you have questions, you can see your tutor during office hours.',also:'make an appointment, a tutorial'},
+{id:'write-a-thesis',p:'write a thesis',k:'thesis',def:'write a long piece of research for a degree',ex:'Master’s students spend their final year writing a thesis.',also:'a dissertation, submit a thesis'}]},
+{name:'Skills',icon:'tool',col:'#4FA3A0',leaves:[
+{id:'study-skills',p:'study skills',def:'ways of learning effectively, such as planning and note-taking',ex:'First-year students often need help with study skills.',also:'develop / improve study skills'},
+{id:'media-literacy',p:'media literacy',def:'the ability to understand and judge information in the media',ex:'Schools should teach media literacy so that children can recognise fake news.',also:'literacy and numeracy, digital literacy'},
+{id:'linguistic-skills',p:'linguistic skills',def:'the ability to use languages well',ex:'Living abroad is one of the best ways to improve your linguistic skills.',also:'language skills, a linguist'},
+{id:'bilingual',p:'bilingual',def:'able to speak two languages very well',ex:'Children who grow up bilingual often find it easier to learn a third language.',also:'monolingual, multilingual, bilingual education'},
+{id:'revise-for-an-exam',p:'revise for an exam',k:'revise',def:'study again what you have learned, before an exam',ex:'Most students revise for exams by making summaries and doing past papers.',also:'revision, a revision timetable'}]}
+]};
+
+const BANDS={"nursery-school": 7, "primary-school": 7, "compulsory-education": 7, "higher-education": 6, "further-education": 7, "distance-learning": 7, "face-to-face-learning": 6, "rote-learning": 7, "group-work": 6, "autonomous-learning": 8, "attention-span": 6, "student-engagement": 7, "teacher-led-lessons": 7, "fall-behind": 8, "sit-an-exam": 6, "hand-in-an-assignment": 7, "practical-assessment": 7, "academic-performance": 6, "mark-students-work": 7, "tuition-fees": 7, "study-abroad": 6, "attend-a-lecture": 7, "office-hours": 7, "write-a-thesis": 7, "study-skills": 6, "media-literacy": 8, "linguistic-skills": 7, "bilingual": 7, "revise-for-an-exam": 7, "play-truant": 9};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=1400,H=1100,CX=700,CY=550;
+let known={};try{known=JSON.parse(localStorage.getItem('oe-mm-edu')||'{}')}catch(e){}
+const saveK=()=>{try{localStorage.setItem('oe-mm-edu',JSON.stringify(known))}catch(e){}};
+const canSpeak='speechSynthesis' in window;let voice=null;
+const lv=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.fb){const i=document.createElement('i');i.className='ti ti-'+t.dataset.fb;i.setAttribute('aria-hidden','true');t.replaceWith(i)}},true);
+const img=(id,fb)=>`<img src="images/${esc(id)}.webp" alt="" data-fb="${esc(fb)}">`;
+const world=$('#world'),svg=$('#lines'),vp=$('#vp');
+const all=[];let lines='',html='';
+html+=`<button class="node ctr" style="left:${CX}px;top:${CY}px" id="ctrBtn" aria-label="Education: show whole map"><img src="images/${MAP.centre.img}.webp" alt="" data-fb="school"><span>${esc(MAP.centre.p)}</span></button>`;
+const n=MAP.branches.length;
+MAP.branches.forEach((b,i)=>{
+ const side=i<3?1:-1,row=i%3,bx=CX+side*305,by=CY+(row-1)*325;b.x=bx;b.y=by;
+ lines+=`<path d="M${CX} ${CY} C${CX+side*150} ${CY} ${bx-side*150} ${by} ${bx} ${by}" stroke="${b.col}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"/>`;
+ html+=`<button class="node br" data-b="${i}" style="left:${bx}px;top:${by}px;background:${b.col}"><i class="ti ti-${b.icon}" aria-hidden="true"></i>${esc(b.name)}</button>`;
+ const L=b.leaves.length;
+ b.leaves.forEach((l,j)=>{
+  const lx=bx+side*250,ly=by+(j-(L-1)/2)*60;
+  l.x=lx;l.y=ly;l.b=i;l.col=b.col;l.icon=b.icon;l.band=BANDS[l.id];all.push(l);
+  lines+=`<path d="M${bx+side*80} ${by} C${bx+side*150} ${by} ${lx-side*170} ${ly} ${lx-side*110} ${ly}" stroke="${b.col}" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  html+=`<button class="node lf" data-l="${all.length-1}" data-b="${i}" style="left:${lx}px;top:${ly}px;--c:${b.col}"><span class="th">${img(l.id,b.icon)}</span><span class="tx">${esc(l.p)}</span></button>`;
+ });
+});
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=lines;world.insertAdjacentHTML('beforeend',html);
+const markKnown=()=>{document.querySelectorAll('.lf').forEach(el=>el.classList.toggle('known',!!known[all[el.dataset.l].id]));const k=all.filter(l=>known[l.id]).length;$('#prog').textContent=`${k} of ${all.length} known`};
+markKnown();
+
+let S=1,X=0,Y=0;
+const apply=(anim=true)=>{world.classList.toggle('nt',!anim);world.style.transform=`translate(${X}px,${Y}px) scale(${S})`};
+const fit=()=>{const r=vp.getBoundingClientRect();S=Math.min(r.width/1340,r.height/1020);X=r.width/2-CX*S;Y=r.height/2-CY*S;apply();focusB(null)};
+const zoomAt=(f,px,py)=>{const r=vp.getBoundingClientRect();px=px??r.width/2;py=py??r.height/2;const ns=Math.min(2.2,Math.max(.2,S*f));X=px-(px-X)*ns/S;Y=py-(py-Y)*ns/S;S=ns;apply()};
+function focusB(i){world.classList.toggle('dim',i!=null);document.querySelectorAll('.br,.lf').forEach(el=>el.classList.toggle('on',i!=null&&+el.dataset.b===i))}
+function zoomBranch(i){const b=MAP.branches[i],ls=b.leaves;const xs=[b.x,...ls.map(l=>l.x)],ys=[b.y,...ls.map(l=>l.y)];
+ const x0=Math.min(...xs)-125,x1=Math.max(...xs)+125,y0=Math.min(...ys)-45,y1=Math.max(...ys)+45;const r=vp.getBoundingClientRect();
+ S=Math.min(1.3,r.width/(x1-x0),r.height/(y1-y0));X=r.width/2-(x0+x1)/2*S;Y=r.height/2-(y0+y1)/2*S;apply();focusB(i)}
+$('#fit').onclick=fit;$('#zin').onclick=()=>zoomAt(1.25);$('#zout').onclick=()=>zoomAt(.8);
+$('#test').onclick=e=>{const on=document.body.classList.toggle('test');e.currentTarget.setAttribute('aria-pressed',on)};
+let drag=null,moved=false;
+vp.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,X,Y,id:e.pointerId};moved=false});
+vp.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;if(!moved){moved=true;vp.classList.add('drag');try{vp.setPointerCapture(drag.id)}catch(_){}}X=drag.X+dx;Y=drag.Y+dy;apply(false)});
+const end=()=>{drag=null;vp.classList.remove('drag')};
+vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
+vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(e.deltaY<0?1.1:.9,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+world.addEventListener('click',e=>{if(moved)return;const br=e.target.closest('.br'),lf=e.target.closest('.lf');
+ if(br)zoomBranch(+br.dataset.b);else if(lf)openCard(+lf.dataset.l);else if(e.target.closest('#ctrBtn'))fit();
+ $('#hint').hidden=true});
+
+const hl=(ex,p)=>{const k=ex.toLowerCase().indexOf(p.toLowerCase().split(' ')[0]);return esc(ex).replace(new RegExp(p.split(' ').map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+'),'i'),m=>`<mark>${m}</mark>`)};
+let cur=-1;
+function openCard(k){cur=k;const l=all[k],b=MAP.branches[l.b];
+ $('#pop').innerHTML=`<div class="scrim" id="scrim"><div class="card" role="dialog" aria-modal="true" aria-label="${esc(l.p)}" style="--c:${b.col};--c2:${b.col}">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="kick" style="color:${b.col}"><span>${esc(b.name)}</span>${l.band?`<span class="band${l.band>=8?' b8':''}">Band ${l.band}</span>`:''}</div><button class="x" id="cx" aria-label="Close"><i class="ti ti-x"></i></button></div>
+ <div class="pic">${img(l.id,b.icon)}</div>
+ <div class="chead"><h2>${esc(l.p)}</h2>${canSpeak?`<button class="say" data-say="${esc(l.p)}" aria-label="Listen"><i class="ti ti-volume"></i></button>`:''}</div>
+ <p>${esc(l.def[0].toUpperCase()+l.def.slice(1))}.</p>
+ <p class="exs">${hl(l.ex,l.p)}${canSpeak?` <button class="say" data-say="${esc(l.ex)}" aria-label="Listen to the example" style="width:36px;height:36px;font-size:18px;vertical-align:middle"><i class="ti ti-volume"></i></button>`:''}</p>
+ <p class="also"><b>Also useful:</b> ${esc(l.also)}</p>
+ <div class="cbtns"><button class="cb${known[l.id]?' on':''}" id="kn"><i class="ti ti-${known[l.id]?'circle-check':'circle'}"></i>${known[l.id]?'I know this':'Mark as known'}</button><button class="cb go" id="nx">Next<i class="ti ti-arrow-right"></i></button></div>
+ </div></div>`;
+ $('#cx').focus();
+}
+const close=()=>{$('#pop').innerHTML=''};
+$('#pop').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)return speak(s.dataset.say);
+ if(e.target.id==='scrim'||e.target.closest('#cx'))return close();
+ if(e.target.closest('#kn')){const id=all[cur].id;known[id]=!known[id];if(!known[id])delete known[id];saveK();markKnown();openCard(cur)}
+ if(e.target.closest('#nx'))openCard((cur+1)%all.length)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('resize',()=>fit());
+fit();
+}
+</script>
+</body>
+</html>
