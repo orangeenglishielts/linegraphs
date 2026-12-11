@@ -2733,7 +2733,7 @@ const ga=(()=>{try{
   render=function(dir,focus){_render(dir,focus);if(pos.s===lastSeen)return;lastSeen=pos.s;const sp=C.SPREADS[pos.s]||{};
     ptSend();pt.sp=sp;pt.act=Date.now();
     ga('book_page',{chapter:String(sp.ch||0),page_id:sp.id||String(pos.s),page_name:sp.title||'',page_number:pos.s+1});
-    try{if(window.oeClarity){oeClarity.tag('chapter',String(sp.ch||0));oeClarity.tag('page',sp.id||String(pos.s))}}catch(e){}
+    try{if(window.oeClarity){oeClarity.tag('feedback_id',fbSid());oeClarity.tag('chapter',String(sp.ch||0));oeClarity.tag('page',sp.id||String(pos.s))}}catch(e){}
     if(/^c\d-review$/.test(sp.id||'')){ga('chapter_review_reached',{chapter:String(sp.ch)});try{if(window.oeClarity)oeClarity.event('chapter_'+sp.ch+'_review_reached')}catch(e){}}};
 }
 { // first answer to each activity item
