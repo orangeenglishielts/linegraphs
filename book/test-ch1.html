@@ -3233,5 +3233,32 @@ if(window.OESync&&OESync.mountPanel){
 })();
 </script>
 <script src="../site-images/oe-shift.js"></script>
+<!-- Step colours (test copy, Dec 2026): a soft tint behind each step of a chapter -->
+<style id="oe-step-colours">
+.spread[data-kind]{--tint:#FBF9F4;--tintline:rgba(41,41,41,.08);--tintink:var(--orange-ink)}
+.spread[data-kind="discover"]{--tint:#FFF4EB;--tintline:#F8C9A6;--tintink:#A84A12}
+.spread[data-kind="understand"]{--tint:#F0F6FB;--tintline:#BBD5EA;--tintink:#2F6690}
+.spread[data-kind="practise"]{--tint:#F0F7F1;--tintline:#B9DDC2;--tintink:#2B6E43}
+.spread[data-kind="apply"]{--tint:#FCF6E6;--tintline:#EBD39A;--tintink:#8A6100}
+.spread[data-kind="improve"]{--tint:#F6F2FB;--tintline:#D3C6EC;--tintink:#5B4596}
+.spread[data-kind] .page>.pghead{background:var(--tint);border:1.5px solid var(--tintline);border-radius:12px;padding:8px 12px;margin-left:-4px;margin-right:-4px}
+.spread[data-kind] .page>.pghead .eyebrow{color:var(--tintink)}
+.spread[data-kind] .page>.pghead~h2,.spread[data-kind] .page>.pghead~h3{color:var(--tintink)}
+.spread[data-kind] .mnote{background:var(--tint);border-color:var(--tintink)!important;border-radius:0 10px 10px 0;padding:8px 10px 8px 12px}
+.spread[data-kind] .page.left .mnote{border-radius:10px 0 0 10px}
+.spread[data-kind] .takeaway{background:var(--tint);border:0;border-left:4px solid var(--tintink);border-radius:0 12px 12px 0;padding:12px 14px}
+.spread[data-kind] .mnote b,.spread[data-kind] .takeaway b{color:var(--tintink)!important}
+.spread[data-kind] .page{background:var(--tint)}
+.spread[data-kind] .page>.pghead{background:rgba(255,255,255,.6)}
+</style>
+<script>
+(function(){
+  function kind(t){t=(t||'').toLowerCase();
+    if(/discover/.test(t))return'discover';if(/understand/.test(t))return'understand';if(/practi[cs]e/.test(t))return'practise';
+    if(/apply|writing task|chapter challenge/.test(t))return'apply';if(/improve|review|portfolio/.test(t))return'improve';return'';}
+  function tag(){document.querySelectorAll('.spread').forEach(function(s){if(s.dataset.kind)return;var e=s.querySelector('.eyebrow');var k=kind(e&&e.textContent);if(k)s.dataset.kind=k;});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){tag();setTimeout(tag,500);});else{tag();setTimeout(tag,500);}
+})();
+</script>
 </body>
 </html>
