@@ -103,7 +103,7 @@
     ".oeg .body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}" +
     ".oeg .in{max-width:480px;margin:0 auto;padding:6px 18px 24px;min-height:100%;display:flex;flex-direction:column}" +
     ".oeg .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#A84A12;margin-top:6px}" +
-    ".oeg h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;margin:6px 0 6px}.oeg h1 em{font-style:italic;font-weight:400;color:#A84A12}" +
+    ".oeg h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;margin:6px 0 6px}.oeg h1 em{font-style:normal;font-weight:inherit;color:#A84A12}" +
     ".oeg .lede{font-size:15px;color:#55534E;line-height:1.45;margin:0 0 10px}" +
     ".oeg .btn{display:block;width:100%;border:0;border-radius:12px;padding:16px 18px;font:700 17px Inter,sans-serif;cursor:pointer;background:#292929;color:#fff;box-shadow:0 4px 0 #000;margin-top:12px;-webkit-tap-highlight-color:transparent}" +
     ".oeg .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}.oeg .btn.or{background:#F88B48;color:#292929;box-shadow:0 4px 0 #C2652A}.oeg .btn[disabled]{opacity:.3;cursor:default;box-shadow:none}" +
