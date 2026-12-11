@@ -3,7 +3,7 @@
    "How strong is your Task 1?" game diagnostic (test version, Dec 2026)
    Five short thumb-only rounds, shown before Chapter 1 to new students:
      1 Draw the line ........ reading a graph        (Chapter 1)
-     2 Report it or skip it . choosing key features  (Chapter 1)
+     2 In or out? ........... choosing key features  (Chapter 1)
      3 Shape match (30 s) ... trend verbs            (Chapter 2)
      4 Tap the mistake ...... grammar for data       (Chapter 3)
      5 True or false ........ comparisons            (Chapter 4)
@@ -62,7 +62,7 @@
     { s: 'Online reading rised steadily over the period.', w: 2, fix: 'rose', why: '“Rise” is irregular: rise, rose, risen.' },
     { s: 'In 2024, print reading fell by 26%.', w: 5, fix: 'to', why: 'It fell <b>to</b> 26% (the new level). It fell <b>by</b> 38 points.' },
     { s: 'Online reading reached 74 in 2024.', w: 3, fix: '74%', why: 'A figure without its unit is incomplete.' },
-    { s: 'In 2020, online reading has risen to 70%.', w: 4, fix: 'rose', why: 'A finished time in the past needs the past simple.' },
+    { s: 'In 2004, print reading is at 64%.', w: 4, fix: 'was', why: 'A finished time in the past needs the past tense.' },
     { s: 'Print reading droped sharply after 2012.', w: 2, fix: 'dropped', why: 'Double the p: drop, dropped.' },
     { s: 'Online reading overtook print in 2012 and 2016.', w: 4, fix: 'between', why: 'The crossover happened <b>between</b> the two years.' }
   ];
@@ -173,7 +173,7 @@
     var w = screen('<div class="tag">Before you start</div><h1>How strong is <em>your</em> Task 1?</h1><p class="lede">Five quick games, about four minutes. No typing. At the end you get your Task 1 profile and the chapter to focus on.</p>' +
       '<ul class="games">' +
       '<li><span class="ic">✏️</span><span><b>Draw the line</b><small>Turn words into a graph</small></span></li>' +
-      '<li><span class="ic">👉</span><span><b>Report it or skip it</b><small>Swipe the sentences</small></span></li>' +
+      '<li><span class="ic">👉</span><span><b>In or out?</b><small>Swipe the sentences that belong in your answer</small></span></li>' +
       '<li><span class="ic">⏱️</span><span><b>Shape match</b><small>30 seconds, as many as you can</small></span></li>' +
       '<li><span class="ic">🔍</span><span><b>Tap the mistake</b><small>Find the wrong word</small></span></li>' +
       '<li><span class="ic">⚖️</span><span><b>True or false</b><small>Check the graph, fast</small></span></li></ul>' +
@@ -236,9 +236,9 @@
     round = 1; progress(0);
     var keep = pick(CARDS.filter(function (c) { return c.keep; }), 3), skip = pick(CARDS.filter(function (c) { return !c.keep; }), 3);
     var deck = shuffle(keep.concat(skip)), i = 0, right = 0, busy = false;
-    var w = screen('<div class="tag">Game 2 of 5 · Report it or skip it</div><h1>Would an examiner <em>want</em> this?</h1><p class="lede">Swipe right to report it, left to skip it. Or tap the buttons.</p>' +
+    var w = screen('<div class="tag">Game 2 of 5 · In or out?</div><h1>Would you put this in your <em>Task 1</em> answer?</h1><p class="lede">Swipe right to put it in, left to leave it out. Or tap the buttons.</p>' +
       '<div class="card" data-card><span class="cnt" data-cnt></span><span data-t></span></div>' +
-      '<div class="two"><button type="button" class="btn no" data-ans="0">← Skip it</button><button type="button" class="btn yes" data-ans="1">Report it →</button></div>' +
+      '<div class="two"><button type="button" class="btn no" data-ans="0">✗ Leave it out</button><button type="button" class="btn yes" data-ans="1">✓ Put it in</button></div>' +
       '<div class="fb" data-fb></div>');
     var card = q(w, '[data-card]'), fb = q(w, '[data-fb]');
     function show() { card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = 1; card.className = 'card'; q(w, '[data-t]').textContent = deck[i].t; q(w, '[data-cnt]').textContent = (i + 1) + ' / ' + deck.length; }
