@@ -108,7 +108,7 @@
     ".oeg .btn{display:block;width:100%;border:0;border-radius:12px;padding:16px 18px;font:700 17px Inter,sans-serif;cursor:pointer;background:#292929;color:#fff;box-shadow:0 4px 0 #000;margin-top:12px;-webkit-tap-highlight-color:transparent}" +
     ".oeg .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}.oeg .btn.or{background:#F88B48;color:#292929;box-shadow:0 4px 0 #C2652A}.oeg .btn[disabled]{opacity:.3;cursor:default;box-shadow:none}" +
     ".oeg .link{display:block;margin:12px auto 0;background:none;border:0;font:500 14px Inter,sans-serif;color:#6E6B64;text-decoration:underline;cursor:pointer;padding:6px}" +
-    ".oeg .push{margin-top:auto}" +
+    ".oeg .push{margin-top:auto}.oeg .prac{display:inline-block;background:#292929;color:#fff;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:99px;margin-left:8px;vertical-align:2px}.oeg .tip{font-family:'OE Caveat',cursive;font-size:22px;color:#A84A12;text-align:center;margin:2px 0 0}" +
     ".oeg .games{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}.oeg .games li{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid rgba(41,41,41,.12);border-radius:12px;padding:10px 12px;font-size:15px}" +
     ".oeg .games b{display:block}.oeg .games small{color:#6E6B64}.oeg .games .ic{flex:0 0 34px;height:34px;border-radius:10px;background:#FDE8DA;display:grid;place-items:center;font-size:18px}" +
     ".oeg svg.ch{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;border-radius:12px}" +
@@ -178,28 +178,31 @@
       '<li><span class="ic">🔍</span><span><b>Tap the mistake</b><small>Find the wrong word</small></span></li>' +
       '<li><span class="ic">⚖️</span><span><b>True or false</b><small>Check the graph, fast</small></span></li></ul>' +
       '<div class="push"><button type="button" class="btn or" data-go1>Let’s play →</button></div>');
-    q(w, '[data-go1]').onclick = drawRound;
+    q(w, '[data-go1]').onclick = function () { drawRound(true); };
   }
 
   /* ---------------- round 1: draw the line ---------------- */
-  function drawRound() {
+  var PRAC_DRAW = { x: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], target: [20, 28, 36, 44, 52, 60], title: 'Cups of coffee sold per day (hundreds)', unit: '' };
+  function drawRound(practice) {
     round = 0; progress(0);
     var W = 360, H = 230, L = 36, R = 12, T = 22, B = 30, PW = W - L - R, PH = H - T - B, STEPS = 100, ymax = 80;
-    var w = screen('<div class="tag">Game 1 of 5 · Draw the line</div><h1>Can you <em>draw</em> it?</h1>' +
-      '<div class="brief">Online news reading <b>started at 18% in 2004</b>, rose steadily, <b>overtook print between 2012 and 2016</b> and <b>reached 74% by 2024</b>.</div>' +
-      '<svg class="ch" viewBox="0 0 360 230" aria-label="Draw the online line from left to right"></svg>' +
-      '<div class="lg"><span><i style="border-color:#292929;border-top-style:dashed"></i>Print (given)</span><span><i style="border-color:#F88B48"></i>Online (you draw)</span></div>' +
+    var D = practice ? PRAC_DRAW : { x: NEWS.x, target: NEWS.online, given: NEWS.print, title: '% of adults who read the news online and in print', unit: '%' };
+    var w = screen('<div class="tag">Game 1 of 5 · Draw the line' + (practice ? '<span class="prac">Practice</span>' : '') + '</div><h1>Can you <em>draw</em> it?</h1>' +
+      (practice ? '<div class="brief">Coffee sales <b>started at 20 in January</b> and <b>rose steadily to 60 by June</b>.</div><p class="tip">Put your finger on the orange dot and draw to the right ➝</p>'
+        : '<div class="brief">Online news reading <b>started at 18% in 2004</b>, rose steadily, <b>overtook print between 2012 and 2016</b> and <b>reached 74% by 2024</b>.</div>') +
+      '<svg class="ch" viewBox="0 0 360 230" aria-label="Draw the line from left to right"></svg>' +
+      (practice ? '' : '<div class="lg"><span><i style="border-color:#292929;border-top-style:dashed"></i>Print (given)</span><span><i style="border-color:#F88B48"></i>Online (you draw)</span></div>') +
       '<div class="fb" data-fb></div><div class="push"><button type="button" class="btn" data-check disabled>Draw from left to right</button></div>');
     var svg = q(w, 'svg'), NSv = 'http://www.w3.org/2000/svg';
     function el(n, a) { var e = document.createElementNS(NSv, n); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
     var xp_ = function (i) { return L + PW * i / 5; }, yp = function (v) { return T + PH * (1 - v / ymax); };
-    el('text', { x: L, y: 12, 'class': 'ttl' }).textContent = '% of adults who read the news online and in print';
-    for (var v = 0; v <= ymax; v += 20) { el('line', { x1: L, x2: W - R, y1: yp(v), y2: yp(v), stroke: '#292929', 'stroke-opacity': v ? 0.1 : 0.5 }); el('text', { x: L - 5, y: yp(v) + 3.5, 'text-anchor': 'end', 'class': 'gt' }).textContent = v + '%'; }
-    NEWS.x.forEach(function (t, i) { el('text', { x: xp_(i), y: H - B + 15, 'text-anchor': 'middle', 'class': 'gt' }).textContent = t; });
-    el('polyline', { points: NEWS.print.map(function (v, i) { return xp_(i) + ',' + yp(v); }).join(' '), fill: 'none', stroke: '#292929', 'stroke-width': 2.5, 'stroke-dasharray': '6 5' });
+    el('text', { x: L, y: 12, 'class': 'ttl' }).textContent = D.title;
+    for (var v = 0; v <= ymax; v += 20) { el('line', { x1: L, x2: W - R, y1: yp(v), y2: yp(v), stroke: '#292929', 'stroke-opacity': v ? 0.1 : 0.5 }); el('text', { x: L - 5, y: yp(v) + 3.5, 'text-anchor': 'end', 'class': 'gt' }).textContent = v + D.unit; }
+    D.x.forEach(function (t, i) { el('text', { x: xp_(i), y: H - B + 15, 'text-anchor': 'middle', 'class': 'gt' }).textContent = t; });
+    if (D.given) el('polyline', { points: D.given.map(function (v, i) { return xp_(i) + ',' + yp(v); }).join(' '), fill: 'none', stroke: '#292929', 'stroke-width': 2.5, 'stroke-dasharray': '6 5' });
     var path = el('path', { fill: 'none', stroke: '#F88B48', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-    el('circle', { cx: xp_(0), cy: yp(18), r: 6, fill: '#F88B48', stroke: '#fff', 'stroke-width': 2 });
-    var drawn = []; for (var k = 0; k <= STEPS; k++) drawn.push(null); drawn[0] = 18;
+    el('circle', { cx: xp_(0), cy: yp(D.target[0]), r: 6, fill: '#F88B48', stroke: '#fff', 'stroke-width': 2 });
+    var drawn = []; for (var k = 0; k <= STEPS; k++) drawn.push(null); drawn[0] = D.target[0];
     var drawing = false, done = false, btn = q(w, '[data-check]');
     function valAt(vals, t) { var f = t * (vals.length - 1), i = Math.min(vals.length - 2, Math.floor(f)); return vals[i] + (vals[i + 1] - vals[i]) * (f - i); }
     function move(e) {
@@ -209,14 +212,20 @@
       for (var j = last + 1; j <= k; j++) drawn[j] = drawn[last] + (val - drawn[last]) * (j - last) / (k - last);
       var d = '', pen = false; for (var m = 0; m <= STEPS; m++) { if (drawn[m] === null) { pen = false; continue; } d += (pen ? 'L' : 'M') + (L + PW * m / STEPS).toFixed(1) + ',' + yp(drawn[m]).toFixed(1); pen = true; }
       path.setAttribute('d', d);
-      var full = drawn.every(function (x) { return x !== null; }); btn.disabled = !full; btn.textContent = full ? 'Check my line' : 'Keep going to 2024';
+      var full = drawn.every(function (x) { return x !== null; }); btn.disabled = !full; btn.textContent = full ? 'Check my line' : 'Keep going to ' + D.x[D.x.length - 1];
     }
     svg.addEventListener('pointerdown', function (e) { if (done) return; drawing = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} move(e); e.preventDefault(); });
     svg.addEventListener('pointermove', function (e) { if (drawing && !done) move(e); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { svg.addEventListener(n, function () { drawing = false; }); });
     btn.onclick = function () {
-      if (done) { featRound(); return; }
+      if (done) { if (practice) drawRound(false); else featRound(); return; }
       done = true;
+      if (practice) {
+        el('polyline', { points: D.target.map(function (v, i) { return xp_(i) + ',' + yp(v); }).join(' '), fill: 'none', stroke: '#2B6E43', 'stroke-width': 3.5, 'stroke-linecap': 'round' });
+        var e2 = 0; for (var k2 = 0; k2 <= STEPS; k2++) e2 += Math.abs(drawn[k2] - valAt(D.target, k2 / STEPS)); e2 /= STEPS + 1;
+        var f2 = q(w, '[data-fb]'); f2.className = 'fb ok'; f2.innerHTML = '<b>' + Math.max(0, Math.round(100 - e2 / ymax * 320)) + '% match.</b> The green line is the real one. That’s all there is to it.';
+        btn.textContent = 'Now the real one →'; btn.className = 'btn or'; return;
+      }
       el('polyline', { points: NEWS.online.map(function (v, i) { return xp_(i) + ',' + yp(v); }).join(' '), fill: 'none', stroke: '#2B6E43', 'stroke-width': 3.5, 'stroke-linecap': 'round' });
       var err = 0; for (var k = 0; k <= STEPS; k++) err += Math.abs(drawn[k] - valAt(NEWS.online, k / STEPS)); err /= STEPS + 1;
       var pct = Math.max(0, Math.round(100 - err / ymax * 320));
@@ -235,20 +244,20 @@
   function featRound() {
     round = 1; progress(0);
     var keep = pick(CARDS.filter(function (c) { return c.keep; }), 3), skip = pick(CARDS.filter(function (c) { return !c.keep; }), 3);
-    var deck = shuffle(keep.concat(skip)), i = 0, right = 0, busy = false;
+    var deck = [{ t: 'Online reading rose over the period.', keep: 1, practice: 1, why: 'The main trend always goes in. Now the real ones.' }].concat(shuffle(keep.concat(skip))), i = 0, right = 0, busy = false, REAL = deck.length - 1;
     var w = screen('<div class="tag">Game 2 of 5 · In or out?</div><h1>Would you put this in your <em>Task 1</em> answer?</h1><p class="lede">Swipe right to put it in, left to leave it out. Or tap the buttons.</p>' +
-      '<div class="card" data-card><span class="cnt" data-cnt></span><span data-t></span></div>' +
+      '<div class="card" data-card><span class="cnt" data-cnt></span><span data-t></span></div><p class="tip" data-tip></p>' +
       '<div class="two"><button type="button" class="btn no" data-ans="0">✗ Leave it out</button><button type="button" class="btn yes" data-ans="1">✓ Put it in</button></div>' +
       '<div class="fb" data-fb></div>');
     var card = q(w, '[data-card]'), fb = q(w, '[data-fb]');
-    function show() { card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = 1; card.className = 'card'; q(w, '[data-t]').textContent = deck[i].t; q(w, '[data-cnt]').textContent = (i + 1) + ' / ' + deck.length; }
+    function show() { card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = 1; card.className = 'card'; q(w, '[data-t]').textContent = deck[i].t; q(w, '[data-cnt]').innerHTML = deck[i].practice ? '<span class="prac" style="margin:0">Practice</span>' : i + ' / ' + REAL; q(w, '[data-tip]').textContent = deck[i].practice ? 'This one belongs in. Swipe it right ➝' : ''; }
     function answer(a) {
       if (busy) return; busy = true;
-      var c = deck[i], ok = (a === 1) === !!c.keep; if (ok) right++; hit(ok);
+      var c = deck[i], ok = (a === 1) === !!c.keep; if (!c.practice) { if (ok) right++; hit(ok); }
       fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = '<b>' + (ok ? 'Yes! ' : 'Not quite. ') + '</b>' + c.why;
       card.style.transition = 'transform .3s ease, opacity .3s ease'; card.style.transform = 'translateX(' + (a ? 120 : -120) + '%) rotate(' + (a ? 12 : -12) + 'deg)'; card.style.opacity = 0;
-      progress((i + 1) / deck.length);
-      timers.push(setTimeout(function () { i++; busy = false; if (i < deck.length) show(); else { score.feat = right / deck.length; verbRound(); } }, ok ? 900 : 1700));
+      progress(i / REAL);
+      timers.push(setTimeout(function () { i++; busy = false; if (i < deck.length) show(); else { score.feat = right / REAL; verbRound(); } }, c.practice ? 1500 : ok ? 900 : 1700));
     }
     [].forEach.call(w.querySelectorAll('[data-ans]'), function (b) { b.onclick = function () { answer(+b.dataset.ans); }; });
     var sx = null, dx = 0;
@@ -263,18 +272,35 @@
   function verbRound() {
     round = 2; progress(0);
     var w = screen('<div class="tag">Game 3 of 5 · Shape match</div><h1>Which verb <em>fits</em> the line?</h1><p class="lede">30 seconds. As many as you can.</p>' +
-      '<div class="push" data-ready><button type="button" class="btn or" data-startt>Start the clock</button></div>' +
+      '<div data-pr><div class="shape"><span class="prac" style="margin:0 0 6px">Practice</span><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-label="A line shape"></svg></div><div class="opts"></div><p class="tip">No clock yet. Tap the verb that matches.</p><div class="fb" data-pfb></div></div>' +
+      '<div class="push" data-ready hidden><button type="button" class="btn or" data-startt>Start the clock ⏱️</button></div>' +
       '<div data-game hidden><div class="timer"><i></i></div><div class="shape"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-label="A line shape"></svg></div><div class="opts"></div><div class="fb" data-fb></div></div>');
     var left = 30, seen = 0, right = 0, order = shuffle(SHAPES), n = 0, locked = false;
+    function shapePts(s) { return s.p.map(function (p) { return (10 + p[0] * 2.8) + ',' + (112 - p[1] * 1.04); }).join(' '); }
+    (function practice() {
+      var s = SHAPES[0], pr = q(w, '[data-pr]');
+      q(pr, 'svg').innerHTML = '<line x1="0" y1="118" x2="300" y2="118" stroke="#ccc"/><polyline fill="none" stroke="#F88B48" stroke-width="5" stroke-linecap="round" points="' + shapePts(s) + '"/>';
+      var box = q(pr, '.opts'), done_ = false;
+      shuffle([s, SHAPES[2], SHAPES[5], SHAPES[7]]).forEach(function (o) {
+        var b = h('button', 'opt', o.v); b.type = 'button';
+        b.onclick = function () {
+          if (done_) return; done_ = true; var ok = o === s; b.classList.add(ok ? 'ok' : 'bad');
+          if (!ok) [].forEach.call(box.children, function (c) { if (c.textContent === s.v) c.classList.add('ok'); });
+          var f = q(pr, '[data-pfb]'); f.className = 'fb ' + (ok ? 'ok' : 'bad'); f.innerHTML = (ok ? '<b>Yes!</b> ' : 'That line <b>rose steadily</b>. ') + 'Now do as many as you can in 30 seconds.';
+          q(w, '[data-ready]').hidden = false;
+        };
+        box.appendChild(b);
+      });
+    })();
     q(w, '[data-startt]').onclick = function () {
-      q(w, '[data-ready]').hidden = true; q(w, '[data-game]').hidden = false; next();
+      q(w, '[data-ready]').hidden = true; q(w, '[data-pr]').hidden = true; q(w, '[data-game]').hidden = false; next();
       var bar = q(w, '.timer i');
       timers.push(setInterval(function () { left--; bar.style.width = (left / 30 * 100) + '%'; progress(1 - left / 30); if (left <= 0) end(); }, 1000));
     };
     function next() {
       locked = false; var s = order[n % order.length]; n++;
       q(w, 'svg').innerHTML = '<line x1="0" y1="118" x2="300" y2="118" stroke="#ccc"/><polyline fill="none" stroke="#F88B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="' +
-        s.p.map(function (p) { return (10 + p[0] * 2.8) + ',' + (112 - p[1] * 1.04); }).join(' ') + '"/>';
+        shapePts(s) + '"/>';
       var opts = shuffle([s].concat(pick(SHAPES.filter(function (x) { return x !== s; }), 3)));
       var box = q(w, '.opts'); box.innerHTML = '';
       opts.forEach(function (o) {
@@ -301,32 +327,32 @@
   /* ---------------- round 4: tap the mistake ---------------- */
   function gramRound() {
     round = 3; progress(0);
-    var set_ = pick(MISTAKES, 4), i = 0, right = 0;
+    var set_ = [{ s: 'Sales rised in March.', w: 1, fix: 'rose', why: 'Now the real ones.', practice: 1 }].concat(pick(MISTAKES, 4)), i = 0, right = 0, REAL = set_.length - 1;
     var w = screen('<div class="tag">Game 4 of 5 · Tap the mistake</div><h1>Find the <em>wrong</em> word</h1><p class="lede">Each sentence about the news graph has one mistake. Tap it.</p>' +
-      '<div class="sent" data-s></div><div class="fb" data-fb></div><div class="push"><button type="button" class="btn or" data-n hidden>Next →</button></div>');
+      '<div class="sent" data-s></div><p class="tip" data-tip></p><div class="fb" data-fb></div><div class="push"><button type="button" class="btn or" data-n hidden>Next →</button></div>');
     var fb = q(w, '[data-fb]'), nb = q(w, '[data-n]');
     function show() {
-      var m = set_[i], box = q(w, '[data-s]'); box.innerHTML = ''; fb.className = 'fb'; fb.innerHTML = ''; nb.hidden = true;
+      var m = set_[i], box = q(w, '[data-s]'); box.innerHTML = m.practice ? '<span class="prac" style="margin:0 0 6px;display:table;margin:0 auto 6px">Practice</span>' : ''; fb.className = 'fb'; fb.innerHTML = ''; nb.hidden = true; q(w, '[data-tip]').textContent = m.practice ? 'Tap the word that’s wrong' : '';
       m.s.split(' ').forEach(function (word, k) {
         var b = h('button', 'w', word); b.type = 'button';
         b.onclick = function () {
-          var ok = k === m.w; if (ok) right++; hit(ok);
-          [].forEach.call(box.children, function (c, j) { c.disabled = true; if (j === m.w) c.classList.add('ok'); });
+          var ok = k === m.w; if (!m.practice) { if (ok) right++; hit(ok); }
+          [].forEach.call(box.querySelectorAll('.w'), function (c, j) { c.disabled = true; if (j === m.w) c.classList.add('ok'); });
           if (!ok) { b.classList.add('bad'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
           fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = '<b>' + (ok ? 'Got it! ' : 'It was “' + m.s.split(' ')[m.w].replace(/[.]$/, '') + '”. ') + '</b>Use <b>' + m.fix + '</b>. ' + m.why;
-          progress((i + 1) / set_.length); nb.hidden = false; nb.textContent = i < set_.length - 1 ? 'Next →' : 'Last game →';
+          progress(i / REAL); nb.hidden = false; nb.textContent = m.practice ? 'Now the real ones →' : i < set_.length - 1 ? 'Next →' : 'Last game →';
         };
         box.appendChild(b); box.appendChild(document.createTextNode(' '));
       });
     }
-    nb.onclick = function () { i++; if (i < set_.length) show(); else { score.gram = right / set_.length; compRound(); } };
+    nb.onclick = function () { i++; if (i < set_.length) show(); else { score.gram = right / REAL; compRound(); } };
     show();
   }
 
   /* ---------------- round 5: true or false ---------------- */
   function compRound() {
     round = 4; progress(0);
-    var set_ = pick(FACTS, 5), i = 0, right = 0, busy = false;
+    var set_ = [{ s: 'Online reading was 74% in 2024.', a: 1, why: 'Check the last green point: 74. Now the real ones.', practice: 1 }].concat(pick(FACTS, 5)), i = 0, right = 0, busy = false, REAL = set_.length - 1;
     var W = 360, H = 170, L = 34, R = 10, T = 10, B = 24, PW = W - L - R, PH = H - T - B, yp = function (v) { return T + PH * (1 - v / 80); }, xp_ = function (i) { return L + PW * i / 5; };
     var grid = ''; for (var v = 0; v <= 80; v += 20) grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yp(v) + '" y2="' + yp(v) + '" stroke="#292929" stroke-opacity="' + (v ? 0.1 : 0.5) + '"/><text class="gt" x="' + (L - 4) + '" y="' + (yp(v) + 3.5) + '" text-anchor="end">' + v + '%</text>';
     NEWS.x.forEach(function (t, k) { grid += '<text class="gt" x="' + xp_(k) + '" y="' + (H - 8) + '" text-anchor="middle">' + t + '</text>'; });
@@ -335,15 +361,15 @@
       '<svg class="ch" viewBox="0 0 360 170" aria-label="Online and print news reading, 2004 to 2024">' + grid + line(NEWS.print, '#292929', 1) + line(NEWS.online, '#2B6E43') + '</svg>' +
       '<div class="lg"><span><i style="border-color:#2B6E43"></i>Online</span><span><i style="border-color:#292929;border-top-style:dashed"></i>Print</span></div>' +
       '<div class="card" data-card style="min-height:110px;font-size:19px"><span class="cnt" data-cnt></span><span data-t></span></div>' +
-      '<div class="two"><button type="button" class="btn no" data-ans="0">False</button><button type="button" class="btn yes" data-ans="1">True</button></div><div class="fb" data-fb></div>');
+      '<p class="tip" data-tip></p><div class="two"><button type="button" class="btn no" data-ans="0">False</button><button type="button" class="btn yes" data-ans="1">True</button></div><div class="fb" data-fb></div>');
     var fb = q(w, '[data-fb]'), card = q(w, '[data-card]');
-    function show() { card.className = 'card'; q(w, '[data-t]').textContent = set_[i].s; q(w, '[data-cnt]').textContent = (i + 1) + ' / ' + set_.length; }
+    function show() { card.className = 'card'; q(w, '[data-t]').textContent = set_[i].s; q(w, '[data-cnt]').innerHTML = set_[i].practice ? '<span class="prac" style="margin:0">Practice</span>' : i + ' / ' + REAL; q(w, '[data-tip]').textContent = set_[i].practice ? 'Look at the graph, then tap True or False' : ''; }
     [].forEach.call(w.querySelectorAll('[data-ans]'), function (b) {
       b.onclick = function () {
-        if (busy) return; busy = true; var f = set_[i], ok = +b.dataset.ans === f.a; if (ok) right++; hit(ok);
+        if (busy) return; busy = true; var f = set_[i], ok = +b.dataset.ans === f.a; if (!f.practice) { if (ok) right++; hit(ok); }
         card.classList.add(ok ? 'pop' : 'shake'); fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.innerHTML = '<b>' + (f.a ? 'True. ' : 'False. ') + '</b>' + f.why;
-        progress((i + 1) / set_.length);
-        timers.push(setTimeout(function () { i++; busy = false; if (i < set_.length) show(); else { score.comp = right / set_.length; results(); } }, ok ? 1000 : 1800));
+        progress(i / REAL);
+        timers.push(setTimeout(function () { i++; busy = false; if (i < set_.length) show(); else { score.comp = right / REAL; results(); } }, f.practice ? 1700 : ok ? 1000 : 1800));
       };
     });
     show();
