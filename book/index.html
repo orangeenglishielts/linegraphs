@@ -2249,9 +2249,11 @@ function aiFeedback(el,o){if(!AI_URL||AI_TASKS.indexOf(o.id)<0)return;const box=
   const saved=S.get('ai-'+o.id,null);if(saved)show(saved);
   btn.onclick=()=>{const f2=$('.f2',el),src=f2&&$$('textarea',f2).some(t=>t.value.trim())?f2:$('.f1',el);const fields={};$$('textarea',src).forEach(t=>fields[t.dataset.k]=t.value.trim().slice(0,1800));
     if(words(Object.values(fields).join(' '))<12){msg.textContent=AI_ERR.short;return}
+    const sig=aiNorm(Object.keys(fields).sort().map(k=>k+':'+fields[k]).join('|')),last=S.get('ai-'+o.id,null);
+    if(last&&last.sig===sig){show(last);msg.textContent='This is the same answer as last time, so here is the same feedback. Change something in your answer first, then ask again.';try{ga('ai_same',{task:o.id})}catch(e){}return}
     btn.disabled=true;msg.textContent='Reading your answer. This takes a few seconds.';
     fetch(AI_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'feedback',task:o.id,fields,did:aiDid(),fix:AI_FIX.indexOf(o.id)>=0})}).then(r=>r.json()).then(r=>{btn.disabled=false;
-      if(r&&r.ok){msg.textContent='';S.set('fix-'+o.id,{});const keep={good:r.good,band:r.band||'',points:r.points,next:r.next,fixes:Array.isArray(r.fixes)?r.fixes.slice(0,3):[]};S.set('ai-'+o.id,keep);show(keep);try{ga('ai_feedback',{task:o.id})}catch(e){}}else msg.textContent=AI_ERR[r&&r.error]||AI_ERR.x}).catch(()=>{btn.disabled=false;msg.textContent=AI_ERR.x})}}
+      if(r&&r.ok){msg.textContent='';S.set('fix-'+o.id,{});const keep={good:r.good,band:r.band||'',points:r.points,next:r.next,fixes:Array.isArray(r.fixes)?r.fixes.slice(0,3):[],sig};S.set('ai-'+o.id,keep);show(keep);try{ga('ai_feedback',{task:o.id})}catch(e){}}else msg.textContent=AI_ERR[r&&r.error]||AI_ERR.x}).catch(()=>{btn.disabled=false;msg.textContent=AI_ERR.x})}}
 A.write=(el,o)=>{el.classList.add('oe-workshop','oe-try');
   const fieldHTML=(pfx,vals)=>o.fields.map(f=>`<label class="small" for="${o.id}-${pfx}-${f.k}" style="display:block;font-weight:600;color:var(--dark);margin:10px 0 4px">${f.label}</label><textarea id="${o.id}-${pfx}-${f.k}" data-k="${f.k}" rows="${f.rows||4}" style="min-height:${(f.rows||4)*28}px" placeholder="${esc(f.ph||'')}">${esc((vals||{})[f.k]||'')}</textarea><div class="wc"></div>`).join('');
   const d1=S.get('d1-'+o.id,null),d2=S.get('d2-'+o.id,null),cur=S.get('w-'+o.id,{});
