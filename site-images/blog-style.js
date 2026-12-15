@@ -304,8 +304,8 @@ function isPost(){return /^\/(blog\/)?f\//.test(w.location.pathname)}
 function run(){
   [].forEach.call(d.querySelectorAll('img[src*="orangeenglishielts.github.io"]'),function(i){var u=i.getAttribute('src').split('/:/')[0];if(u!==i.getAttribute('src'))i.setAttribute('src',u)});
   var secs=[].slice.call(d.querySelectorAll('section'));
-  var blog=secs.filter(function(s){return s.querySelector('[data-aid=RSS_POST_DATE],[data-aid=RSS_FEEDS_RENDERED],[data-ux=BlogMainHeading]')&&(s.querySelector('[data-aid=RSS_FEED_CATEGORIES_RENDERED]')||/All Posts|Alle berichten/.test(s.textContent))});
-  /* GoDaddy's blog widget sometimes renders in Dutch ("Alle berichten"), so don't rely on the English label alone */
+  var blog=secs.filter(function(s){return s.querySelector('[data-aid=RSS_POST_DATE],[data-aid=RSS_FEEDS_RENDERED],[data-ux=BlogMainHeading]')&&(s.querySelector('[data-aid=RSS_VIEWPOST_SIDEBAR],[data-aid=RSS_FEED_CATEGORIES_RENDERED]')||/All Posts|All messages|Alle berichten/.test(s.textContent))});
+  /* GoDaddy's blog widget sometimes renders in Dutch ("Alle berichten"), and its English label changed to "All messages", so also detect it by the post sidebar */
   var outer=blog[0]; if(!outer)return;
   outer.classList.add('oe-blog');
   if(!isPost())return;
