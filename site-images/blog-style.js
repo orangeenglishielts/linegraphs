@@ -322,7 +322,38 @@ function run(){
   if(t&&t.tagName!=='H1'){var h1=d.createElement('h1');[].forEach.call(t.attributes,function(a){h1.setAttribute(a.name,a.value)});h1.classList.add('oe-title');h1.innerHTML=t.innerHTML;t.replaceWith(h1)}
   var pb=outer.querySelector('[data-ux=BlogContent]'),pc=outer.querySelector('[data-aid=RSS_POST_CATEGORIES]');if(pb&&w.oeDrills)w.oeDrills();if(pb){embeds(pb);options(pb);labels(pb);quiz(pb);annot(pb);if(n>=3){panels(pb);toc(pb)}}if(pb)share(pb);if(pb&&t0())addCta(pb,(pc?pc.textContent:'').toLowerCase(),(t0().textContent||'').toLowerCase());
   if(pb)rights(pb);
+  if(pb){byline();bio(pb);schema(pb)}
   if(!top0){top0=1;w.scrollTo(0,0)}
+}
+/* Author: byline under the post title, bio at the end of the post, and BlogPosting + Person structured data */
+var AU={name:'Lindsey',url:'https://orangeenglish.nl/about',id:'https://orangeenglish.nl/about#lindsey',img:'https://orangeenglishielts.github.io/linegraphs/site-images/lindsey-avatar.jpg',job:'IELTS teacher and former IELTS examiner'};
+function byline(){
+  var t=t0();if(!t||d.querySelector('.oe-by'))return;
+  var p=d.createElement('p');p.className='oe-by';
+  p.setAttribute('style','margin:-4px 0 14px!important;font-size:15px!important;line-height:1.5!important;color:#5E564E!important');
+  p.innerHTML='By <a href="'+AU.url+'" rel="author" style="color:#C4521E!important;font-weight:700;text-decoration:none">'+AU.name+'</a>, former IELTS examiner';
+  t.parentNode.insertBefore(p,t.nextSibling);
+}
+function bio(pb){
+  if(d.querySelector('.oe-bio'))return;
+  if(!d.getElementById('oe-bio-css')){var c=d.createElement('style');c.id='oe-bio-css';c.textContent='.oe-bio{display:flex;gap:18px;align-items:flex-start;margin:32px 0 8px;padding:20px 22px;border:1px solid #E6DCCD;border-radius:18px;background:#fff}.oe-bio img{width:84px;height:84px;flex:none;border-radius:50%;object-fit:cover;background:#A8C3A6}.oe-bio .oe-bio-k{margin:0 0 4px!important;font-size:12.5px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A5A3C!important}.oe-bio .oe-bio-n{margin:0 0 6px!important;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px!important;color:#292929!important}.oe-bio p{margin:0 0 8px!important;font-size:15.5px!important;line-height:1.55!important;color:#3D3731!important}.oe-bio a{color:#C4521E!important;font-weight:700}@media(max-width:520px){.oe-bio{flex-direction:column}}';d.head.appendChild(c)}
+  var b=d.createElement('aside');b.className='oe-bio';b.setAttribute('aria-label','About the author');
+  b.innerHTML='<img src="'+AU.img+'" alt="Lindsey, founder of Orange English" width="84" height="84" loading="lazy"><div>'+
+   '<p class="oe-bio-k">About the author</p><p class="oe-bio-n">Hi, I\u2019m Lindsey</p>'+
+   '<p>I\u2019m a British English teacher based in Amsterdam and the founder of Orange English. I was an IELTS examiner for Writing and Speaking for four years, and I\u2019ve also examined Cambridge English exams (CPE, CAE and FCE). I\u2019ve been preparing students for IELTS for more than 15 years, in China, India, Italy, the UK and the Netherlands, and I hold the DELTA, the CELTA and a PGCHE.</p>'+
+   '<p><a href="'+AU.url+'">More about Lindsey</a></p></div>';
+  pb.parentNode.insertBefore(b,pb.nextSibling);
+}
+var NLM={januari:1,februari:2,maart:3,april:4,mei:5,juni:6,juli:7,augustus:8,september:9,oktober:10,november:11,december:12,january:1,february:2,march:3,may:5,june:6,july:7,august:8,october:10};
+function shownDate(){var e=d.querySelector('[data-aid=RSS_POST_DATE]'),m=e&&e.textContent.trim().toLowerCase().match(/^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/);if(!m||!NLM[m[2]])return null;return m[3]+'-'+('0'+NLM[m[2]]).slice(-2)+'-'+('0'+m[1]).slice(-2)}
+function schema(pb){
+  if(d.getElementById('oe-ld'))return;
+  var u=w.location.origin+w.location.pathname,slug=w.location.pathname.split('/').pop(),mt=function(k){var e=d.querySelector('meta[property="'+k+'"],meta[name="'+k+'"]');return e?e.getAttribute('content'):undefined};
+  var s=d.createElement('script');s.type='application/ld+json';s.id='oe-ld';
+  var person={'@type':'Person','@id':AU.id,name:AU.name,url:AU.url,image:AU.img,jobTitle:AU.job,worksFor:{'@id':'https://orangeenglish.nl/#org'},knowsAbout:['IELTS','IELTS Academic Writing','IELTS Speaking','Cambridge English exams','English language teaching'],hasCredential:['DELTA','CELTA','PGCHE (Postgraduate Certificate in Higher Education)'].map(function(n){return {'@type':'EducationalOccupationalCredential',name:n}})};
+  var data={'@context':'https://schema.org','@graph':[{'@type':'BlogPosting','@id':u+'#post',mainEntityOfPage:u,url:u,headline:((t0()&&t0().textContent)||'').trim(),description:mt('og:description'),image:mt('og:image'),inLanguage:'en-GB',datePublished:shownDate()||undefined,author:{'@id':AU.id},publisher:{'@id':'https://orangeenglish.nl/#org'}},person,{'@type':'EducationalOrganization','@id':'https://orangeenglish.nl/#org',name:'Orange English',url:'https://orangeenglish.nl/',founder:{'@id':AU.id},sameAs:['https://www.youtube.com/@Orange-English-IELTS','https://www.instagram.com/orange_english_ielts/']}]};
+  var put=function(){s.textContent=JSON.stringify(data)};put();d.head.appendChild(s);
+  fetch('https://blog.apps.secureserver.net/v1/website/35418f61-2038-41e1-ab67-47129c7154b3/feed').then(function(r){return r.json()}).then(function(j){var p=(j.feed||[]).filter(function(x){return x.slug===slug})[0];if(!p)return;var bp=data['@graph'][0];bp.datePublished=p.date;if(p.publishedDate&&p.publishedDate>p.date)bp.dateModified=p.publishedDate;if(p.featuredImage)bp.image=p.featuredImage;if(p.categories&&p.categories.length)bp.articleSection=p.categories[0];put()}).catch(function(){});
 }
 /* Copyright line at the end of every blog post, under the share box */
 function rights(pb){
