@@ -4,6 +4,8 @@
 if(location.href==='about:srcdoc'){var pd=window.parent.document;if(!/godaddy\.com/.test(window.parent.location.hostname)&&!pd.getElementById('oe-blog-js')){var sc=pd.createElement('script');sc.id='oe-blog-js';sc.src=(document.currentScript&&document.currentScript.src)||'https://orangeenglishielts.github.io/linegraphs/site-images/blog-style.js';pd.head.appendChild(sc)}return}
 var w=window,d=document;
 if(w.__oeBlog)return; w.__oeBlog=1;
+/* Layout shift: keep the post hidden until run() has restyled it (at most 4 s), so the title, byline and contents box don't make the text jump */
+try{if(/^\/(blog\/)?f\//.test(w.location.pathname)){var hs=d.createElement('style');hs.id='oe-wait-css';hs.textContent='html.oe-wait [data-ux=BlogMain]{visibility:hidden!important}';d.head.appendChild(hs);d.documentElement.classList.add('oe-wait');setTimeout(function(){d.documentElement.classList.remove('oe-wait')},4000)}}catch(e){}
 /* Old /f/ post addresses: GoDaddy serves them with the homepage title and canonical, so send them to the /blog/f/ address with a real redirect (drops ?blogcategory). */
 try{var nav0=w.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var p0=nav0?new URL(nav0.name).pathname:w.location.pathname;if(/^\/f\/[^\/]+/.test(p0)){w.location.replace(w.location.origin+'/blog'+p0);return}}catch(e){}
 /* Orange English interactive blog exercises.
@@ -302,6 +304,7 @@ var css=""
 +".oe-post h2:not([data-ux=SectionHeading]){font-family:Fraunces,Georgia,serif!important;font-weight:700!important;font-size:clamp(24px,3.2vw,30px)!important;line-height:1.2!important;color:#292929!important;margin:1.6em 0 .5em!important}"
 +".oe-post h3:not(.oe-title):not([data-ux=BlogMainHeading]){font-family:Fraunces,Georgia,serif!important;font-weight:700!important;font-size:22px!important;color:#292929!important}"
 +".oe-post img{border-radius:16px}"
++".oe-post [data-ux=BlogContent] img{aspect-ratio:16/9;height:auto!important;object-fit:contain}"
 +".oe-post strong,.oe-post b{color:#292929}"
 +"@media (max-width:767px){.oe-pgrid{flex-direction:column!important;flex-wrap:nowrap!important}.oe-pgrid>.oe-side{order:2!important;margin-top:24px}}"
 +".oe-cta{background:#FBF1E8;border:1px solid #F0DCCB;border-radius:22px;padding:26px 24px;margin:36px 0 28px;font-family:'DM Sans',Arial,sans-serif}"
@@ -489,6 +492,9 @@ function run(){
   if(pb)rights(pb);
   if(pb){byline();bio(pb);schema(pb)}
   if(!top0){top0=1;w.scrollTo(0,0)}
+  if(pb)d.documentElement.classList.remove('oe-wait');
+  /* Layout shift: GoDaddy gives post images no width or height, so reserve a 16:9 box (most are 1280x720) and correct it from the real size */
+  [].forEach.call(pb?pb.querySelectorAll('img:not([data-oe-ar])'):[],function(i){i.setAttribute('data-oe-ar','1');var fit=function(){if(i.naturalWidth&&i.naturalHeight)i.style.aspectRatio=i.naturalWidth+'/'+i.naturalHeight};if(i.complete)fit();else i.addEventListener('load',fit)});
 }
 /* Author: byline under the post title, bio at the end of the post, and BlogPosting + Person structured data */
 var AU={name:'Lindsey',url:'https://orangeenglish.nl/about',id:'https://orangeenglish.nl/about#lindsey',img:'https://orangeenglishielts.github.io/linegraphs/site-images/lindsey-avatar.jpg',job:'IELTS teacher and former IELTS examiner'};
