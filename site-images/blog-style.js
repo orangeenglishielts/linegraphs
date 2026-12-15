@@ -96,7 +96,172 @@ function area(id,label,ph){var w0=el('div');var l=el('label','oe-dl',label);l.ht
 function finish(s,st,uid){var b=el('button','oe-db oe-go','Show a possible answer');b.type='button';s.appendChild(b);var c=el('div','oe-di');c.hidden=true;c.appendChild(el('p','oe-qt','Check your answer'));(st.check||[]).forEach(function(x,i){var l=el('label','oe-dc');var k=el('input');k.type='checkbox';k.id=uid+'c'+i;l.appendChild(k);l.appendChild(d.createTextNode(x));c.appendChild(l)});c.appendChild(el('p','oe-qt','One possible answer'));String(st.model).split('\n').forEach(function(m){c.appendChild(el('p','',m))});if(st.note)c.appendChild(el('p','',st.note));s.appendChild(c);b.addEventListener('click',function(){c.hidden=false;b.hidden=true;ev('blog_exercise_reveal')})}
 function write(s,st,uid){var a=area(uid+'t','Your version','Type here. Nothing is saved or sent.');s.appendChild(a[0]);finish(s,st,uid)}
 function build(s,st,uid){var ts=st.qs.map(function(q,i){var a=area(uid+'q'+i,q);s.appendChild(a[0]);return a[1]});s.appendChild(el('p','',st.out));var a=area(uid+'o','Your two or three sentences');s.appendChild(a[0]);finish(s,st,uid)}
-var KIND={sort:sort,pick:pick,tap:tap,write:write,build:build};
+/* Task 1 activities added 15 Dec 2026: order, spot, chartpick, stack, buildpie */
+/* ---------- shared drawing helpers ---------- */
+var OE_COLS=['#C4521E','#3F8A57','#E3A15C','#8A5A3C','#6E8FB0','#D9C9B7'];
+function svgEl(t,a){var e=d.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function pieSvg(slices,opt){/* slices: [[name,value,colour?]] values in % */
+ opt=opt||{};var r=opt.r||70,pad=8,W=opt.w||(2*r+2*pad),H=2*r+2*pad+(opt.label?26:0);
+ var s=svgEl('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img'});s.style.maxWidth=(opt.max||W)+'px';
+ var cx=W/2,cy=pad+r+(opt.label?26:0),a0=-Math.PI/2,tot=0;slices.forEach(function(x){tot+=x[1]});
+ if(opt.label){var tl=svgEl('text',{x:cx,y:17,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#292929'});tl.textContent=opt.label;s.appendChild(tl)}
+ slices.forEach(function(x,i){var v=x[1];if(v<=0)return;var a1=a0+2*Math.PI*v/Math.max(tot,100);var col=x[2]||OE_COLS[i%OE_COLS.length];
+  var p;if(v>=99.999){p=svgEl('circle',{cx:cx,cy:cy,r:r,fill:col})}else{var lg=(a1-a0)>Math.PI?1:0;
+  p=svgEl('path',{d:'M'+cx+' '+cy+'L'+(cx+r*Math.cos(a0))+' '+(cy+r*Math.sin(a0))+'A'+r+' '+r+' 0 '+lg+' 1 '+(cx+r*Math.cos(a1))+' '+(cy+r*Math.sin(a1))+'Z',fill:col,stroke:'#fff','stroke-width':2})}
+  s.appendChild(p);if(opt.labels!==false&&v>=7){var am=(a0+a1)/2,tx=svgEl('text',{x:cx+r*0.62*Math.cos(am),y:cy+r*0.62*Math.sin(am)+5,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#fff'});tx.textContent=Math.round(v)+'%';s.appendChild(tx)}
+  a0=a1});
+ return s}
+function legend(names){var l=el('div','oe-lg');names.forEach(function(n,i){var k=el('span','oe-lk');var sw=el('i');sw.style.background=OE_COLS[i%OE_COLS.length];k.appendChild(sw);k.appendChild(d.createTextNode(n));l.appendChild(k)});return l}
+
+/* ---------- order: tap the items from weakest to strongest (or first to last) ---------- */
+function order(s,st){
+ var it=st.items,next=0,miss=0,list=el('ol','oe-ol');
+ var pool=el('div','oe-di');pool.appendChild(el('p','oe-qt',st.prompt||'Tap them in order.'));
+ var shown=(st.show||it.map(function(_,i){return i}));
+ shown.forEach(function(k){var b=el('button','oe-db oe-dw',it[k].t);b.type='button';b.addEventListener('click',function(){
+  if(k===next){b.disabled=true;b.classList.add('ok');b.hidden=true;var li=el('li','oe-oli');li.appendChild(el('p','oe-qt',it[k].t));li.appendChild(el('p','oe-ow',it[k].why));list.appendChild(li);next++;ev('blog_exercise_answer');
+   if(next===it.length){var f=el('p','oe-df');var bb=el('b','',miss?'Done. ':'Perfect. ');f.appendChild(bb);f.appendChild(d.createTextNode(miss?('You needed '+miss+' extra '+(miss>1?'tries':'try')+'. '+(st.done||'')):(st.done||'')));s.appendChild(f);pool.hidden=true;hint.hidden=true}}
+  else{miss++;b.classList.add('no');setTimeout(function(){b.classList.remove('no')},700);hint.textContent=st.hint||'Not that one yet. Which is weaker?';hint.hidden=false}
+ });pool.appendChild(b)});
+ var hint=el('p','oe-hn');hint.hidden=true;pool.appendChild(hint);
+ s.appendChild(pool);s.appendChild(list)}
+
+/* ---------- spot: read a description, tap the place on the map ---------- */
+function spot(s,st){
+ var box=el('div','oe-map');box.innerHTML=st.svg;s.appendChild(box);
+ var svg=box.querySelector('svg'),hot=[].slice.call(svg.querySelectorAll('[data-id]'));
+ var q=el('div','oe-di');s.appendChild(q);var n=0,sc=score(s,st.items.length);
+ function ask(){q.innerHTML='';hot.forEach(function(h){h.classList.remove('ok','no')});
+  var it=st.items[n];q.appendChild(el('p','oe-dsc','Description '+(n+1)+' of '+st.items.length));q.appendChild(el('p','oe-qt',it.q));
+  var live=true;function pickId(id,h){if(!live)return;live=false;var ok=id===it.a;h.classList.add(ok?'ok':'no');if(!ok)hot.forEach(function(x){if(x.getAttribute('data-id')===it.a)x.classList.add('ok')});fb(q,ok,it.why);sc(ok);
+   if(++n<st.items.length){var b=el('button','oe-db oe-go','Next description');b.type='button';b.addEventListener('click',ask);q.appendChild(b)}}
+  hot.forEach(function(h){h.onclick=function(){pickId(h.getAttribute('data-id'),h)};h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pickId(h.getAttribute('data-id'),h)}}})}
+ hot.forEach(function(h){h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-label','Building '+h.getAttribute('data-id'))});
+ ask()}
+
+/* ---------- chartpick: draw the pie charts, choose the sentence that fits ---------- */
+function chartpick(s,st){var sc;st.items.forEach(function(it){var i=el('div','oe-di');i.appendChild(el('p','oe-qt',it.q));
+ var row=el('div','oe-pr');it.pies.forEach(function(p){var c=el('div','oe-pc');c.appendChild(pieSvg(p.slices,{r:62,label:p.label,max:170}));row.appendChild(c)});i.appendChild(row);
+ i.appendChild(legend(it.pies[0].slices.map(function(x){return x[0]})));
+ btnBox(i,it.o.map(function(o){return o[0]}),function(k){return it.o[k][1]===1},' oe-dw',function(ok){sc(ok)},function(k){return it.o[k][2]});s.appendChild(i)});sc=score(s,st.items.length)}
+
+/* ---------- stack: read the size of a stacked-bar segment ---------- */
+function stack(s,st){
+ var W=560,H=300,L=110,R=20,T=20,B=40,cw=W-L-R,bh=46,gap=(H-T-B-bh*st.bars.length)/(st.bars.length+1);
+ var svg=svgEl('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':st.alt||'Stacked bar chart'});svg.style.maxWidth=W+'px';
+ for(var g=0;g<=100;g+=10){var x=L+cw*g/100;svg.appendChild(svgEl('line',{x1:x,x2:x,y1:T,y2:H-B,stroke:g%50?'#EFE7DC':'#D9C9B7','stroke-width':1}));var t=svgEl('text',{x:x,y:H-B+18,'text-anchor':'middle','font-size':12,fill:'#5A524B'});t.textContent=g+'%';svg.appendChild(t)}
+ var segEls={};
+ st.bars.forEach(function(b,bi){var y=T+gap+bi*(bh+gap),acc=0;var lb=svgEl('text',{x:L-10,y:y+bh/2+5,'text-anchor':'end','font-size':14,'font-weight':700,fill:'#292929'});lb.textContent=b.label;svg.appendChild(lb);
+  b.segs.forEach(function(sg,si){var r=svgEl('rect',{x:L+cw*acc/100,y:y,width:cw*sg[1]/100,height:bh,fill:OE_COLS[si%OE_COLS.length],stroke:'#fff','stroke-width':1.5});svg.appendChild(r);segEls[bi+'-'+si]=r;acc+=sg[1]})});
+ var wrap=el('div','oe-map');wrap.appendChild(svg);s.appendChild(wrap);s.appendChild(legend(st.bars[0].segs.map(function(x){return x[0]})));
+ var sc=score(s,st.items.length);
+ st.items.forEach(function(it,k){var i=el('div','oe-di');i.appendChild(el('p','oe-qt',it.q));var row=el('div','oe-dr');
+  var inp=el('input','oe-num');inp.type='number';inp.min=0;inp.max=100;inp.setAttribute('aria-label','Your answer, in per cent');var pc=el('span','oe-pct','%');
+  var go=el('button','oe-db','Check');go.type='button';row.appendChild(inp);row.appendChild(pc);row.appendChild(go);i.appendChild(row);
+  inp.addEventListener('focus',function(){Object.keys(segEls).forEach(function(z){segEls[z].style.opacity=z===it.seg?1:0.35})});
+  function check(){var v=parseFloat(inp.value);if(isNaN(v)){inp.focus();return}go.disabled=true;inp.disabled=true;Object.keys(segEls).forEach(function(z){segEls[z].style.opacity=1});
+   var ok=Math.abs(v-it.a)<=(it.tol||0);
+   fb(i,ok,ok?it.why:(Math.abs(v-it.top)<=1?'That’s where the segment ends, not how big it is. '+it.why:it.why));sc(ok)}
+  go.addEventListener('click',check);inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});s.appendChild(i)})}
+
+/* ---------- buildpie: read a description, build the pie with sliders ---------- */
+function buildpie(s,st){
+ var vals=st.slices.map(function(x){return x.start||0});
+ var row=el('div','oe-bp'),left=el('div','oe-bpl'),right=el('div','oe-bpr');row.appendChild(left);row.appendChild(right);s.appendChild(row);
+ var rest=el('p','oe-qt');
+ function draw(){var used=vals.reduce(function(a,b){return a+b},0),r=Math.max(0,100-used);
+  var sl=st.slices.map(function(x,i){return [x.name,vals[i]]}).concat([[st.rest.name,r]]);
+  right.innerHTML='';right.appendChild(pieSvg(sl,{r:110,max:260}));right.appendChild(legend(sl.map(function(x){return x[0]})));
+  rest.textContent=used>100?'That adds up to more than 100%. Take some away.':(st.rest.name+' (the rest): '+r+'%')}
+ st.slices.forEach(function(x,i){var w0=el('div','oe-sl');var id='oebp'+i;var l=el('label','oe-dl',x.name+': '+vals[i]+'%');l.htmlFor=id;
+  var r=el('input');r.type='range';r.min=0;r.max=100;r.step=1;r.value=vals[i];r.id=id;r.style.accentColor=OE_COLS[i%OE_COLS.length];
+  r.addEventListener('input',function(){vals[i]=+r.value;l.textContent=x.name+': '+vals[i]+'%';draw()});w0.appendChild(l);w0.appendChild(r);left.appendChild(w0)});
+ left.appendChild(rest);draw();
+ var go=el('button','oe-db oe-go','Check my pie chart');go.type='button';s.appendChild(go);var out=el('div','oe-di');s.appendChild(out);
+ go.addEventListener('click',function(){out.innerHTML='';var used=vals.reduce(function(a,b){return a+b},0),got=0;
+  var all=st.slices.map(function(x,i){return {x:x,v:vals[i]}}).concat([{x:st.rest,v:100-used}]);
+  all.forEach(function(o){var ok=o.v>=o.x.min&&o.v<=o.x.max;if(ok)got++;var p=el('p','oe-df'+(ok?'':' no'));var b=el('b','',o.x.name+': '+o.v+'%. ');p.appendChild(b);p.appendChild(d.createTextNode(ok?o.x.yes:o.x.no));out.appendChild(p)});
+  var sc=el('p','oe-dsc',got+' out of '+all.length+' slices are right.'+(got<all.length?' Move the sliders and check again.':''));out.appendChild(sc);ev('blog_exercise_answer')})}
+
+var NEW_CSS=".oe-d [hidden]{display:none!important}.oe-ol{margin:0;padding-left:22px;display:grid;gap:10px}.oe-post .oe-ol .oe-ow{font-size:15.5px!important;color:#5A524B!important}"
++".oe-post .oe-hn{font-size:15px!important;color:#A3361A!important}"
++".oe-map svg{display:block;width:100%;height:auto;border-radius:12px}"
++".oe-map [data-id]{cursor:pointer}.oe-map [data-id] rect{fill:#fff;stroke:#292929;stroke-width:1.5;transition:fill .15s}"
++".oe-map [data-id]:hover rect,.oe-map [data-id]:focus rect{fill:#FBE3D3}.oe-map [data-id]:focus{outline:none}.oe-map [data-id]:focus rect{stroke:#C4521E;stroke-width:3}"
++".oe-map [data-id].ok rect{fill:#CDEBD6;stroke:#3F8A57;stroke-width:3}.oe-map [data-id].no rect{fill:#F6CFC8;stroke:#B8392B;stroke-width:3}"
++".oe-pr{display:flex;flex-wrap:wrap;gap:12px 28px}.oe-pc{flex:1 1 150px;max-width:190px}"
++".oe-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#3A3530}.oe-lk{display:inline-flex;align-items:center;gap:6px}.oe-lk i{width:12px;height:12px;border-radius:3px;display:inline-block}"
++".oe-num{width:90px;padding:9px 12px;border:2px solid #E7DFD3;border-radius:12px;font:700 17px 'DM Sans',Arial,sans-serif;background:#FBF6EF}.oe-num:focus{outline:0;border-color:#C4521E}"
++".oe-pct{align-self:center;font-weight:700;margin-right:6px}"
++".oe-bp{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:flex-start}.oe-bpl{flex:1 1 240px;display:grid;gap:12px}.oe-bpr{flex:0 1 260px;display:grid;gap:8px;justify-items:center}"
++".oe-sl input{width:100%}";
+
+/* ---------- the Ashby map (viewBox 600 x 420) ---------- */
+var ASHBY='<svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Ashby with eight numbered buildings" font-family="DM Sans,Arial,sans-serif">'
++'<rect width="600" height="420" fill="#EFE8DC"/>'
++'<rect x="60" y="40" width="480" height="290" fill="#FBF6EF" stroke="#8A5A3C" stroke-width="2" stroke-dasharray="8 6"/>'
++'<text x="66" y="324" font-size="12" fill="#8A5A3C">Town boundary</text>'
++'<rect x="420" y="10" width="26" height="400" fill="#A9CBE0"/><text x="438" y="300" font-size="13" fill="#2E5D7A" transform="rotate(-90 438 300)">River</text>'
++'<rect x="60" y="182" width="480" height="16" fill="#CFC6B8"/><rect x="414" y="179" width="38" height="22" fill="#9C9284"/>'
++'<text x="70" y="194" font-size="11" fill="#3A3530">Main Road</text>'
++'<rect x="250" y="60" width="110" height="110" rx="10" fill="#CFE3C6"/><text x="305" y="120" font-size="15" text-anchor="middle" fill="#2F6A40" font-weight="700">Park</text>'
++'<rect x="80" y="55" width="60" height="45" fill="#E7DFD3" stroke="#8A5A3C"/><text x="110" y="82" font-size="13" text-anchor="middle" fill="#292929" font-weight="700">School</text>'
++'<rect x="180" y="205" width="70" height="40" fill="#E7DFD3" stroke="#8A5A3C"/><text x="215" y="230" font-size="13" text-anchor="middle" fill="#292929" font-weight="700">Station</text>'
++[['1',458,60,62,60],['2',458,210,52,40],['3',366,75,38,50],['4',280,352,70,46],['5',90,255,60,50],['6',185,138,55,38],['7',280,262,70,50],['8',160,58,65,42]].map(function(b){
+  return '<g data-id="'+b[0]+'"><rect x="'+b[1]+'" y="'+b[2]+'" width="'+b[3]+'" height="'+b[4]+'" rx="4"/><text x="'+(b[1]+b[3]/2)+'" y="'+(b[2]+b[4]/2+6)+'" font-size="17" font-weight="700" text-anchor="middle" fill="#292929" pointer-events="none">'+b[0]+'</text></g>'}).join('')
++'<g transform="translate(572 58)"><path d="M0 -26 L9 6 L0 0 L-9 6 Z" fill="#292929"/><text y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#292929">N</text></g>'
++'</svg>';
+
+var NEW_DRILLS=[
+{title:/Academic Writing Task 1: A Former Examiner|Complete Beginner/i,head:/^Try it: climb the overview ladder/i,until:/^Recognise the seven visual types/i,steps:[
+ {type:'order',title:'Climb the overview ladder',intro:'These four overviews describe the internet graph from the warm-up game. Tap them in order, from the weakest to the strongest.',prompt:'Tap the weakest overview first.',hint:'Not that one yet. Look for a weaker overview.',
+  show:[1,2,3,0],
+  items:[
+  {t:'In 2000, Country A was 20%, Country B was 35% and Country C was 50%.',why:'Not an overview at all. It lists figures from one year and says nothing about change.'},
+  {t:'Overall, internet use went up in Country A and Country B, and Country C stayed the same.',why:'An overview with the right idea, in plain and slightly repetitive language.'},
+  {t:'Overall, internet use rose in Countries A and B, but remained broadly stable in Country C.',why:'The same two features, said more precisely: rose, remained broadly stable.'},
+  {t:'Overall, internet use rose in Countries A and B while remaining broadly stable in Country C. The most striking change was in Country A, which went from the lowest figure to the highest.',why:'The strongest. It adds the biggest feature of the graph, Country A’s change in position.'}],
+  done:'Notice that the last two climbs came from precision and from spotting the biggest feature, not from longer words.'}]},
+
+{title:/Task 1 Map: How to Describe|Task 1 Maps: Examples/i,head:/^Try it: find it on the map/i,until:/^6\. Use the language you know/i,steps:[
+ {type:'spot',title:'Find it on the map',intro:'This is Ashby, another invented town. Read each description and tap the building it describes.',svg:ASHBY,items:[
+  {q:'The library is opposite the station.',a:'6',why:'Opposite means facing it across something, here the main road. Building 6 faces the station from the other side of the road.'},
+  {q:'The hotel is adjacent to the park, on its eastern side.',a:'3',why:'Adjacent to means right next to it, sharing a boundary. Building 3 touches the eastern edge of the park.'},
+  {q:'The hospital is between the school and the park.',a:'8',why:'Building 8 sits between the school on its west and the park on its east.'},
+  {q:'The sports centre is on the eastern bank of the river, north of the main road.',a:'1',why:'Two clues together: east of the river and north of the road. Only building 1 fits both.'},
+  {q:'The supermarket is in the south of the town.',a:'7',why:'In the south of the town means inside the town, in its southern part. That’s building 7.'},
+  {q:'The car park is to the south of the town.',a:'4',why:'To the south of the town means outside it, further south. Building 4 is beyond the town boundary.'}]}]},
+
+{title:/How to Describe a Pie Chart|Describe Pie Charts/i,head:/^Try it: does the sentence fit/i,until:/^Paraphrase the question/i,steps:[
+ {type:'chartpick',title:'Does the sentence fit the chart?',intro:'Look at the charts, then choose the sentence that fits them.',items:[
+  {q:'How people travel to work in two countries, 2020',pies:[{label:'Country A',slices:[['Car',50],['Bus',25],['Bike',10],['Walk',15]]},{label:'Country B',slices:[['Car',30],['Bus',20],['Bike',35],['Walk',15]]}],
+   o:[['The proportion of cyclists rose from 10% to 35%.',0,'These are two countries in the same year, not two years. Nothing rose.'],['Cycling was far more common in Country B than in Country A.',1,'It compares the two groups, which is what these charts show.'],['Country B will have more cyclists than Country A.',0,'There is no future date here, and Task 1 never asks you to predict.']]},
+  {q:'Projected energy mix, 2040',pies:[{label:'2040 (projected)',slices:[['Renewables',55],['Gas',25],['Nuclear',15],['Coal',5]]}],
+   o:[['Renewables accounted for 55% of energy in 2040.',0,'2040 hasn’t happened yet, so the past simple doesn’t work.'],['Renewables are projected to account for over half of all energy in 2040.',1,'A projection needs language like is projected to or is expected to.'],['Renewables have accounted for 55% of energy.',0,'The present perfect links the past to now. This chart is about the future.']]},
+  {q:'Household waste, 2000 and today',pies:[{label:'2000',slices:[['Recycled',20],['Landfill',65],['Burned',15]]},{label:'Today',slices:[['Recycled',45],['Landfill',35],['Burned',20]]}],
+   o:[['The share of waste that is recycled has more than doubled since 2000.',1,'The period runs up to today, and since needs the present perfect.'],['The share of waste that is recycled more than doubled since 2000.',0,'Since needs the present perfect: has more than doubled.'],['The share of recycled waste will double.',0,'The charts show what has happened, not a prediction.']]}]}]},
+
+{title:/Bar Chart Task 1: Structure|How to Describe a Bar Chart|Describe Bar Charts/i,head:/^Try it: measure the stacked bars/i,until:/^Avoid three common bar-chart traps/i,steps:[
+ {type:'stack',title:'Measure the stacked bars',intro:'The chart shows how people travel to work in three invented cities, as a percentage of all journeys. Type the size of each segment.',alt:'Stacked bar chart of journeys to work by car, bus, bike and walking in Northbridge, Eastford and Hilltown',
+  bars:[{label:'Northbridge',segs:[['Car',45],['Bus',25],['Bike',20],['Walk',10]]},{label:'Eastford',segs:[['Car',30],['Bus',20],['Bike',35],['Walk',15]]},{label:'Hilltown',segs:[['Car',60],['Bus',15],['Bike',10],['Walk',15]]}],
+  items:[
+  {q:'What share of journeys in Northbridge were by bus?',a:25,top:70,seg:'0-1',why:'The bus segment runs from 45% to 70%, so buses account for 70 − 45 = 25%.'},
+  {q:'What share of journeys in Eastford were by bike?',a:35,top:85,seg:'1-2',why:'The bike segment runs from 50% to 85%, so cycling accounts for 85 − 50 = 35%.'},
+  {q:'What share of journeys in Hilltown were on foot?',a:15,top:100,seg:'2-3',why:'Walking runs from 85% to the end of the bar at 100%, so it accounts for 15%.'}]},
+ {type:'write',title:'Now compare',intro:'Write one sentence comparing cycling in the three cities.',model:'Cycling was most common in Eastford, at just over a third of journeys, compared with a fifth in Northbridge and only a tenth in Hilltown.',check:['I compared all three cities','I used the size of each segment, not where it ends','I used at least one fraction or phrase, not only percentages']}]},
+
+{title:/Percentage Vocabulary|Percentages and Proportions/i,head:/^Bonus activity: build the pie chart/i,until:/^Final thoughts/i,steps:[
+ {type:'buildpie',title:'Build the pie chart',intro:'A college asked its students how they usually travel to class. Exactly half cycle. Just under a quarter take the bus, and one in ten walk. A small minority, about one in twenty, come by train, and the rest drive. Move the sliders to build the pie chart.',
+  slices:[
+  {name:'Cycle',start:20,min:50,max:50,yes:'Exactly half is 50%.',no:'“Exactly half” means 50%, no more and no less.'},
+  {name:'Bus',start:20,min:21,max:24,yes:'Just under a quarter: a little less than 25%.',no:'“Just under a quarter” is a little less than 25%, so somewhere around 22 to 24%.'},
+  {name:'Walk',start:20,min:10,max:10,yes:'One in ten is 10%.',no:'“One in ten” is 10%.'},
+  {name:'Train',start:20,min:4,max:6,yes:'One in twenty is 5%, a small minority.',no:'“About one in twenty” is around 5%.'}],
+  rest:{name:'Car',min:10,max:15,yes:'“The rest” is whatever is left: about 12%.',no:'“The rest” should be what’s left once the other slices are right: about 12%.'}}]}
+];
+
+DRILLS.push.apply(DRILLS,NEW_DRILLS);
+var KIND={sort:sort,pick:pick,tap:tap,write:write,build:build,order:order,spot:spot,chartpick:chartpick,stack:stack,buildpie:buildpie};
 function apply(){
  var t=d.querySelector('.oe-post [data-ux=BlogMainHeading]'),body=d.querySelector('.oe-post [data-ux=BlogContent]');
  if(!t||!body||body.dataset.oeDrill)return;
@@ -109,7 +274,7 @@ function apply(){
  if(end<0)return;
  body.dataset.oeDrill='1';
  (D.imgs||[]).forEach(function(m){var n=[].slice.call(body.children).filter(function(k){return m.before.test((k.textContent||'').trim())})[0];if(!n)return;var i0=d.createElement('img');i0.src='https://orangeenglishielts.github.io/linegraphs/site-images/'+m.src;i0.alt=m.alt;i0.loading='lazy';i0.style.cssText='display:block;width:100%;height:auto;margin:24px 0';n.parentNode.insertBefore(i0,n)});
- if(!d.getElementById('oe-drill-css')){var c=d.createElement('style');c.id='oe-drill-css';c.textContent=CSS;d.head.appendChild(c)}
+ if(!d.getElementById('oe-drill-css')){var c=d.createElement('style');c.id='oe-drill-css';c.textContent=CSS+NEW_CSS;d.head.appendChild(c)}
   var wrap=el('div','oe-d');
  D.steps.forEach(function(st,n){var s=el('div','oe-ds');s.appendChild(el('h3','oe-dt',st.title));s.appendChild(el('p','',st.intro));KIND[st.type](s,st,'oe'+n);wrap.appendChild(s)});
  top.parentNode.insertBefore(wrap,kids[end]);
