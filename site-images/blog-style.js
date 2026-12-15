@@ -361,8 +361,16 @@ function ctaCopy(topic,title){
     else if(/task 2\b|writing/.test(topic+' '+title)){c.h='Now pick up marks on Task 1';c.p='Task 1 counts for a third of your Writing score, and my free line graphs course shows you what examiners look for. '+when}
     return c}
   return null}
+var MOCK='https://calendly.com/orangeenglish/ielts-speaking-mock-test?utm_source=blog&utm_medium=post_cta';
+function mockBox(id){var b=d.createElement('aside');b.id=id;b.className='oe-cta';b.innerHTML='<p class="k">Speaking mock test with a former IELTS examiner</p><p class="h">What band would you get in IELTS Speaking?</p><p class="p">Practise all three parts of the Speaking test with me. I’ll explain where you’re losing marks and what to work on before your exam.</p><a class="b" href="'+MOCK+'" target="_blank" rel="noopener">Book a 45-minute Speaking mock test &rarr;</a>';b.querySelector('a').addEventListener('click',function(){ev('blog_mock_click')});return b}
+function mockCta(body){
+  body.parentNode.insertBefore(mockBox('oe-cta'),body.nextSibling);
+  if(d.getElementById('oe-cta-mid'))return;
+  var hs=[].slice.call(body.children).filter(function(e){return isHead(e)&&/^H2$|^H2/.test((e.tagName==='H2'?'H2':(e.firstElementChild&&e.firstElementChild.tagName)||''))});
+  if(hs.length>=4){var h=hs[Math.floor(hs.length/2)];body.insertBefore(mockBox('oe-cta-mid'),h)}}
 function addCta(body,topic,title){
   if(d.getElementById('oe-cta'))return;
+  if(/speaking/.test(title)&&!/writing/.test(title)){mockCta(body);return}
   var c=ctaCopy(topic,title),b=d.createElement('aside');b.id='oe-cta';b.className='oe-cta';
   if(!c){b.innerHTML=/business|hospitality|meeting|professional/.test(topic+' '+title)?'<p class="k">Business English coaching</p><p class="h">Want to use this at work?</p><p class="p">I coach professionals one to one, online or in person in Amsterdam, around the real meetings, emails and presentations you deal with.</p><a class="b" href="/business-english">See how it works</a>':'<p class="k">One-to-one English coaching</p><p class="h">Want your English to feel more natural?</p><p class="p">I work with learners one to one, online or in person in Amsterdam, on the English you actually need.</p><a class="b" href="/about">See how I can help</a>';body.parentNode.insertBefore(b,body.nextSibling);return}
   var soon=Date.now()<OPEN?' on 27 November':'';
@@ -468,6 +476,10 @@ function annot(pb){
   var h=[].slice.call(pb.querySelectorAll('h2,h3')).filter(function(x){return /^Band 7 answer$/.test(x.textContent.trim())})[0];
   if(h){var key=d.createElement('p');key.className='oe-ann-key';key.innerHTML='<span class="oe-good">Green underline</span> = good language or a strong point &nbsp;·&nbsp; <del class="oe-wrong">red</del> <ins class="oe-fix">= error and correction</ins>';var t=h;while(t.parentNode!==pb)t=t.parentNode;pb.insertBefore(key,t.nextSibling)}
 }
+function blogChrome(){
+  [].forEach.call(d.querySelectorAll('span,a,button,li'),function(e){if(e.children.length)return;var t=(e.textContent||'').trim();
+    if(t==='Alle berichten')e.textContent='All articles';
+    if(isPost()&&(t==='IELTS Resources & Practice'||t==='IELTS Writing Examples and Practice')&&!e.dataset.oeSm){e.dataset.oeSm='1';var h=e.closest('h1,h2,h3,h4')||e;h.style.setProperty('font-size','20px','important');h.style.setProperty('line-height','1.3','important');h.style.setProperty('margin-top','0','important');h.style.setProperty('margin-bottom','4px','important');e.style.setProperty('font-size','20px','important')}})}
 function isPost(){return /^\/(blog\/)?f\//.test(w.location.pathname)}
 function run(){
   [].forEach.call(d.querySelectorAll('img[src*="orangeenglishielts.github.io"]'),function(i){var u=i.getAttribute('src').split('/:/')[0];if(u!==i.getAttribute('src'))i.setAttribute('src',u)});
@@ -476,6 +488,7 @@ function run(){
   /* GoDaddy's blog widget sometimes renders in Dutch ("Alle berichten"), and its English label changed to "All messages", so also detect it by the post sidebar */
   var outer=blog[0]; if(!outer)return;
   outer.classList.add('oe-blog');
+  try{blogChrome()}catch(e){}
   if(!isPost())return;
   outer.classList.add('oe-post');
   // Post pages: show only the header, the post and the footer
