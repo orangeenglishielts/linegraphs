@@ -479,9 +479,11 @@ function annot(pb){
 function blogChrome(){
   [].forEach.call(d.querySelectorAll('span,a,button,li'),function(e){if(e.children.length)return;var t=(e.textContent||'').trim();
     if(t==='Alle berichten')e.textContent='All articles';
+    if(t==='Meer'||t==='MEER')e.textContent='More';
     if(isPost()&&(t==='IELTS Resources & Practice'||t==='IELTS Writing Examples and Practice')&&!e.dataset.oeSm){e.dataset.oeSm='1';var h=e.closest('h1,h2,h3,h4')||e;h.style.setProperty('font-size','20px','important');h.style.setProperty('line-height','1.3','important');h.style.setProperty('margin-top','0','important');h.style.setProperty('margin-bottom','4px','important');e.style.setProperty('font-size','20px','important')}})}
 function isPost(){return /^\/(blog\/)?f\//.test(w.location.pathname)}
 function run(){
+  try{blogChrome()}catch(e){}
   [].forEach.call(d.querySelectorAll('img[src*="orangeenglishielts.github.io"]'),function(i){var u=i.getAttribute('src').split('/:/')[0];if(u!==i.getAttribute('src'))i.setAttribute('src',u)});
   var secs=[].slice.call(d.querySelectorAll('section'));
   var blog=secs.filter(function(s){return s.querySelector('[data-aid=RSS_POST_DATE],[data-aid=RSS_FEEDS_RENDERED],[data-ux=BlogMainHeading]')&&(s.querySelector('[data-aid=RSS_VIEWPOST_SIDEBAR],[data-aid=RSS_FEED_CATEGORIES_RENDERED]')||/All Posts|All messages|Alle berichten/.test(s.textContent))});
