@@ -1,0 +1,3 @@
+User-agent: *
+# Draft HTML fragments of blog posts that are published on orangeenglish.nl
+Disallow: /blog-drafts/
