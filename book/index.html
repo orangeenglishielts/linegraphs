@@ -602,6 +602,9 @@ body.printing{background:#fff}
 .pgrate button{font-size:22px;line-height:1;min-width:44px;min-height:40px;padding:4px 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--cream);cursor:pointer}
 .pgrate button:hover{border-color:var(--green-ink)}.pgrate button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .pgrate .ok{color:var(--green-ink);font-weight:700}
+.pgrate button.whyb{font-size:14px;font-family:var(--ui);color:var(--ink,#292929);min-height:36px;padding:6px 12px}
+.pgrate button.whyb.skip{border-style:dashed;color:var(--mid)}
+.pgrate.why>span{flex-basis:100%;font-weight:600;color:var(--ink,#292929)}
 .focus-mode .pgrate{display:none!important}
 .oe-fb .fbsec{margin-top:22px;padding-top:16px;border-top:1.5px dashed var(--line)}
 .oe-fb .fbmoney{display:flex;align-items:center;gap:8px;max-width:220px}.oe-fb .fbmoney span{font-family:var(--ui);font-weight:700}
@@ -2636,7 +2639,7 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
    feel:`<fieldset><legend>If you used a phone, how did the pages feel?</legend>${fbRadio(id+'feel',[['Calm','Calm'],['OK','OK'],['Too busy','Too busy']])}</fieldset>`,
    comments:`<fieldset><legend><label for="${id}-c">What’s one thing you’d change? <span class="small" style="font-weight:400">(optional)</span></label></legend><textarea id="${id}-c" maxlength="1500" rows="2" placeholder="For example: a page, an activity, a video or the design"></textarea></fieldset>`};
   const first=n==='1';
-  const chapterQs=first?Q.ready+Q.when+Q.band+Q.clarity+Q.feel+Q.time+Q.ease+Q.helpful+Q.focus+Q.problems+Q.comments
+  const chapterQs=first?Q.ready+Q.comments+Q.problems+Q.when+Q.band+`<details class="fbmore"><summary>A few more quick questions <span class="small" style="font-weight:400">(optional)</span></summary>${Q.clarity+Q.time+Q.ease+Q.feel+Q.helpful+Q.focus}</details>`
    :Q.ready+Q.clarity+Q.comments+`<details class="fbmore"><summary>A few more quick questions <span class="small" style="font-weight:400">(optional)</span></summary>${Q.focus+Q.problems+Q.helpful+Q.ease}</details>`;
   const courseQs=`
    <fieldset><legend>How confident were you about Task 1 line graphs <b>before</b> the course? <span class="small" style="font-weight:400">(1 = not at all, 5 = very)</span></legend>${conf('cb')}</fieldset>
@@ -2806,10 +2809,18 @@ C.SPREADS.forEach((sp,i)=>{const f=spInfo(i);if(f.kind!=='step')return;
   const done=()=>{box.innerHTML='<span class="ok">Thanks for rating this page!</span>'};
   if(S.get('pr-'+sp.id,null)){done()}
   else{box.innerHTML=`<span>How was this page?</span>${[[1,'🙁','Not good'],[2,'😐','OK'],[3,'🙂','Good']].map(([v,e,t])=>`<button type="button" data-r="${v}" aria-label="${t}" title="${t}">${e}</button>`).join('')}`;
-    box.onclick=ev=>{const b=ev.target.closest('button[data-r]');if(!b||box._sent)return;box._sent=1;const r=b.dataset.r;
-      S.set('pr-'+sp.id,{r:+r,t:Date.now()});done();
-      try{if(FB_URL&&!FB_URL.startsWith('__'))fetch(FB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'page',chapter:String(f.ch),page:sp.id+(sp.title?' · '+strip(sp.title):''),pageRating:r,sid:fbSid()})}).catch(()=>{})}catch(e){}
-      try{ga('page_rating',{chapter:String(f.ch),page_id:sp.id,rating:+r})}catch(e){}}}
+    /* a sad rating asks one tap "why?" (Dec 2026); the row is sent once, with the reason, on Skip, or after 30 s */
+    const send=(r,why)=>{if(box._sent)return;box._sent=1;clearTimeout(box._t);S.set('pr-'+sp.id,{r:+r,t:Date.now()});done();
+      try{if(FB_URL&&!FB_URL.startsWith('__'))fetch(FB_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({type:'page',chapter:String(f.ch),page:sp.id+(sp.title?' · '+strip(sp.title):''),pageRating:r,sid:fbSid()},why?{problemsAny:'Yes',problems:why}:{}))}).catch(()=>{})}catch(e){}
+      try{ga('page_rating',Object.assign({chapter:String(f.ch),page_id:sp.id,rating:+r},why?{reason:why}:{}))}catch(e){}};
+    box.onclick=ev=>{if(box._sent)return;const w=ev.target.closest('button[data-why]');
+      if(w){send(1,w.dataset.why==='skip'?'':w.dataset.why);return}
+      const b=ev.target.closest('button[data-r]');if(!b||box._asking)return;const r=b.dataset.r;
+      if(r!=='1'){send(r,'');return}
+      box._asking=1;box.classList.add('why');
+      box.innerHTML=`<span>Sorry about that. What was the problem?</span>${['Too long','Confusing','Boring','Too easy','Too hard','Something didn’t work'].map(t=>`<button type="button" class="whyb" data-why="${t}">${t}</button>`).join('')}<button type="button" class="whyb skip" data-why="skip">Skip</button>`;
+      box._t=setTimeout(()=>send(1,''),30000)};
+    addEventListener('pagehide',()=>{if(box._asking&&!box._sent)send(1,'')})}
   pg.insertBefore(box,num)});
 
 /* "More below" on long pages (laptop and desktop) */
