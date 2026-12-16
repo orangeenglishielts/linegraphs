@@ -8,7 +8,7 @@
   function fix(){
     try{
       var d=document.documentElement;
-      if(d.getAttribute('lang')!=='en-GB') d.setAttribute('lang','en-GB');
+      if(!/opleidingsbudget/.test(location.pathname) && d.getAttribute('lang')!=='en-GB') d.setAttribute('lang','en-GB');
       var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
       while((n=w.nextNode())){
         var t=n.nodeValue.trim();
