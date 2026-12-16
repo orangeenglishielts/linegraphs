@@ -607,6 +607,12 @@ body.printing{background:#fff}
 .pgrate button{font-size:22px;line-height:1;min-width:44px;min-height:40px;padding:4px 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--cream);cursor:pointer}
 .pgrate button:hover{border-color:var(--green-ink)}.pgrate button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .pgrate .ok{color:var(--green-ink);font-weight:700}
+.qc{margin:14px 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);font-family:var(--ui)}
+.qc .qcq{margin:0 0 8px;font-size:15px}.qc .qco{display:flex;flex-wrap:wrap;gap:8px}
+.qc .qco button{font:inherit;font-size:14.5px;padding:8px 14px;min-height:40px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
+.qc .qco button.right{border-color:var(--green-ink);background:#e8f3ec}.qc .qco button.wrong{border-color:#c9673a;background:#fbe9e0}
+.qc .qcf{margin:8px 0 0;font-size:14.5px}.qc .qcf:empty{display:none}
+[data-qc-after].qc-hide{display:none!important}
 .pgrate button.whyb{font-size:14px;font-family:var(--ui);color:var(--ink,#292929);min-height:36px;padding:6px 12px}
 .pgrate button.whyb.skip{border-style:dashed;color:var(--mid)}
 .pgrate.why>span{flex-basis:100%;font-weight:600;color:var(--ink,#292929)}
@@ -759,7 +765,7 @@ body.printing{background:#fff}
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}/* stops iPhone zooming in when typing */
 </style>
 <script src="progress-sync.js"></script>
-<script src="diag-game.js" defer></script>
+<script>window.OE_GAME_NO_INTRO=1</script><script src="diag-game.js" defer></script>
 <script src="voice-input.js" defer></script>
 <script src="../site-images/oe-clarity.js" data-ask="auto" data-bottom="84"></script>
 <script>
@@ -957,7 +963,7 @@ const SPREADS=[
  right:`${head('Step 2 · Try it first','Explore')}<p class="small">Have a go before you read the page. Getting it wrong is part of learning.</p><div data-act="c1-parts"></div><div class="clear"></div>${note('If a detail would still be true of almost any graph, it is not a key feature.')}<div data-act="c1-tap" style="margin-top:16px"></div><div class="clear"></div>`},
 
 /* 3 */ {id:'c1-s3',ch:1,chLabel:P1,chTitle:CT1,title:'Spot the overall trend',
- left:`${head('Step 3 · Practise','Learn')}<h2>Spot the overall trend</h2>${vid(2)}<h3>Worked example</h3>${chart('cafe')}<ol style="padding-left:20px;margin:12px 0;display:grid;gap:8px;font-size:15px"><li><b>Compare the start and the end.</b> 20 cups at 7am, 40 cups at 1pm: sales doubled.</li><li><b>Find the highest and lowest points.</b> Sales peaked at 60 cups between 8am and 9am. 7am was the lowest point.</li><li><b>Describe the shape in between.</b> Sales rose sharply, stayed stable for an hour, fell, then ${T('fluctuated')}.</li></ol><div class="oe-insight"><span class="lab">My overview</span>Overall, coffee sales doubled over the morning, peaking between 8am and 9am before falling back.</div>${take('An overview gives the big picture. Start with “Overall,” and save numbers and data for the body (you can use years).')}`,
+ left:`${head('Step 3 · Practise','Learn')}<h2>Spot the overall trend</h2>${vid(2)}<h3>Worked example</h3>${chart('cafe')}<div class="qc" data-qc="c1-s3-qc" data-ok="doubled"><p class="qcq"><b>Quick check:</b> compare 7am with 1pm. What happened to sales?</p><div class="qco"><button type="button" data-v="doubled">They doubled</button><button type="button" data-v="same">They stayed the same</button><button type="button" data-v="fell">They fell</button></div><p class="qcf" aria-live="polite"></p></div><ol data-qc-after="c1-s3-qc" style="padding-left:20px;margin:12px 0;display:grid;gap:8px;font-size:15px"><li><b>Compare the start and the end.</b> 20 cups at 7am, 40 cups at 1pm: sales doubled.</li><li><b>Find the highest and lowest points.</b> Sales peaked at 60 cups between 8am and 9am. 7am was the lowest point.</li><li><b>Describe the shape in between.</b> Sales rose sharply, stayed stable for an hour, fell, then ${T('fluctuated')}.</li></ol><div class="oe-insight" data-qc-after="c1-s3-qc"><span class="lab">My overview</span>Overall, coffee sales doubled over the morning, peaking between 8am and 9am before falling back.</div>${take('An overview gives the big picture. Start with “Overall,” and save numbers and data for the body (you can use years).')}`,
  right:`${head('Step 3 · Practice','Explore')}<div data-act="c1-sections"></div><div data-act="c1-overall" style="margin-top:16px"></div>`},
 
 /* 4 */ {id:'c1-s4',ch:1,chLabel:P1,chTitle:CT1,title:'Chapter challenge: introduction and overview',
@@ -2707,6 +2713,16 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
     catch(e){f._sending=0;b.disabled=false;b.textContent='Send my feedback';err.textContent='Sorry, that didn’t send. Check your connection and try again.'}};
 }
 $$('[data-feedback]').forEach(fbBox);
+/* quick check under a worked example (test, Dec 2026): one tap, then the explanation appears */
+$$('[data-qc]').forEach(box=>{const id=box.dataset.qc,ok=box.dataset.ok,after=$$(`[data-qc-after="${id}"]`),fb=box.querySelector('.qcf');
+  const FB={doubled:'Yes. 20 cups at 7am and 40 at 1pm, so sales doubled. Start and end is the first thing to check for your overview.',same:'Look again: 20 cups at 7am, but 40 at 1pm. Compare the first and last points.',fell:'Look again: sales started at 20 cups and ended at 40. Compare the first and last points.'};
+  const show=()=>after.forEach(e=>e.classList.remove('qc-hide'));
+  const prev=S.get('qc-'+id,null);
+  if(prev){box.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.v===ok)b.classList.add('right')});fb.textContent=FB[ok];return}
+  after.forEach(e=>e.classList.add('qc-hide'));
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v,good=v===ok;b.classList.add(good?'right':'wrong');fb.textContent=FB[v]||'';
+    if(good){box.querySelectorAll('button').forEach(x=>x.disabled=true);S.set('qc-'+id,1);show();try{ga('quick_check',{id,first_try:box._tried?'wrong':'correct'})}catch(e){}}else box._tried=1})});
+
 /* ---------------- share your sentence (chapter-end class discussion, added Nov 2026) ---------------- */
 const SHARE={
  '1':{g:'screen',h:'Write one sentence about the overall trend in the chapter challenge graph below.',start:'Overall, …',stretch:'Mention the time period too.'},
