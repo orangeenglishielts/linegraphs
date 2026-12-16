@@ -167,7 +167,7 @@
     document.documentElement.style.overflow = 'hidden';
     bodyEl = q(root, '.body'); progEl = q(root, '.prog i'); xpEl = q(root, '.xp'); comboEl = q(root, '.combo');
     q(root, '[data-skip]').onclick = function () { finish({ skip: 1, round: round + 1 }, 'c1-s1'); };
-    intro();
+    if (window.OE_GAME_NO_INTRO) { round = 0; xp = 0; combo = 0; best = 0; score = { read: 0, feat: 0, verb: 0, gram: 0, comp: 0 }; drawRound(true); } else intro();
   }
 
   function intro() {
@@ -190,7 +190,7 @@
     var W = 360, H = 230, L = 36, R = 12, T = 22, B = 30, PW = W - L - R, PH = H - T - B, STEPS = 100, ymax = 80;
     var D = practice ? PRAC_DRAW : { x: NEWS.x, target: NEWS.online, given: NEWS.print, title: '% of adults who read the news online and in print', unit: '%' };
     var w = screen('<div class="tag">Game 1 of 5 · Draw the line' + (practice ? '<span class="prac">Practice</span>' : '') + '</div><h1>Can you <em>draw</em> it?</h1>' +
-      (practice ? '<div class="brief">Coffee sales <b>started at 20 in January</b> and <b>rose steadily to 60 by June</b>.</div><p class="tip">Put your finger on the orange dot and draw to the right ➝</p>'
+      (practice && window.OE_GAME_NO_INTRO ? '<p class="lede" style="margin:-4px 0 10px">Five quick games, no typing. At the end you get your Task 1 profile.</p>' : '') + (practice ? '<div class="brief">Coffee sales <b>started at 20 in January</b> and <b>rose steadily to 60 by June</b>.</div><p class="tip">Put your finger on the orange dot and draw to the right ➝</p>'
         : '<div class="brief">Online news reading <b>started at 18% in 2004</b>, rose steadily, <b>overtook print between 2012 and 2016</b> and <b>reached 74% by 2024</b>.</div>') +
       '<svg class="ch" viewBox="0 0 360 230" aria-label="Draw the line from left to right"></svg>' +
       (practice ? '' : '<div class="lg"><span><i style="border-color:#292929;border-top-style:dashed"></i>Print (given)</span><span><i style="border-color:#F88B48"></i>Online (you draw)</span></div>') +
