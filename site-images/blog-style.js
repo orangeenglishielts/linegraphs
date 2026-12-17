@@ -301,7 +301,7 @@ function apply(){
  for(var i=from+1;i<kids.length;i++)if(D.until.test((kids[i].textContent||'').trim())){end=i;break}
  if(end<0)return;
  body.dataset.oeDrill='1';
- (D.imgs||[]).forEach(function(m){var n=[].slice.call(body.children).filter(function(k){return m.before.test((k.textContent||'').trim())})[0];if(!n)return;var i0=d.createElement('img');i0.src='https://orangeenglishielts.github.io/linegraphs/site-images/'+m.src;i0.alt=m.alt;i0.loading='lazy';i0.style.cssText='display:block;width:100%;height:auto;margin:24px 0';n.parentNode.insertBefore(i0,n)});
+ (D.imgs||[]).forEach(function(m){var n=[].slice.call(body.children).filter(function(k){return m.before.test((k.textContent||'').trim())})[0];if(!n)return;var u0='https://orangeenglishielts.github.io/linegraphs/site-images/'+m.src;[].slice.call(body.querySelectorAll('img')).forEach(function(x){if(x.src===u0){var pp=x.parentNode;x.remove();if(pp&&pp!==body&&pp.tagName==='P'&&!pp.textContent.trim()&&!pp.children.length)pp.remove()}});var i0=d.createElement('img');i0.src=u0;i0.alt=m.alt;i0.loading='lazy';i0.style.cssText='display:block;width:100%;height:auto;margin:24px 0';n.parentNode.insertBefore(i0,n)});
  if(!d.getElementById('oe-drill-css')){var c=d.createElement('style');c.id='oe-drill-css';c.textContent=CSS+NEW_CSS;d.head.appendChild(c)}
   var wrap=el('div','oe-d');
  D.steps.forEach(function(st,n){var s=el('div','oe-ds');s.appendChild(el('h3','oe-dt',st.title));s.appendChild(el('p','',st.intro));KIND[st.type](s,st,'oe'+n);wrap.appendChild(s)});
