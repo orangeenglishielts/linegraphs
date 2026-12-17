@@ -65,7 +65,33 @@ var DRILLS=[
   {q:'Digital technology has expanded the ways in which university courses can be delivered.',o:[['A change over time',1,'The present perfect links a development to the present.'],['A practical issue',0,'Look at what the sentence describes: something that has changed.'],['The debate itself',0,'Nobody is disagreeing yet.']]},
   {q:'Attending university in person can be difficult for students who live far from campus.',o:[['A change over time',0,'Nothing here describes a change.'],['A practical issue',1,'It shows why the topic matters to real people.'],['The debate itself',0,'It raises a problem, but not a disagreement.']]},
   {q:'Whether online courses can fully replace classroom teaching remains a subject of debate.',o:[['A current situation',0,'It does describe now, but look at what it focuses on.'],['A practical issue',0,'It names the disagreement, not a problem people face.'],['The debate itself',1,'It introduces what people disagree about.']]}]},
- {type:'write',title:'Step 3: Write two openings',intro:'Some people think city centres should have fewer private cars. To what extent do you agree or disagree? Write one sentence that introduces a problem, and one that introduces the debate.',model:'1. Heavy traffic can make city centres noisy and difficult for pedestrians to navigate.\n2. Restricting private cars in city centres raises questions about convenience, accessibility and the quality of public spaces.',check:['Neither sentence needs "Nowadays"','Each is about city centres and cars','I could build an introduction on it']}]}
+ {type:'write',title:'Step 3: Write two openings',intro:'Some people think city centres should have fewer private cars. To what extent do you agree or disagree? Write one sentence that introduces a problem, and one that introduces the debate.',model:'1. Heavy traffic can make city centres noisy and difficult for pedestrians to navigate.\n2. Restricting private cars in city centres raises questions about convenience, accessibility and the quality of public spaces.',check:['Neither sentence needs "Nowadays"','Each is about city centres and cars','I could build an introduction on it']}]},
+{title:/countable and uncountable/i,head:/^Practice: correct the mistakes/i,until:/^Next time you check your writing/i,steps:[
+ {type:'tap',title:'Step 1: Find the mistake',intro:'Each sentence has one mistake. Tap the word that is wrong.',items:[
+  {s:'She gave me many useful advices.',a:'advices',why:'"Advice" is uncountable, so it has no plural: "a lot of useful advice" or "some useful advice".'},
+  {s:'The amount of cars increased sharply.',a:'amount',why:'Cars are countable, so use "the number of cars".'},
+  {s:'There were less people in the city centre in 2020.',a:'less',why:'"People" is countable, so use "fewer people".'},
+  {s:'The new equipments were expensive.',a:'equipments',why:'"Equipment" is uncountable: "The new equipment was expensive."'},
+  {s:'The information were not reliable.',a:'were',why:'Uncountable nouns take a singular verb: "The information was not reliable."'},
+  {s:'He has an experience of working in hospitals.',a:'an',why:'Here "experience" means experience in general, so it is uncountable: "He has experience of working in hospitals."'}]},
+ {type:'sort',title:'Step 2: The number or the amount?',intro:'Choose the right phrase for each noun.',opts:['the number of','the amount of'],items:[
+  {t:'______ students',a:0,why:'You can count students, so use "the number of".'},
+  {t:'______ energy',a:1,why:'Energy is uncountable, so use "the amount of".'},
+  {t:'______ rubbish',a:1,why:'Rubbish is uncountable. You could count "bags of rubbish", though.'},
+  {t:'______ flights',a:0,why:'Flights are countable: one flight, two flights.'},
+  {t:'______ traffic',a:1,why:'Traffic is uncountable. To count it, talk about "the number of vehicles".'},
+  {t:'______ tourists',a:0,why:'Tourists are countable, so use "the number of".'}]}]},
+{title:/comparatives and superlatives/i,head:/^Practice: complete the sentences/i,until:/^Keep practising/i,steps:[
+ {type:'pick',title:'Step 1: Complete the sentences',intro:'Use these fictional figures for one city in 2020. Commuters travelling by car: 48%. By bus: 24%. By bicycle: 16%. By train: 12%.',items:[
+  {q:'The car was ______ popular form of transport.',o:[['more',0,'"More" compares two things. The car is the top of the whole group.'],['the most',1,'The car had the highest figure, 48%, so we need the superlative with "the".'],['most',0,'A superlative needs "the" here: "the most popular".']]},
+  {q:'Buses were ______ popular than bicycles.',o:[['the most',0,'"Than" tells you this is a comparison of two things, so use a comparative.'],['more',1,'24% is higher than 16%, and "than" needs a comparative.'],['most',0,'"Than" needs a comparative, not a superlative.']]},
+  {q:'Twice ______ many commuters travelled by car ______ by bus.',o:[['as … as',1,'48% is twice 24%, and multiples use "twice as many … as".'],['more … than',0,'"Twice more than" is a common mistake. Use "twice as many … as".'],['so … as',0,'"So … as" isn’t used for multiples.']]},
+  {q:'The train was ______ popular option.',o:[['the least',1,'12% is the lowest figure, so use "the least popular".'],['less',0,'There is no "than", and the train is the lowest of the whole group.'],['the fewest',0,'"Fewest" goes with countable nouns ("the fewest commuters"), not adjectives like "popular".']]}]},
+ {type:'tap',title:'Step 2: Find the mistake',intro:'Each sentence has one mistake. Tap the word that is wrong, or the word where something is missing.',items:[
+  {s:'The figure for men was more higher than the figure for women.',a:'more',why:'Don’t double up: "higher" is already a comparative.'},
+  {s:'Japan had highest rate in the group.',a:'highest',why:'A superlative needs "the": "Japan had the highest rate in the group."'},
+  {s:'Sales in 2020 were lower than 2010.',a:'2010',why:'Compare like with like: "lower than in 2010", so you compare sales in 2020 with sales in 2010.'},
+  {s:'Less people cycled than drove.',a:'Less',why:'"People" is countable, so use "fewer people".'}]}]},
 ];
 var CSS=".oe-d{font-family:'DM Sans',Arial,sans-serif;display:grid;gap:22px;margin:14px 0 8px}"
 +".oe-ds{background:#fff;border-radius:16px;padding:18px;display:grid;gap:12px}"
