@@ -361,8 +361,18 @@ function ctaCopy(topic,title){
     else if(/task 2\b|writing/.test(topic+' '+title)){c.h='Now pick up marks on Task 1';c.p='Task 1 counts for a third of your Writing score, and my free line graphs course shows you what examiners look for. '+when}
     return c}
   return null}
-var MOCK='https://calendly.com/orangeenglish/ielts-speaking-mock-test?utm_source=blog&utm_medium=post_cta';
-function mockBox(id){var b=d.createElement('aside');b.id=id;b.className='oe-cta';b.innerHTML='<p class="k">Speaking mock test with a former IELTS examiner</p><p class="h">What band would you get in IELTS Speaking?</p><p class="p">Practise all three parts of the Speaking test with me. I’ll explain where you’re losing marks and what to work on before your exam.</p><a class="b" href="'+MOCK+'" target="_blank" rel="noopener">Book a 45-minute Speaking mock test &rarr;</a>';b.querySelector('a').addEventListener('click',function(){ev('blog_mock_click')});return b}
+var MOCK='/ielts-speaking-mock-test?utm_source=blog&utm_medium=post_cta';
+function mockBox(id){var b=d.createElement('aside');b.id=id;b.className='oe-cta';b.innerHTML='<p class="k">Speaking mock test with a former IELTS examiner</p><p class="h">What band would you get in IELTS Speaking?</p><p class="p">Practise all three parts of the Speaking test with me. I’ll explain where you’re losing marks and what to work on before your exam.</p><a class="b" href="'+MOCK+'">See the 45-minute Speaking mock test &rarr;</a>';b.querySelector('a').addEventListener('click',function(){ev('blog_mock_click')});return b}
+/* Writing feedback CTA (17 Dec 2026): Task 2 posts, and Task 1 posts that aren't about line graphs */
+var FB='/ielts-writing-feedback?utm_source=blog&utm_medium=post_cta';
+function fbBox(id,t2){var b=d.createElement('aside');b.id=id;b.className='oe-cta';b.innerHTML=t2?'<p class="k">Essay marking by a former IELTS examiner</p><p class="h">Want to know what band your essay would get?</p><p class="p">Send me your Task 2 essay. I\u2019ll correct every error, give you a predicted band for each criterion and record a video going through it with you. Back within 3 working days, $29.</p><a class="b" href="'+FB+'&utm_content=task2">Get your essay marked &rarr;</a>':'<p class="k">Task 1 marking by a former IELTS examiner</p><p class="h">Is your Task 1 answer good enough for a 7?</p><p class="p">Send me your Task 1 answer. I\u2019ll correct every error, give you a predicted band for each criterion and record a video going through it with you. Back within 3 working days, $18.</p><a class="b" href="'+FB+'&utm_content=task1">Get your Task 1 marked &rarr;</a>';b.querySelector('a').addEventListener('click',function(){ev('blog_feedback_click')});return b}
+function fbKind(topic,title){var t=topic+' '+title;if(/2027/.test(title))return 0;if(/speaking/.test(title)&&!/writing/.test(title))return 0;
+  if(/task 2\b|essay|opinion|discussion|advantages|problem.*solution/.test(t))return 2;
+  if(/task 1\b|pie chart|bar chart|bar graph|\bmaps?\b|table|process|diagram|combined|mixed chart/.test(t)&&/pie|bar|\bmaps?\b|table|process|diagram|combined|mixed/.test(title)&&!/line graph/.test(title))return 1;
+  if(/writing/.test(t)&&!/task 1\b|line graph/.test(t))return 2;return 0}
+function midOf(body,make){if(d.getElementById('oe-cta-mid'))return;
+  var hs=[].slice.call(body.children).filter(function(e){return isHead(e)&&/^H2$|^H2/.test((e.tagName==='H2'?'H2':(e.firstElementChild&&e.firstElementChild.tagName)||''))});
+  if(hs.length>=4){var h=hs[Math.floor(hs.length/2)];body.insertBefore(make('oe-cta-mid'),h)}}
 function mockCta(body){
   body.parentNode.insertBefore(mockBox('oe-cta'),body.nextSibling);
   if(d.getElementById('oe-cta-mid'))return;
@@ -371,6 +381,7 @@ function mockCta(body){
 function addCta(body,topic,title){
   if(d.getElementById('oe-cta'))return;
   if(/speaking/.test(title)&&!/writing/.test(title)){mockCta(body);return}
+  var fk=fbKind(topic,title);if(fk){body.parentNode.insertBefore(fbBox('oe-cta',fk===2),body.nextSibling);midOf(body,function(id){return fbBox(id,fk===2)});return}
   var c=ctaCopy(topic,title),b=d.createElement('aside');b.id='oe-cta';b.className='oe-cta';
   if(!c){b.innerHTML=/business|hospitality|meeting|professional/.test(topic+' '+title)?'<p class="k">Business English coaching</p><p class="h">Want to use this at work?</p><p class="p">I coach professionals one to one, online or in person in Amsterdam, around the real meetings, emails and presentations you deal with.</p><a class="b" href="/business-english">See how it works</a>':'<p class="k">One-to-one English coaching</p><p class="h">Want your English to feel more natural?</p><p class="p">I work with learners one to one, online or in person in Amsterdam, on the English you actually need.</p><a class="b" href="/about">See how I can help</a>';body.parentNode.insertBefore(b,body.nextSibling);return}
   var soon=Date.now()<OPEN?' on 27 November':'';
