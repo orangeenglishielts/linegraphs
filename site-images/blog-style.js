@@ -541,7 +541,7 @@ function run(){
   [].forEach.call(d.querySelectorAll('h1'),function(h){if(h.classList.contains('oe-title'))return;var p=d.createElement('p');if(outer.contains(h)&&/^Orange English Blog$/.test(h.textContent.trim()))p.style.setProperty('display','none','important');p.className=h.className;p.innerHTML=h.innerHTML;h.replaceWith(p)});
   var t=outer.querySelector('[data-ux=BlogMainHeading]');
   if(t&&t.tagName!=='H1'){var h1=d.createElement('h1');[].forEach.call(t.attributes,function(a){h1.setAttribute(a.name,a.value)});h1.classList.add('oe-title');h1.innerHTML=t.innerHTML;t.replaceWith(h1)}
-  var pb=outer.querySelector('[data-ux=BlogContent]'),pc=outer.querySelector('[data-aid=RSS_POST_CATEGORIES]');if(pb&&w.oeDrills)w.oeDrills();if(pb){embeds(pb);options(pb);labels(pb);quiz(pb);annot(pb);if(n>=3){panels(pb);toc(pb)}}if(pb)share(pb);if(pb&&t0())addCta(pb,(pc?pc.textContent:'').toLowerCase(),(t0().textContent||'').toLowerCase());
+  var pb=outer.querySelector('[data-ux=BlogContent]'),pc=outer.querySelector('[data-aid=RSS_POST_CATEGORIES]');if(pb&&w.oeDrills)w.oeDrills();if(pb){fixLinks(pb);embeds(pb);options(pb);labels(pb);quiz(pb);annot(pb);if(n>=3){panels(pb);toc(pb)}}if(pb)share(pb);if(pb&&t0())addCta(pb,(pc?pc.textContent:'').toLowerCase(),(t0().textContent||'').toLowerCase());
   if(pb)rights(pb);
   if(pb){byline();bio(pb);schema(pb)}
   if(!top0){top0=1;w.scrollTo(0,0)}
@@ -587,9 +587,19 @@ function rights(pb){
   p.innerHTML='\u00a9 '+new Date().getFullYear()+' Orange English \u00b7 <a href="https://orangeenglish.nl" style="color:inherit!important;text-decoration:underline">orangeenglish.nl</a>. All rights reserved.';
   var after=d.querySelector('.oe-share')||pb;after.parentNode.insertBefore(p,after.nextSibling);
 }
+/* Old links inside post text: github.io addresses redirect to learn.orangeenglish.nl, and old ielts.org PDF addresses now 404 (Dec 2026). */
+function fixLinks(root){
+  var P='https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/';
+  [].forEach.call(root.querySelectorAll('a[href]'),function(a){
+    var h=a.getAttribute('href'),n=h
+      .replace(/^https?:\/\/orangeenglishielts\.github\.io\/linegraphs\//,'https://learn.orangeenglish.nl/')
+      .replace(/^https?:\/\/(www\.)?ielts\.org\/cdn\/(Guides|ielts-guides)\//,P);
+    if(n!==h)a.setAttribute('href',n);
+  });
+}
 /* Interactive activities: a link in a post to a page under /linegraphs/practice/ becomes an embedded activity, with the link kept as a full-screen option. */
 function embeds(pb){
-  [].forEach.call(pb.querySelectorAll('a[href*="orangeenglishielts.github.io/linegraphs/practice/"]'),function(a){
+  [].forEach.call(pb.querySelectorAll('a[href*="orangeenglishielts.github.io/linegraphs/practice/"],a[href*="learn.orangeenglish.nl/practice/"]'),function(a){
     if(a.getAttribute('data-oe-emb'))return;a.setAttribute('data-oe-emb','1');
     if(!d.getElementById('oe-embed-css')){var c=d.createElement('style');c.id='oe-embed-css';c.textContent='.oe-embed{position:relative;margin:22px 0 10px;border-radius:14px;background:#fff}.oe-embed:before{content:"Loading the activities\\2026";position:absolute;left:0;right:0;top:44%;text-align:center;color:#5E564E;font-size:15px}.oe-embed iframe{position:relative;display:block;width:100%;border:1px solid #EFE7DC;border-radius:14px;background:transparent}';d.head.appendChild(c)}
     var src=a.href.split('#')[0].split('?')[0]+'?embed=1',box=d.createElement('div'),f=d.createElement('iframe');
