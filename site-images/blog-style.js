@@ -387,10 +387,10 @@ function ctaCopy(topic,title){
     else if(/task 2\b|writing/.test(topic+' '+title)){c.h='Now pick up marks on Task 1';c.p='Task 1 counts for a third of your Writing score, and my free line graphs course shows you what examiners look for. '+when}
     return c}
   return null}
-var MOCK='/ielts-speaking-mock-test?utm_source=blog&utm_medium=post_cta';
+var MOCK='/ielts-speaking-mock-test';
 function mockBox(id){var b=d.createElement('aside');b.id=id;b.className='oe-cta';b.innerHTML='<p class="k">Speaking mock test with a former IELTS examiner</p><p class="h">What band would you get in IELTS Speaking?</p><p class="p">Practise all three parts of the Speaking test with me. I’ll explain where you’re losing marks and what to work on before your exam.</p><a class="b" href="'+MOCK+'">See the 45-minute Speaking mock test &rarr;</a>';b.querySelector('a').addEventListener('click',function(){ev('blog_mock_click')});return b}
 /* Writing feedback CTA (17 Dec 2026): Task 2 posts, and Task 1 posts that aren't about line graphs */
-var FB='/ielts-writing-feedback?utm_source=blog&utm_medium=post_cta';
+var FB='/ielts-writing-feedback';
 function fbBox(id,t2){var b=d.createElement('aside');b.id=id;b.className='oe-cta';b.innerHTML=t2?'<p class="k">Essay marking by a former IELTS examiner</p><p class="h">Want to know what band your essay would get?</p><p class="p">Send me your Task 2 essay. I\u2019ll correct every error, give you a predicted band for each criterion and record a video going through it with you. Back within 3 working days, $29.</p><a class="b" href="'+FB+'&utm_content=task2">Get your essay marked &rarr;</a>':'<p class="k">Task 1 marking by a former IELTS examiner</p><p class="h">Is your Task 1 answer good enough for a 7?</p><p class="p">Send me your Task 1 answer. I\u2019ll correct every error, give you a predicted band for each criterion and record a video going through it with you. Back within 3 working days, $18.</p><a class="b" href="'+FB+'&utm_content=task1">Get your Task 1 marked &rarr;</a>';b.querySelector('a').addEventListener('click',function(){ev('blog_feedback_click')});return b}
 function fbKind(topic,title){var t=topic+' '+title;if(/2027/.test(title))return 0;if(/speaking/.test(title)&&!/writing/.test(title))return 0;
   if(/task 2\b|essay|opinion|discussion|advantages|problem.*solution/.test(t))return 2;
