@@ -1,13 +1,13 @@
 /* Orange English blog styling for orangeenglish.nl (GoDaddy). Loaded by an HTML section on the homepage.
    GoDaddy rebuilds that section's iframe after the page loads, so this file re-adds itself to the main page and runs there. */
 (function(){try{
-if(location.href==='about:srcdoc'){var pd=window.parent.document;if(!/godaddy\.com/.test(window.parent.location.hostname)&&!pd.getElementById('oe-blog-js')){var sc=pd.createElement('script');sc.id='oe-blog-js';sc.src=(document.currentScript&&document.currentScript.src)||'https://orangeenglishielts.github.io/linegraphs/site-images/blog-style.js';pd.head.appendChild(sc)}return}
+if(location.href==='about:srcdoc'){var pd=window.parent.document;if(!/godaddy\.com/.test(window.parent.location.hostname)&&!pd.getElementById('oe-blog-js')){var sc=pd.createElement('script');sc.id='oe-blog-js';sc.src=(document.currentScript&&document.currentScript.src)||'https://learn.orangeenglish.nl/site-images/blog-style.js';pd.head.appendChild(sc)}return}
 var w=window,d=document;
 if(w.__oeBlog)return; w.__oeBlog=1;
 /* Blog pages don't have the site-wide English fix section, so load it here (Meer, Ondersteund door, Dutch dates) */
 try{if(!w.__oeSiteEn&&!d.getElementById('oe-site-en')){var se=d.createElement('script');se.id='oe-site-en';se.src='https://learn.orangeenglish.nl/site-images/site-en.js';d.head.appendChild(se)}}catch(e){}
-/* Layout shift: keep the post hidden until run() has restyled it (at most 4 s), so the title, byline and contents box don't make the text jump */
-try{if(/^\/(blog\/)?f\//.test(w.location.pathname)){var hs=d.createElement('style');hs.id='oe-wait-css';hs.textContent='html.oe-wait [data-ux=BlogMain]{visibility:hidden!important}';d.head.appendChild(hs);d.documentElement.classList.add('oe-wait');setTimeout(function(){d.documentElement.classList.remove('oe-wait')},4000)}}catch(e){}
+/* Layout shift: keep the post hidden until run() has restyled it (at most 1 s), so the title, byline and contents box don't make the text jump */
+try{if(/^\/(blog\/)?f\//.test(w.location.pathname)){var hs=d.createElement('style');hs.id='oe-wait-css';hs.textContent='html.oe-wait [data-ux=BlogMain]{visibility:hidden!important}';d.head.appendChild(hs);d.documentElement.classList.add('oe-wait');setTimeout(function(){d.documentElement.classList.remove('oe-wait')},1000)}}catch(e){}
 /* Old /f/ post addresses: GoDaddy serves them with the homepage title and canonical, so send them to the /blog/f/ address with a real redirect (drops ?blogcategory). */
 try{var nav0=w.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var p0=nav0?new URL(nav0.name).pathname:w.location.pathname;if(/^\/f\/[^\/]+/.test(p0)){w.location.replace(w.location.origin+'/blog'+p0);return}}catch(e){}
 /* Orange English interactive blog exercises.
@@ -303,7 +303,7 @@ function apply(){
  for(var i=from+1;i<kids.length;i++)if(D.until.test((kids[i].textContent||'').trim())){end=i;break}
  if(end<0)return;
  body.dataset.oeDrill='1';
- (D.imgs||[]).forEach(function(m){var n=[].slice.call(body.children).filter(function(k){return m.before.test((k.textContent||'').trim())})[0];if(!n)return;var u0='https://orangeenglishielts.github.io/linegraphs/site-images/'+m.src;[].slice.call(body.querySelectorAll('img')).forEach(function(x){if(x.src===u0){var pp=x.parentNode;x.remove();if(pp&&pp!==body&&pp.tagName==='P'&&!pp.textContent.trim()&&!pp.children.length)pp.remove()}});var i0=d.createElement('img');i0.src=u0;i0.alt=m.alt;i0.loading='lazy';i0.style.cssText='display:block;width:100%;height:auto;margin:24px 0';n.parentNode.insertBefore(i0,n)});
+ (D.imgs||[]).forEach(function(m){var n=[].slice.call(body.children).filter(function(k){return m.before.test((k.textContent||'').trim())})[0];if(!n)return;var u0='https://learn.orangeenglish.nl/site-images/'+m.src;[].slice.call(body.querySelectorAll('img')).forEach(function(x){if(x.src===u0){var pp=x.parentNode;x.remove();if(pp&&pp!==body&&pp.tagName==='P'&&!pp.textContent.trim()&&!pp.children.length)pp.remove()}});var i0=d.createElement('img');i0.src=u0;i0.alt=m.alt;i0.loading='lazy';i0.style.cssText='display:block;width:100%;height:auto;margin:24px 0';n.parentNode.insertBefore(i0,n)});
  if(!d.getElementById('oe-drill-css')){var c=d.createElement('style');c.id='oe-drill-css';c.textContent=CSS+NEW_CSS;d.head.appendChild(c)}
   var wrap=el('div','oe-d');
  D.steps.forEach(function(st,n){var s=el('div','oe-ds');s.appendChild(el('h3','oe-dt',st.title));s.appendChild(el('p','',st.intro));KIND[st.type](s,st,'oe'+n);wrap.appendChild(s)});
@@ -313,8 +313,7 @@ function apply(){
 w.oeDrills=apply;
 })();
 
-// If an article is failing on GoDaddy's side, send readers who click through the site to the Orange English error page
-w.addEventListener('click',function(ev0){var a=ev0.target&&ev0.target.closest&&ev0.target.closest('a[href]');if(!a||ev0.metaKey||ev0.ctrlKey||ev0.shiftKey||a.target==='_blank')return;var u;try{u=new URL(a.href,w.location.href)}catch(e){return}if(u.hostname!==w.location.hostname||!/^\/(blog\/)?f\//.test(u.pathname))return;ev0.preventDefault();ev0.stopPropagation();var go=function(){w.location.href=u.href};var t=setTimeout(go,2500);fetch(u.href,{cache:'no-store'}).then(function(r){clearTimeout(t);if(r.status>=500)w.location.href='https://orangeenglishielts.github.io/linegraphs/error/?from='+encodeURIComponent(u.href);else go()}).catch(function(){clearTimeout(t);go()})},true);
+
 
 var css=""
 +".oe-blog [data-ux=SectionHeading]{letter-spacing:-.01em}"
@@ -378,7 +377,7 @@ var css=""
 +".oe-post .oe-ann-key{font-size:15px!important;background:#F6F3EE;border-radius:8px;padding:8px 12px!important}"
 +".oe-post blockquote{border-left:4px solid #5FB27B;background:#EEF6F0;margin:1.4em 0;padding:14px 18px;border-radius:0 12px 12px 0}";
 var st=d.createElement('style');st.id='oe-blog-style';st.textContent=css;d.head.appendChild(st);
-var OPEN=new Date('2026-11-27T00:00:00+01:00').getTime(),SUB='https://app.kit.com/forms/10193083/subscriptions',SUBG='https://app.kit.com/forms/10193224/subscriptions',PACK='https://orangeenglishielts.github.io/linegraphs/free-practice-pack/',GUIDE='https://orangeenglishielts.github.io/linegraphs/free-ielts-topics-guide/Orange-English-IELTS-Topics-2027-Vocabulary-Guide.pdf',QUIZ='https://orangeenglishielts.github.io/linegraphs/quiz/?utm_source=blog&utm_medium=post_cta';
+var OPEN=new Date('2026-11-27T00:00:00+01:00').getTime(),SUB='https://app.kit.com/forms/10193083/subscriptions',SUBG='https://app.kit.com/forms/10193224/subscriptions',PACK='https://learn.orangeenglish.nl/free-practice-pack/',GUIDE='https://learn.orangeenglish.nl/free-ielts-topics-guide/Orange-English-IELTS-Topics-2027-Vocabulary-Guide.pdf',QUIZ='https://learn.orangeenglish.nl/quiz/?utm_source=blog&utm_medium=post_cta';
 function ev(n){try{if(w.gtag)w.gtag('event',n,{page_path:w.location.pathname})}catch(e){}}
 function ctaCopy(topic,title){
   var when=Date.now()<OPEN?'It opens on Friday 27 November.':'It\u2019s open now.';
@@ -551,7 +550,7 @@ function run(){
   [].forEach.call(pb?pb.querySelectorAll('img:not([data-oe-ar])'):[],function(i){i.setAttribute('data-oe-ar','1');var fit=function(){if(i.naturalWidth&&i.naturalHeight)i.style.aspectRatio=i.naturalWidth+'/'+i.naturalHeight};if(i.complete)fit();else i.addEventListener('load',fit)});
 }
 /* Author: byline under the post title, bio at the end of the post, and BlogPosting + Person structured data */
-var AU={name:'Lindsey',url:'https://orangeenglish.nl/about',id:'https://orangeenglish.nl/about#lindsey',img:'https://orangeenglishielts.github.io/linegraphs/site-images/lindsey-avatar.jpg',job:'IELTS teacher and former IELTS examiner'};
+var AU={name:'Lindsey',url:'https://orangeenglish.nl/about',id:'https://orangeenglish.nl/about#lindsey',img:'https://learn.orangeenglish.nl/site-images/lindsey-avatar.jpg',job:'IELTS teacher and former IELTS examiner'};
 function byline(){
   var t=t0();if(!t||d.querySelector('.oe-by'))return;
   var p=d.createElement('p');p.className='oe-by';
