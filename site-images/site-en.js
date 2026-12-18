@@ -4,16 +4,32 @@
    Loaded from a small HTML section on each page. Safe to load twice. */
 (function(){
   if (window.__oeSiteEn) return; window.__oeSiteEn = true;
-  var MAP = {'Meer':'More','MEER':'MORE','Alle berichten':'All articles'};
+  var MAP = {'Meer':'More','MEER':'MORE','Alle berichten':'All articles',
+    'Ondersteund door':'Powered by','Naam':'Name','Bestanden toevoegen':'Add files','Verzenden':'Send',
+    'E-mail':'Email','Bericht':'Message','Telefoon':'Phone'};
+  /* Pages written in Dutch keep a Dutch language tag. */
+  var NL = /opleidingsbudget|ielts-amsterdam/.test(location.pathname);
   function fix(){
     try{
       var d=document.documentElement;
-      if(!/opleidingsbudget/.test(location.pathname) && d.getAttribute('lang')!=='en-GB') d.setAttribute('lang','en-GB');
+      var want = NL ? 'nl-NL' : 'en-GB';
+      if(d.getAttribute('lang')!==want) d.setAttribute('lang',want);
       var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
       while((n=w.nextNode())){
         var t=n.nodeValue.trim();
+        if(NL) continue;
         if(MAP[t]) n.nodeValue=n.nodeValue.replace(t,MAP[t]);
+        else if(/^Bijlagen \(\d+\)$/.test(t)) n.nodeValue=n.nodeValue.replace('Bijlagen','Attachments');
       }
+      /* The cookie banner title is an <h1> ("Cookies"). On pages whose main heading sits inside an
+         HTML section, it became the page's only H1. Make it a plain paragraph with the same look. */
+      [].forEach.call(document.querySelectorAll('h1'),function(h){
+        if(h.textContent.trim()!=='Cookies'||h.getAttribute('data-oe-demoted')) return;
+        var p=document.createElement('p');
+        for(var i=0;i<h.attributes.length;i++) p.setAttribute(h.attributes[i].name,h.attributes[i].value);
+        p.setAttribute('data-oe-demoted','1');p.setAttribute('role','heading');p.setAttribute('aria-level','2');
+        p.innerHTML=h.innerHTML;h.parentNode.replaceChild(p,h);
+      });
     }catch(e){}
   }
 

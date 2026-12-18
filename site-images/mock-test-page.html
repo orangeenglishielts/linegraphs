@@ -104,7 +104,9 @@
     {"@type":"Service","name":"IELTS Speaking mock test","serviceType":"IELTS Speaking practice test with feedback","provider":{"@type":"EducationalOrganization","name":"Orange English","url":"https://orangeenglish.nl/"},"areaServed":"Worldwide","offers":{"@type":"Offer","price":"45","priceCurrency":"USD","url":"https://orangeenglish.nl/ielts-speaking-mock-test"}},
     {"@type":"FAQPage","mainEntity":[].slice.call(document.querySelectorAll('.omt details')).map(function(dd){return {"@type":"Question","name":dd.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":dd.querySelector('p').textContent}}})}
   ]};
-  var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
+  /* Put the structured data in the real page's <head> (this section runs inside an iframe), once. */
+  var D=document;try{if(window.parent&&window.parent.document)D=window.parent.document}catch(e){}
+  if(!D.getElementById('oe-mock-ld')){var s=D.createElement('script');s.id='oe-mock-ld';s.type='application/ld+json';s.textContent=JSON.stringify(ld);D.head.appendChild(s);}
 })();
 </script>
 <script>(function(){try{var d=window.parent.document;if(d.documentElement.getAttribute("lang")!=="en-GB")d.documentElement.setAttribute("lang","en-GB");if(!d.getElementById("oe-site-en")){var s=d.createElement("script");s.id="oe-site-en";s.src="https://learn.orangeenglish.nl/site-images/site-en.js";d.head.appendChild(s);}}catch(e){}})();</script>
