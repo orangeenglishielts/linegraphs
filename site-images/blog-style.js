@@ -541,7 +541,7 @@ function run(){
   [].forEach.call(d.querySelectorAll('h1'),function(h){if(h.classList.contains('oe-title'))return;var p=d.createElement('p');if(outer.contains(h)&&/^Orange English Blog$/.test(h.textContent.trim()))p.style.setProperty('display','none','important');p.className=h.className;p.innerHTML=h.innerHTML;h.replaceWith(p)});
   var t=outer.querySelector('[data-ux=BlogMainHeading]');
   if(t&&t.tagName!=='H1'){var h1=d.createElement('h1');[].forEach.call(t.attributes,function(a){h1.setAttribute(a.name,a.value)});h1.classList.add('oe-title');h1.innerHTML=t.innerHTML;t.replaceWith(h1)}
-  var pb=outer.querySelector('[data-ux=BlogContent]'),pc=outer.querySelector('[data-aid=RSS_POST_CATEGORIES]');if(pb&&w.oeDrills)w.oeDrills();if(pb){fixLinks(pb);embeds(pb);options(pb);labels(pb);quiz(pb);annot(pb);if(n>=3){panels(pb);toc(pb)}}if(pb)share(pb);if(pb&&t0())addCta(pb,(pc?pc.textContent:'').toLowerCase(),(t0().textContent||'').toLowerCase());
+  var pb=outer.querySelector('[data-ux=BlogContent]'),pc=outer.querySelector('[data-aid=RSS_POST_CATEGORIES]');if(pb&&w.oeDrills)w.oeDrills();if(pb){fixLinks(pb);consult(pb,((pc?pc.textContent:'')+' '+(t0()?t0().textContent:'')+' '+w.location.pathname).toLowerCase());embeds(pb);options(pb);labels(pb);quiz(pb);annot(pb);if(n>=3){panels(pb);toc(pb)}}if(pb)share(pb);if(pb&&t0())addCta(pb,(pc?pc.textContent:'').toLowerCase(),(t0().textContent||'').toLowerCase());
   if(pb)rights(pb);
   if(pb){byline();bio(pb);schema(pb)}
   if(!top0){top0=1;w.scrollTo(0,0)}
@@ -586,6 +586,17 @@ function rights(pb){
   p.setAttribute('style','margin:22px 0 6px!important;font-size:13px!important;line-height:1.5!important;color:#7a746c!important;text-align:center');
   p.innerHTML='\u00a9 '+new Date().getFullYear()+' Orange English \u00b7 <a href="https://orangeenglish.nl" style="color:inherit!important;text-decoration:underline">orangeenglish.nl</a>. All rights reserved.';
   var after=d.querySelector('.oe-share')||pb;after.parentNode.insertBefore(p,after.nextSibling);
+}
+/* The free 20-minute IELTS plan (Calendly) is switched off while lessons are full (Dec 2026).
+   Old "book a free plan" paragraphs in posts become an offer that matches the post: Speaking posts go to the mock test, the rest to Writing feedback. */
+function consult(root,topic){
+  var sp=/speaking/.test(topic);
+  [].forEach.call(root.querySelectorAll('a[href*="calendly.com/orangeenglish/free-consultation"]'),function(a){
+    var p=a.closest('p,li')||a.parentNode;if(!p||p.getAttribute('data-oe-consult'))return;p.setAttribute('data-oe-consult','1');
+    p.innerHTML=sp
+      ?'Want to know your Speaking band before test day? <a href="https://orangeenglish.nl/ielts-speaking-mock-test">Book a Speaking mock test</a> with me on Zoom, run like the real exam, with your predicted bands and feedback ($45).'
+      :'Want to know what band your writing is at now? Send me a Task 1 or Task 2 answer and I\u2019ll mark it as a former IELTS examiner: <a href="https://orangeenglish.nl/ielts-writing-feedback">get your writing marked</a>, from $18.';
+  });
 }
 /* Old links inside post text: github.io addresses redirect to learn.orangeenglish.nl, and old ielts.org PDF addresses now 404 (Dec 2026). */
 function fixLinks(root){
