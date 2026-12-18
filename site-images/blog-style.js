@@ -4,6 +4,8 @@
 if(location.href==='about:srcdoc'){var pd=window.parent.document;if(!/godaddy\.com/.test(window.parent.location.hostname)&&!pd.getElementById('oe-blog-js')){var sc=pd.createElement('script');sc.id='oe-blog-js';sc.src=(document.currentScript&&document.currentScript.src)||'https://orangeenglishielts.github.io/linegraphs/site-images/blog-style.js';pd.head.appendChild(sc)}return}
 var w=window,d=document;
 if(w.__oeBlog)return; w.__oeBlog=1;
+/* Blog pages don't have the site-wide English fix section, so load it here (Meer, Ondersteund door, Dutch dates) */
+try{if(!w.__oeSiteEn&&!d.getElementById('oe-site-en')){var se=d.createElement('script');se.id='oe-site-en';se.src='https://learn.orangeenglish.nl/site-images/site-en.js';d.head.appendChild(se)}}catch(e){}
 /* Layout shift: keep the post hidden until run() has restyled it (at most 4 s), so the title, byline and contents box don't make the text jump */
 try{if(/^\/(blog\/)?f\//.test(w.location.pathname)){var hs=d.createElement('style');hs.id='oe-wait-css';hs.textContent='html.oe-wait [data-ux=BlogMain]{visibility:hidden!important}';d.head.appendChild(hs);d.documentElement.classList.add('oe-wait');setTimeout(function(){d.documentElement.classList.remove('oe-wait')},4000)}}catch(e){}
 /* Old /f/ post addresses: GoDaddy serves them with the homepage title and canonical, so send them to the /blog/f/ address with a real redirect (drops ?blogcategory). */

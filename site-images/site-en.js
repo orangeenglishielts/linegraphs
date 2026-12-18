@@ -7,6 +7,9 @@
   var MAP = {'Meer':'More','MEER':'MORE','Alle berichten':'All articles',
     'Ondersteund door':'Powered by','Naam':'Name','Bestanden toevoegen':'Add files','Verzenden':'Send',
     'E-mail':'Email','Bericht':'Message','Telefoon':'Phone'};
+  /* Blog dates come out in Dutch ("27 oktober 2026"). */
+  var MM={januari:'January',februari:'February',maart:'March',april:'April',mei:'May',juni:'June',juli:'July',augustus:'August',september:'September',oktober:'October',november:'November',december:'December'};
+  var MON=/\b(\d{1,2}) (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) (\d{4})\b/i;
   /* Pages written in Dutch keep a Dutch language tag. */
   var NL = /opleidingsbudget|ielts-amsterdam/.test(location.pathname);
   function fix(){
@@ -20,6 +23,7 @@
         if(NL) continue;
         if(MAP[t]) n.nodeValue=n.nodeValue.replace(t,MAP[t]);
         else if(/^Bijlagen \(\d+\)$/.test(t)) n.nodeValue=n.nodeValue.replace('Bijlagen','Attachments');
+        else if(MON.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(MON,function(m,dd,mm,yy){return dd+' '+MM[mm.toLowerCase()]+' '+yy});
       }
       /* The cookie banner title is an <h1> ("Cookies"). On pages whose main heading sits inside an
          HTML section, it became the page's only H1. Make it a plain paragraph with the same look. */
