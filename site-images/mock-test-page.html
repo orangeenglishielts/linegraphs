@@ -14,6 +14,9 @@
   .omt .price{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
   .omt .price b{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:40px;line-height:1;color:#292929}
   .omt .price span{font-size:15px;color:#5a524a}
+  .omt .oe-local{margin:14px 0 0;font-weight:700;color:#292929}
+  .omt .note{margin:8px 0 0;font-size:14px;color:#5a524a;max-width:620px}
+  .omt .note a{color:#B4501A}
   .omt .btn{display:inline-block;background:#C4521E;color:#fff!important;text-decoration:none;font-weight:700;font-size:17px;padding:16px 30px;border-radius:999px}
   .omt .btn:hover{background:#A8441A}
   .omt .sec{margin:0 0 48px}
@@ -46,6 +49,8 @@
       <b>$45</b><span>45 minutes on Zoom<br>Mondays and Fridays, 19:00–21:00 (Amsterdam time)</span>
       <a class="btn oe-buy" href="https://buy.stripe.com/00w3cn7fd7CxcdM0SE7IY0p" target="_top">Book your mock test</a>
     </div>
+    <p class="oe-local" hidden></p>
+    <p class="note">You pay first, then choose your time. If none of the times work for you, email me at <a href="mailto:hello@orangeenglish.nl">hello@orangeenglish.nl</a> before you book. Living in the Netherlands? It’s €40: email me and I’ll send you a booking link.</p>
   </section>
 
   <section class="sec">
@@ -110,3 +115,14 @@
 })();
 </script>
 <script>(function(){try{var d=window.parent.document;if(d.documentElement.getAttribute("lang")!=="en-GB")d.documentElement.setAttribute("lang","en-GB");if(!d.getElementById("oe-site-en")){var s=d.createElement("script");s.id="oe-site-en";s.src="https://learn.orangeenglish.nl/site-images/site-en.js";d.head.appendChild(s);}}catch(e){}})();</script>
+<script>
+/* Show the Monday and Friday 19:00 to 21:00 Amsterdam slots in the visitor's own time zone. */
+(function(){try{
+  var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(!tz||tz==='Europe/Amsterdam')return;
+  function ams(y,m,d,h){var g=new Date(Date.UTC(y,m,d,h));var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric'}).formatToParts(g).forEach(function(x){p[x.type]=x.value});var off=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour)-g.getTime();return new Date(g.getTime()-off)}
+  var now=new Date(),out=[];
+  [1,5].forEach(function(wd){var t=new Date(now);t.setDate(t.getDate()+((wd-t.getDay()+7)%7||7));var a=ams(t.getFullYear(),t.getMonth(),t.getDate(),19),b=new Date(a.getTime()+2*3600000);
+    var day=new Intl.DateTimeFormat('en-GB',{weekday:'long'}).format(a),f=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit'});out.push(day+' '+f.format(a)+'\u2013'+f.format(b))});
+  var el=document.querySelector('.omt .oe-local');el.textContent='In your time zone ('+tz.replace(/_/g,' ')+'), that\u2019s '+out.join(' and ')+'.';el.hidden=false;
+}catch(e){}})();
+</script>
