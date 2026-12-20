@@ -617,7 +617,7 @@ function embeds(pb){
     box.className='oe-embed';f.src=src;f.title=(a.textContent||'Interactive activity').trim();f.setAttribute('allowfullscreen','');f.setAttribute('allow','fullscreen; autoplay');
     var host=a.closest('p')||a;host.parentNode.insertBefore(box,host);box.appendChild(f);
     f.style.height=Math.max(260,Math.round((box.clientWidth||700)*0.6)+50)+'px';
-    w.addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.oeH5P&&e.data.height>100)f.style.height=Math.min(1400,e.data.height)+'px'});
+    w.addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.oeH5P&&e.data.height>100)f.style.height=Math.min(9000,e.data.height)+'px'});
   })}
 /* The four 2027 Speaking/topic posts overlap in Google, so each one names its own job and links to the others (audit, Month 2). */
 function sp27(pb){
