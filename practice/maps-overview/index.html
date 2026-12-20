@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<!-- © 2026 Orange English (orangeenglish.nl). All rights reserved. This course material and its code may not be copied, shared or reused without written permission. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Task 1 maps: practise your overview · Orange English</title><meta name="copyright" content="© 2026 Orange English (orangeenglish.nl). All rights reserved."><meta name="robots" content="noindex"><link rel="canonical" href="https://orangeenglish.nl/blog">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#fbf9f4;
+  --cream:#eee7d9;
+  --ink:#292929;
+  --muted:#5f584e;
+  --line:#dcd5c7;
+  --orange:#b4501a;
+  --orange-hi:#f8a064;
+  --terra:#b5532a;
+  --sage:#6e8a5e;
+  --sage-soft:#dee6d6;
+  --peach-soft:#f5e1d3;
+  --red:#be342e;
+  --radius:10px;
+}
+body{margin:auto;max-width:1390px;padding:0 3% 44px;background:var(--paper);color:var(--ink);font:500 16px/1.55 'DM Sans',system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:14px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,blockquote{font-family:Fraunces,Georgia,serif}
+h1{font-weight:800;color:var(--orange);font-size:clamp(30px,3.6vw,44px);margin:4px 0 12px;line-height:1.12;letter-spacing:-.8px}
+h2{font-weight:700;font-size:24px;line-height:1.25;margin:10px 0}
+h3{font-weight:700;font-size:19px;margin:14px 0 6px}
+p{margin:8px 0 14px}
+img.brand{height:68px;width:auto;filter:none;border-radius:0}
+small,.tag{font-weight:600;letter-spacing:.9px;font-size:12px;text-transform:uppercase;color:#94411f}
+button,textarea,select,input{font:inherit;color:inherit}
+button,select{background:transparent;border:1px solid #cfc5b7;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer;transition:background .12s,border-color .12s}
+button:hover:not(:disabled){background:var(--peach-soft);color:#692d13;border-color:#d8a989}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+button:disabled{opacity:.52;cursor:default}
+.primary{background:var(--orange);color:#fff;border:1px solid var(--orange)}
+.primary:hover:not(:disabled){background:#964012;color:#fff;border-color:#964012}
+.skip{color:var(--muted);font-weight:500;border-color:transparent}
+.skip:hover:not(:disabled){background:var(--cream);color:var(--ink);border-color:transparent}
+
+/* Mode switcher with clear purpose + progress badge */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.modes button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);font-size:15px}
+.modes .mtop{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px}
+.modes .msub{font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.3}
+.modes .badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--cream);color:var(--ink);white-space:nowrap}
+.modes button[aria-pressed=true]{background:#292929;color:#fff;border-color:#292929}
+.modes button[aria-pressed=true] .msub{color:#e6dfd4}
+.modes button[aria-pressed=true] .badge{background:var(--orange-hi);color:#292929}
+
+/* Map tabs */
+nav{gap:4px;margin:8px 0 14px}
+nav button{flex:1;padding:9px 6px;border:0;border-bottom:4px solid #e6dece;border-radius:0;font-size:14px;background:transparent}
+nav .here{border-color:var(--orange);color:#943d1b;background:#f8e9dc}
+nav .done{border-color:var(--sage);color:#364d2d}
+
+/* Progress bar and step rail */
+.prog{height:6px;background:#e8e1d3;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.prog>i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .25s ease}
+.steprail{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.steprail button{width:28px;height:28px;padding:0;border-radius:50%;font-size:12px;border:1px solid #cfc5b7;background:#fff;display:grid;place-items:center}
+.steprail button.now{border:2px solid var(--orange);color:var(--orange);font-weight:700;background:#fff5ee}
+.steprail button.ok{background:var(--sage);border-color:var(--sage);color:#fff}
+.steprail button.seen{background:#efe8db;border-color:#c9beab;color:#5a5248}
+.steprail .slabel{font-size:13px;color:var(--muted);margin-left:4px}
+
+/* Main two-column workspace */
+main{display:grid;grid-template-columns:1.38fr 1fr;gap:2.8%;align-items:start}
+main aside{min-width:0}
+article{min-width:0}
+figure{margin:0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center}
+img{width:100%;display:block;border-radius:5px}
+.maps{display:flex;gap:10px;align-items:center;justify-content:center}
+.maps.wide{flex-direction:column}
+.maps.wide .panel{width:100%}
+.panel{flex:1;position:relative;max-width:100%;min-width:0}
+.single{max-width:560px}
+figcaption{font-size:12.5px;color:#645b51;padding-top:9px}
+
+/* Task prompt bar */
+#task:not(:empty){border-left:4px solid var(--orange);background:#f6eee3;padding:12px 17px;margin:0 0 16px;border-radius:0 8px 8px 0}
+#task .eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#task h2{margin:4px 0 6px;font-size:clamp(20px,2.6vw,25px);color:var(--ink)}
+#task p,#task details{margin:4px 0 0}
+#task p{color:#3c362e;font-size:15px}
+.workcue{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--terra);margin:0 0 10px}
+
+/* Options with consistent visual feedback */
+.option{display:flex;gap:11px;text-align:left;width:100%;margin:8px 0;background:#fff;font-weight:500;align-items:flex-start;line-height:1.4;padding:11px 13px}
+.option span{border:1px solid #bcad99;border-radius:50%;min-width:25px;height:25px;display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px}
+.option[aria-pressed=true]{background:#fae6d6;border-color:#ac4c20}
+.option[aria-pressed=true] span{background:#99411e;color:#fff;border-color:#99411e}
+.option.yes{background:var(--sage-soft)!important;border-color:var(--sage)!important;color:#1f351e}
+.option.yes span{background:var(--sage)!important;border-color:var(--sage)!important;color:#fff}
+.option.no{background:var(--peach-soft)!important;border-color:var(--red)!important;color:#5a1e18}
+.option.no span{background:var(--red)!important;border-color:var(--red)!important;color:#fff}
+.option.wasbad{background:#fcf4ef;border-color:#d8a391;color:#5c453c}
+.option:disabled{opacity:1}
+
+/* Notes, model blocks, cues */
+.note,blockquote{background:var(--cream);padding:13px 16px;border-radius:8px;margin:13px 0}
+.note p:last-child{margin-bottom:0}
+.note b{color:#292929}
+.good,blockquote{background:var(--sage-soft);color:#233b22}
+.warn{background:var(--peach-soft);border-left:4px solid var(--red);color:#4f2119}
+blockquote{font-size:20px;line-height:1.45;margin:14px 0}
+.wrong{background:#fbe2d3;color:#5a2410;font-size:18.5px;border-left:4px solid var(--red)}
+.brief{border-left:4px solid var(--sage);margin:0 0 14px;background:#eef3e9}
+.tipline{font-size:13.5px;color:#4a4339;background:#f4efe6;padding:8px 12px;border-radius:6px;margin:10px 0}
+
+details{margin:12px 0}
+summary,a{color:#93411f;font-weight:650;cursor:pointer}
+details.cue{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;margin:10px 0 14px}
+details.cue summary{font-size:14px}
+details.cue[open] summary{margin-bottom:8px}
+details.cue .lt{margin:6px 0 4px;font-size:14px}
+.habit{margin:0 0 12px;padding:9px 14px;background:#fff;border:1px dashed #c8baa6;border-radius:8px;font-size:14px;color:#3d372f}
+.habit b{color:var(--terra)}
+
+/* Inputs and writing area */
+textarea{width:100%;padding:12px;border:1px solid #ab9b88;border-radius:8px;min-height:135px;background:#fff;line-height:1.5}
+.fx{width:100%;height:auto;font:inherit;font-size:16.5px;padding:11px 12px;border:1px solid #ab9b88;border-radius:8px;margin:4px 0 12px;background:#fff}
+label{display:block;padding:6px 0}
+input[type=checkbox]{accent-color:#53734a;width:18px;height:18px;vertical-align:middle;margin-right:4px}
+select{max-width:100%;background:#fff;padding:7px 10px}
+.wcbar{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:13px;color:var(--muted)}
+.wcbar .prog{flex:1;margin:0;height:8px}
+
+/* True/false & ordering */
+.tfdots{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.tfdots span{width:29px;height:29px;border-radius:50%;border:1px solid #cfc5b7;display:grid;place-items:center;font-size:13px;font-weight:600;background:#fff}
+.tfdots .now{border:2px solid var(--orange);color:var(--orange)}
+.tfdots .ok{background:var(--sage);border-color:var(--sage);color:#fff}
+.tfrow{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 13px;margin:8px 0}
+.tfrow p{margin:0 0 8px}
+.tfs{font-size:17.5px;line-height:1.4}
+.tfb{display:flex;gap:6px;flex-wrap:wrap}
+.tfb button{flex:1;padding:8px 6px;font-size:14px;min-height:40px}
+.tfb button[aria-pressed=true]{background:#292929;color:#fff;border-color:#292929}
+.tfb button.yes{background:var(--sage-soft);border-color:var(--sage);color:#1f351e}
+.tfb button.no{background:var(--peach-soft);border-color:var(--red);color:#5a1e18}
+.ord{padding:0;margin:0;list-style:none;counter-reset:o}
+.ord li{counter-increment:o;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.ord li:before{content:counter(o);font-weight:700;color:var(--orange);min-width:18px;text-align:center}
+.ord li .otxt{flex:1;min-width:0}
+.ord li .role{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#2f4c2a;margin-bottom:3px}
+.ord li.bad{border-color:var(--red);background:#fdf1e8}
+.ord li.good{border-color:var(--sage);background:var(--sage-soft)}
+.arr{display:flex;flex-direction:column;gap:4px}
+.arr button{padding:3px 11px;min-height:32px;font-size:14px}
+
+/* Language tables & summary cards */
+.lt{width:100%;border-collapse:collapse;margin:10px 0 16px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lt th,.lt td{border-bottom:1px solid #e6dfd2;padding:9px 11px;text-align:left;vertical-align:top}
+.lt th{font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:#5f584e;background:#f5efe4}
+.lintro{max-width:820px}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}
+.sumcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.sumcard strong{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--orange);line-height:1.1}
+.sumcard span{font-size:13px;color:var(--muted)}
+.comparegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.comparebox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.comparebox.modelc{background:var(--sage-soft);border-color:#b6c8a8}
+.comparebox p{margin:6px 0 0}
+.confirmbar{display:inline-flex;align-items:center;gap:6px;background:var(--peach-soft);padding:6px 10px;border-radius:8px;font-size:14px}
+
+/* Quick practice & Language wrapper */
+.slidewrap{max-width:980px;margin:10px auto}
+.slidewrap figure{max-width:850px;margin:auto}
+.slidewrap .answers{margin:12px 0}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots button{font-size:13px;padding:4px;min-width:31px;height:31px;border-radius:50%;display:grid;place-items:center}
+.dots button[aria-current=true]{background:#292929;color:#fff;border-color:#292929}
+.dots button.ok{background:var(--sage);border-color:var(--sage);color:#fff}
+.slidewrap .spot:not(button){pointer-events:none!important}
+.slidewrap .spot.new,.zoomMap .spot.new{outline:3px solid #ae4210;outline-offset:-3px;background:#ffb66929!important}
+.slidewrap .spot.old{outline:3px solid #3b6a36;outline-offset:-3px}
+.slidewrap .zoomtools button{padding:5px 10px}
+.slidewrap figcaption{font-size:12px}
+
+/* Map hotspots and zoom modal */
+.spot{position:absolute!important;border-radius:4px!important;cursor:pointer!important;pointer-events:none;z-index:1}
+.target,.picked{pointer-events:auto;border:2px dashed #87401e!important}
+.new,.picked,.target:hover{background:#ff822e52!important;box-shadow:inset 0 0 0 3px #be4d16}
+.old{background:#88b56666;box-shadow:inset 0 0 0 3px #476338}
+.zoomtools{display:flex;justify-content:space-around;gap:6px;margin-top:10px}
+.zoomtools button{font-size:13.5px;padding:7px 12px}
+.zoomMap{position:relative;width:min(86vw,850px)}
+dialog.large .zoomMap{width:1250px}
+dialog .zoomMap img,dialog.large .zoomMap img{max-height:none;width:100%;height:auto}
+.zoomMap button.spot,.panel button.spot{padding:0;cursor:pointer!important;pointer-events:auto!important}
+.zoomMap .spot.picked,.panel .spot.picked{outline:3px solid #993616;outline-offset:-3px;background:#fb94496b!important}
+.zoomMap button.spot:hover,.panel button.spot:hover{background:#ffb87538!important}
+.zoomMap button.spot.target{background:transparent}
+dialog{border:none;border-radius:12px;max-width:96vw;max-height:95vh;padding:10px}
+dialog::backdrop{background:#232018b8}
+dialog img{max-height:78vh;object-fit:contain}
+dialog.large img{max-height:none;width:1300px;max-width:none}
+.zoomHead{position:sticky;top:0;left:0;z-index:10;background:#fff;padding:6px;border-bottom:1px solid var(--line)}
+.zoomHead .row{position:static;margin-top:4px}
+#zquestion{display:block;max-width:85vw;font-size:15px}
+#zoom .row button{padding:7px 10px;font-size:13.5px}
+#zoom .spot:focus-visible{outline:3px solid #1a5866}
+#zmsg{flex:1;min-width:105px;font-size:13.5px;color:#3c362e}
+
+.paper{max-width:780px;margin:16px auto;line-height:1.65}
+.paper section{border-top:1px solid var(--line);padding:18px 0}
+.sub{color:var(--muted);font-size:13.5px}
+.foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+#tools{margin-top:10px}
+#tools button{font-size:13.5px;padding:7px 11px}
+#feedback:empty{display:none}
+.modelbox{border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
+.starter{margin-top:12px}
+[hidden]{display:none!important}
+.qrep{font-size:19px;line-height:1.3;margin:0 0 10px}
+
+@media(min-width:951px){main aside{position:sticky;top:10px}}
+@media(max-width:950px){main{display:block}article{margin-top:18px}nav button{font-size:12.5px}figure{padding:8px}.comparegrid{grid-template-columns:1fr}}
+@media(max-width:680px){
+  body{padding:0 3% 28px}
+  header{padding:10px 0}
+  img.brand{height:54px}
+  .modes{grid-template-columns:1fr}
+  .modes button{padding:9px 12px}
+  nav button{flex:1 0 22%;padding:8px 3px}
+  h1{font-size:28px}
+  h2{font-size:21px}
+  .maps{flex-direction:column}
+  .maps.wide{flex-direction:row}
+  .panel{width:100%}
+  #task:not(:empty){padding:10px 12px}
+  .row{gap:7px}
+}
+@media print{header,nav,.modes,button,dialog,.foot,.prog,.steprail{display:none}section{break-before:page}}
+</style>
+<script src="../../site-images/oe-ga.js"></script>
+</head>
+<body>
+<header><img class="brand" src="data:image/png;base64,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" alt="Orange English" width="138" height="76"><span class="row"><a href="https://orangeenglish.nl/blog" style="text-decoration:none;font-size:15px">Back to the blog</a><button id="guide" onclick="guide()">How to practise</button></span></header>
+<div class="modes" role="tablist" aria-label="Practice mode">
+  <button id="lessonbtn" role="tab" onclick="deck(-1)"><span class="mtop"><b>Guided lesson</b><span class="badge" id="b-lesson">0/7</span></span><span class="msub">7 maps, step by step</span></button>
+  <button id="quickbtn" role="tab" onclick="deck(slide<0?0:slide)"><span class="mtop"><b>Quick practice</b><span class="badge" id="b-quick">0/6</span></span><span class="msub">6 short overview checks</span></button>
+  <button id="langbtn" role="tab" onclick="langGo(state.lang.k)"><span class="mtop"><b>Language for maps</b><span class="badge" id="b-lang">0/5</span></span><span class="msub">Verbs, passive, tenses &amp; place</span></button>
+</div>
+<nav id="nav" aria-label="Guided maps"></nav>
+<div id="app"></div>
+<dialog id="zoom"><div class="zoomHead"><b id="zquestion"></b><div class="row"><button onclick="$('zoom').classList.toggle('large')">Change size</button><span id="zmsg" role="status"></span><button hidden id="zcheck" onclick="checkZoom()">Check answer</button><button onclick="$('zoom').close()">Close ×</button></div></div><div id="pic"></div></dialog>
+<script>
+const lessons=[
+['Langley','1910 and 1950','Find the pattern',1108,[3,4],
+[
+['What does “industrial” mean here?','Look for places where goods are made. A factory is a useful clue.',['Land used for farming','Buildings where goods are made','Places where people buy things'],[1],'Farming is agricultural. Shops are commercial. A factory is industrial.'],
+['Langley became …','Find the factory above Sherman Street in 1910. Look at the same area in 1950.',['more industrial','less industrial'],[1],'The factory disappeared and no new one is shown. That gives you a change you can describe in two words.'],
+['What else can you say about Langley?','Count the stores in each map. Then try the sentence again.',['It became more commercial.','It became more agricultural.','It became more geared towards tourism.'],[0],'One store became three. Wasteland is not farmland, and a park alone tells us very little about tourism.'],
+['Which sentence brings the changes together?','Imagine explaining the town to someone who has ten seconds to listen.',['There was a café and a laundry in both years.','Langley became less industrial, with more shops and space for leisure.','Three stores stood on New Lane in 1950.'],[1],'The other two sentences are accurate. Each covers just one small part of the town. Save them for the detail paragraphs.']
+],
+'The original highlights changes in housing and the growth of shopping and leisure facilities. It also describes the decline of industry.','The factory disappeared. Rows of houses gave way to flats, and a park and more shops were added. These changes tell us how people used the land.',
+['Less space for industry','More shops and leisure space','A change in housing type'],
+`The maps compare the layout of Langley in 1910 with that of the same neighbourhood forty years later.
+ 
+Overall, Langley became less industrial and more commercial, and a substantial area was set aside for recreation. The type of housing also changed considerably, with blocks of flats replacing rows of houses.
+ 
+In 1910, Jordan Street was lined with townhouses on both sides. By 1950, blocks of flats stood along its western side, while three large buildings known as Sherman Mansions occupied much of the land north of Sherman Street. The factory that had once stood in this part of town had disappeared.
+ 
+The most striking change south of Sherman Street was the creation of Sherman Park, which included a pond and a children’s play area. The railway line and the cottages belonging to railway workers had both gone. At the eastern end of the neighbourhood, three stores along New Lane replaced the single store shown in 1910. The café and laundry were both still in the area.`],
+['Pacific Railway Station','1998 and now','Group the details',1205,[8,9],[
+['A restaurant, two shops and a supermarket are new. Which phrase sums them up best in an overview?','Pick a phrase that is specific, but doesn’t list every building.',['several new buildings','a restaurant, two shops and a supermarket','more places for passengers to eat and shop'],[2],'“Several new buildings” is too vague, and the full list belongs in your detail paragraphs. “More places for passengers to eat and shop” tells the reader what changed.'],
+['Which two changes would you put in the overview?','Look at the tracks as well as the buildings. Choose two broad statements.',['The station has more platforms.','The café is still near the original platforms.','There are more facilities for passengers.','The separate toilets have disappeared.'],[0,2],'The café and toilets are individual details. The platform count and the range of services describe the station as a whole.'],
+['Which statement cannot be supported by the maps?','What can you point to on the maps to support each statement?',['There are three additional platforms.','More people now commute by train.','The ticket office is larger.'],[1],'The maps show that the number of platforms increased, but they provide no information about passenger numbers. We cannot assume that more people now commute by train.']
+],'The source focuses on the expansion of the station and the wider range of passenger facilities.','Four platforms became seven. A restaurant, two shops and a supermarket now supplement the café. The larger ticket office is another supporting detail.',
+['More platforms','A wider range of passenger facilities'],
+`The two plans show how Pacific Railway Station has changed since 1998, including the layout of its platforms and the services available to passengers.
+ 
+Overall, the station has expanded to the left of the original platforms. It now has more platforms and offers passengers a much wider choice of places to shop and eat.
+ 
+In 1998, all four platforms were on the right of the plan. A separate toilet building stood some distance to their left, with a large amount of empty space around it. This part of the station now contains three additional platforms, bringing the total to seven. The toilet building is no longer shown.
+ 
+Between the two groups of platforms there is now a restaurant and a pair of shops. A supermarket stands at the foot of the three new platforms. On the other side of the station, the café remains close to its original position, but the small shop beside it has gone and the ticket office has been enlarged.`],
+['University campus','2010 and now','Choose the main changes',1121,[1,2],[
+['Which two statements describe the biggest changes across the campus?','Compare the buildings where students live and study. Look at the labels as well as the size of each building.',['The lake is still in the middle.','There is more student accommodation.','Students now have separate buildings for arts and science.','The lawn and seats have gone.'],[1,2],'The lake is a useful point of continuity and the lawn is a local change. Housing and teaching together account for developments across several parts of the campus.'],
+['Which phrase best describes what happened to the shops?','Read the smaller print on the building below the lake.',['They disappeared from the campus altogether.','They are now part of a building with other student facilities.','They replaced the science building.'],[1],'The label includes shops and offices. A missing standalone shop does not necessarily mean a service has gone.']
+],'The source groups the changes under student accommodation and facilities. It draws attention to the lake as a feature that survived.','Compare the larger housing complex and the new residence on the right. Then compare the shared teaching block with the separate arts and science buildings.',
+['More student housing','Expanded or reorganised teaching and student facilities'],
+`The plans illustrate the changes that have taken place on a university campus since 2010.
+ 
+Overall, the university now provides more accommodation for students and has separate buildings for arts and science. The lake remains at the centre of the campus, although the open space around it has been reduced.
+ 
+In 2010, students lived in two buildings on the left of the plan, one on either side of the diagonal road. The residence above the road has since been extended, while the one below it has been replaced by a building containing shops, offices and other student facilities. Another residential block now stands to the right of the lake, where the shops used to be.
+ 
+At the top of the plan, the building that previously housed the university offices has made way for a science building. The teaching block across the road, which once accommodated both arts and science, is now devoted to arts alone. Finally, the lawn and seating beside the lake have disappeared, as has the restaurant in the bottom right-hand corner.`],
+['Queen Mary Hospital','1960, 1980 and 2000','Follow three dates',853,[5],[
+['Which statement is true across all three plans?','Follow the rectangle marked Hospital separately from the other buildings.',['The main building grew twice.','The car park shrank in every period.','The main building stayed the same size while health facilities took up more land.'],[2],'The main building occupies the same corner throughout. Other healthcare buildings spread across the land around it.'],
+['Your overview will say that medical facilities expanded. What other main change should it mention?','Compare the amount of land left for cars in the first and last plans.',['Parking space was halved.','The pharmacy moved twice.','The road became narrower.'],[0],'In 2000 the nursing school occupied half the former car park. The change in parking contrasts neatly with the growth of medical facilities.'],
+['Write one or two overview sentences.','Try linking what expanded with what shrank using “while”.']
+],'The source emphasises the expanding hospital site, especially cancer care and nurse training, and the loss of half the parking space.','The centre took over the former nursing school site. The school moved onto part of the car park. The main hospital building itself did not grow.',
+['Expansion of medical facilities across the site','Less space for parking'],
+`The plans show how the land around Queen Mary Hospital was used in 1960, 1980 and 2000.
+ 
+Overall, medical and training facilities occupied an increasing share of the site, while the space available for parking fell by half. The main hospital building itself remained unchanged throughout the period.
+ 
+In 1960, the hospital and a shopping centre stood side by side along the main road. A car park occupied the land behind the hospital, and there was farmland behind the shopping centre. By 1980, the shopping centre had been replaced by a cancer centre and a pharmacy. A nursing school had also been built on the former farmland, leaving the car park intact.
+ 
+Over the following twenty years, the cancer centre expanded into the area previously occupied by the nursing school. The school moved to a smaller plot immediately behind the hospital, taking up the left half of the original car park. The pharmacy remained between the cancer centre and the main hospital building.`],
+['Nelson','2000 and today','Write independently',1200,[0,10],[
+['What are the two biggest changes in Nelson? Write your overview.','Look for changes that occur in several places. What can people do more easily now?'],
+['Which three details support a claim about transport or access?','Look for changes affecting how people move through the city.',['A hall of residence','A tramline','A covered market','Bicycle hire','A pedestrian route by the port','A new shopping centre'],[1,3,4],'The tram, bikes and pedestrian route all affect travel. The new station is further evidence. A building near a transport link is not necessarily a transport facility.']
+],'The source identifies shopping and transport as the main themes. It also describes leisure facilities at the port.','The shop, covered market and shopping centre form one group. The tram, new station and bike hire form another. A well-supported overview could also foreground the waterfront.',
+['A wider choice of places to shop','Changes to transport and access','Optional extra theme: leisure at the port'],
+`The maps show how Nelson has developed since 2000, from the university in the north to the port in the south.
+ 
+Overall, the city has become more commercial, with new shopping facilities in several districts. There are also more ways to get around, and the waterfront has become a pedestrian area with places to eat and drink.
+ 
+In 2000, an open market stood just west of the city centre. A shop now occupies this site, while a covered market has opened on the opposite side of the centre. Further north, a shopping centre has replaced a group of trees east of the university. A hall of residence has also been built to the west of the university.
+ 
+The train station, formerly in the west, is now much closer to the centre. A tramline links the university area to the centre, where bicycles are available for hire. At the port, the road is now closed to vehicles, and a restaurant, bars and clubs have opened along the waterfront.`],
+['Canterbury','Two possible school sites: which is the better location?','Compare locations',793,[6],[
+['Can you use “became” for this map?','Check what S1 and S2 stand for. Are you looking at different years?',['Yes. The school moved from S1 to S2.','No. They are two possible sites for the same school.'],[1],'There is no timeline. Use “is” for each location and “would” for the proposed school.'],
+['Which two contrasts are supported by the map?','Check the colours beneath the two symbols and trace the roads.',['S1 is in the countryside, whereas S2 is in the centre.','S2 is outside the housing area, whereas S1 is within it.','S1 is near the Sturry road, whereas S2 is in a traffic-free zone.','S1 would be cheaper to build on.'],[0,2],'The colours show land use and the central traffic restriction. The map gives no building costs.'],
+['Write a comparison beginning “Whereas S1 …”.','Include the setting of each site and one difference in access.']
+],'The source contrasts a rural site near the Sturry approach with a central site surrounded by housing and closed to traffic.','The source discusses convenience for families. The map gives no journey times, so the revised answer describes the roads and restrictions directly.',
+['Countryside versus town centre','Road access versus a traffic-free setting'],
+`The map shows two locations under consideration for a new school in Canterbury and their positions in relation to nearby settlements.
+ 
+Overall, the first site lies in the countryside on the edge of Canterbury, whereas the second is in the town centre. The two sites also differ in terms of road access, as the central site is within a traffic-free zone.
+ 
+S1 is to the north-east of the centre, just beyond the area occupied by housing. It lies close to the main road leading to Sturry, a settlement of 7,000 people five kilometres from Canterbury. The university is also in the northern part of Canterbury, to the west of S1.
+ 
+By contrast, S2 is in the southern part of the town centre, with residential districts surrounding the central area. It is near the point where the road from Chartham reaches the traffic-free zone. Chartham lies seven kilometres to the south-west of Canterbury and has a population of 4,500.`],
+['Garlsdon','Two possible supermarket sites','Compare independently',395,[7],[
+['Write a two-sentence overview comparing the proposed supermarket sites.','Compare setting and access. Avoid recommending a winner.'],
+['Which two claims would you remove from a factual report?','A nearby line shows a route. What would you need to see to confirm a train stops there?',['S1 lies near the road to Hindon.','A station at S1 would allow customers to arrive by train.','The railway passes through the town centre.','S1 will attract more customers than S2.','Cars cannot enter the central zone.'],[1,3],'No station is marked and there are no customer forecasts. A railway line by itself tells us nothing about stopping points.']
+],'The source compares the rural and central settings, road and rail links, and limits on cars. It favours S1 for some shoppers.','The revised answer keeps the comparison neutral. Neither station locations nor parking provision are shown, so neither is assumed.',
+['An out-of-town site versus a central one','Different road access and the central traffic restriction','A shared feature: the railway passes near both'],
+`The map indicates two possible sites for a supermarket in Garlsdon, a town of 65,000 people, and shows its transport links with three neighbouring towns.
+ 
+Overall, S1 is in the countryside beyond the built-up area, whereas S2 is in the centre of Garlsdon. Both sites are close to the railway, but only the second lies within the zone where road traffic is prohibited.
+ 
+The first site is on the north-western side of Garlsdon, between the railway and the main road to Hindon. This town is 12 kilometres away and has a population of 10,000. An industrial area separates S1 from the town centre.
+ 
+S2, by comparison, lies just south of the railway as it crosses the centre. Industrial land surrounds the central district, with housing further to the north and south. Two other main roads approach Garlsdon from the south-west and south-east. These lead to Bransdon and Cransdon, which are 16 and 25 kilometres away respectively.`]
+]
+ 
+const ink='#303b34',sage='#dbe8c7',sand='#f8e8c9',peach='#f9d6bd',blue='#dcebea',grey='#e8e6df'
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function rect(x,y,w,h,c,r=5){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="#a79c86" stroke-width=".8"/>'}
+function txt(x,y,s,size=15){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+ink+'" font-family="Arial,sans-serif" font-weight="600" font-size="'+size+'">'+String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</text>'}
+function line(d,c='#918a7f',w=6,dash=''){return '<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function rail(d){return line(d,'#8e7963',10,'2 4')+line(d,ink,5)+line(d,'#fcf9f2',2)}
+const group=(x,y,k,s)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const shape=(d,c,stroke='none')=>'<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'"/>'
+function tree(x,y,k=1){return group(x,y,k,line('M0 0V10','#755440',2.4)+dot(0,-2,7,'#577b4c')+dot(-3,-4,5,'#8aaa61')+dot(2,-7,4,'#a4bf7c'))}
+function house(x,y,k=1){return group(x,y,k,rect(-9,-1,18,12,'#fff5dc',0)+shape('M-12 0L0 -10L12 0Z','#c26944','#935337')+rect(-2,4,4,7,'#775447',0)+line('M-7 4h3m8 0h3','#559091',3))}
+function factory(x,y,k=1){return group(x,y,k,shape('M-18 10V-2l10 -6v6l10 -6v6h6l1 -11h5l1 11h3V10Z','#9a705b','#775649')+line('M-14 4h28','#ffe9b7',4,'4 3'))}
+function ripple(x,y){return group(x,y,1,line('M-9 0q4 -3 9 0t9 0','#fffaf0',1.8))}
+function lake(x,y,w,h,s){return '<g transform="translate('+x+' '+y+') scale('+w/100+' '+h/60+')">'+shape('M4 23 Q-1 6 22 7 C44 12 50 -5 72 4 Q102 11 94 27 C87 38 106 45 77 51 Q62 53 50 58 C26 60 -4 48 4 23Z','#89cfd8','#518f9c')+line('M9 22 Q9 10 26 13T56 9M65 47Q78 48 87 41','#c7eced',3)+ripple(27,41)+ripple(71,14)+'</g>'+txt(x+w/2,y+h*.61,s,14)}
+function farm(x,y,w,h){return rect(x,y,w,h,'#e1dea9')+many(2,r=>many(Math.floor(w/15),(j)=>group(x+10+j*15,y+(r?h-11:11),.82,line('M0 8V-7','#5c7432',1.7)+shape('M0 4Q-9 3 -8 -5Q-1 -5 0 4M0 0Q1 -9 8 -8Q9 -1 0 0','#6c8c42')+dot(0,-7,2.5,'#cd8f27'))))+txt(x+w/2,y+h/2+5,'Farmland')}
+function flats(x,y,k=1){return group(x,y,k,rect(-11,-13,22,26,'#c9845c',1)+many(3,r=>line('M-8 '+(-8+r*7)+'h16','#fff3d4',4,'4 2'))+line('M-13 -13H13','#69564b',3))}
+function icon(s){
+if(/flat|mansions|residence/i.test(s))return flats(-10,0,.8)+flats(10,0,.8)
+ 
+if(/factory|industry/i.test(s))return factory(0,0)
+if(/hospital|pharmacy|cancer|nursing/i.test(s))return line('M-8 0h16M0 -8v16',s==='Pharmacy'?'#447652':'#b54a34',5)
+if(/university|school|arts|science|museum/i.test(s))return shape('M-16 -4L0 -12L16 -4Z','#537576')+line('M-11 -2v10M0 -2v10M11 -2v10M-16 9H16','#537576',4)
+if(/toilets/i.test(s))return txt(0,6,'WC',15)
+if(s==='Hotel beach')return ''
+if(/house|flat|cottage|housing|mansions|hotel|residence|accommodation/i.test(s))return house(-9,0,.9)+house(10,0,.9)
+if(/car park/i.test(s))return rect(-10,-10,20,20,'#527786',3)+'<text x="0" y="6" fill="white" text-anchor="middle" font-family="Arial" font-size="16">P</text>'
+if(/station|ticket/i.test(s))return rect(-10,-11,20,19,'#466e78',4)+rect(-7,-8,14,7,'#d7eff2',1)+dot(-5,4,1.8,'#ffe7b0')+dot(5,4,1.8,'#ffe7b0')+line('M-5 8l-3 4m13 -4l3 4',ink,2)
+if(/bike/i.test(s))return dot(-10,4,7,ink)+dot(10,4,7,ink)+dot(-10,4,5,sand)+dot(10,4,5,sand)+line('M-10 4l5 -9 6 9h-11M1 4L6 -6l4 10M6 -6h-4M-8 -5h6','#bd5c2e',2)
+if(/play/i.test(s))return line('M-13 10L-7 -9h9l12 19M-7 -9V10M-12 5h5m-4 -5h4','#a05833',2.8)
+if(/caf|bars|restaurant/i.test(s))return shape('M-10 -4H8Q9 9 0 9Q-9 9 -10 -4Z','#ac593a')+line('M7 -2q10 0 0 7M-12 10h24M-4 -6q-4 -3 0 -6M3 -6q-4 -3 0 -6','#854832',2)
+if(/shop|market|store|restaurant|caf|bars|laundry/i.test(s))return rect(-12,-5,24,16,'#fff6df',1)+rect(-8,1,10,7,'#88bdc3',1)+rect(5,1,4,10,'#915438',0)+many(6,i=>rect(-15+i*5,-10,5,10,i%2?'#fff5db':'#cc643e',1))
+return ''
+}
+function b(x,y,w,h,c,s,size=15){
+if(s==='Lake'||s==='Pond')return lake(x-4,y-2,w+8,h+4,s)
+if(s==='Farmland')return farm(x,y,w,h)
+let lines=s.split('|'),cx=x+w/2,cy=y+h/2,pic=icon(s),space=h-lines.length*(size+2)-5,k=Math.min(1,space/24),base=rect(x,y,w,h,c)
+if(s==='Trees')return base+many(4,i=>tree(x+16+24*i,y+18+i%2*4))+many(3,i=>tree(x+25+26*i,y+h-13,.87))+txt(cx,cy+6,s)
+if(s==='Wasteland')base+=many(7,i=>group(x+10+i*(w-20)/6,y+(i%2?10:h-9),.7,line('M-5 -3L0 3L4 -4M0 3V-6','#b69a67',1.8)))
+if(/Road|Main road|Pedestrians|Sherman Street/.test(s))base+=line('M'+(x+6)+' '+cy+'h'+(w-12),'#fff',2,'8 5')
+if(pic&&k>.42){base+=group(cx,y+3+12*k,k,pic);cy+=k*11}
+if(h>240&&s)base+=many(4,i=>(s==='Flats'?flats:house)(cx,y+[51,94,199,244][i],1.38))
+return base+lines.map((t,i)=>txt(cx,cy+size*.33+(i-(lines.length-1)/2)*(size+2),t,size)).join('')}
+function svg(w,h,s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" fill="#fcf9f2"/>'+s+'</svg>').replace(/'/g,'%27')}
+function town(n){return svg(400,340,txt(200,24,n?'1950':'1910',21)+b(5,38,61,267,sand,n?'Flats':'Town|houses',13)+b(72,38,27,267,grey,'')+'<g transform="translate(91 171) rotate(-90)">'+txt(0,0,'Jordan Street',13)+'</g>'+b(105,143,290,27,grey,'Sherman Street',13)+(n?
+b(105,38,188,98,sand,'Sherman|Mansions')+b(300,38,95,45,peach,'Laundry')+b(300,90,95,46,peach,'Café')+b(105,177,170,151,sage,'')+txt(189,209,'Sherman Park')+many(5,i=>tree(120+34*i,188,.74))+tree(136,302,1.6)+tree(163,310)+tree(242,229)+b(121,230,60,44,blue,'Pond',13)+b(188,253,79,61,sand,'Play area',13)+b(280,177,30,151,grey,'')+'<g transform="translate(300 250) rotate(-90)">'+txt(0,0,'New Lane',13)+'</g>'+[177,230,283].map(y=>b(316,y,79,45,peach,'Store')).join(''):
+b(105,38,120,56,grey,'Factory')+b(231,38,164,56,sand,'Wasteland')+b(105,100,131,36,sand,'Houses')+b(242,100,70,36,peach,'Store')+b(318,100,77,36,peach,'Laundry',13)+b(105,177,207,41,sand,'Houses')+b(318,177,77,41,peach,'Café')+b(105,225,109,80,sand,'Wasteland',14)+b(220,225,175,80,sand,'Railway workers’|cottages')+rail('M5 322H395')+b(140,310,120,25,'white','Railway',13)))}
+function station(n){return svg(400,320,txt(200,23,n?'Now':'1998',21)+[252,292,332,372,...(n?[27,66,105]:[])].map(x=>rail('M'+x+' 39v143')).join('')+b(238,188,155,33,grey,'Platforms')+b(238,237,53,60,peach,'Café',14)+b(n?299:346,237,n?94:51,60,blue,'Ticket|office',13)+(n?b(5,188,119,33,grey,'Platforms')+b(5,237,119,60,peach,'Supermarket')+b(131,39,100,51,peach,'Restaurant',14)+b(131,97,100,56,peach,'Shop')+b(131,160,100,60,peach,'Shop'):b(102,79,89,85,grey,'Toilets')+b(297,237,43,60,peach,'Shop',13)))}
+function campus(n){return svg(400,330,txt(200,24,n?'Now':'2010',21)+line('M0 224L349 36',grey,12)+b(4,51,n?130:102,99,sand,'Student|housing')+b(142,39,108,68,blue,n?'Science':'University|offices')+b(275,65,120,67,blue,n?'Arts':'Arts and|science')+(n?'':b(135,154,150,87,sage,'')+txt(210,176,'Lawn & seats')+tree(148,205)+tree(272,219)+line('M142 226h18m-15 0v5m11 -5v5','#936746',3))+b(168,185,83,44,blue,'Lake')+b(294,155,101,80,n?sand:peach,n?'Student|housing':'Shops')+b(27,245,n?186:112,73,n?peach:sand,n?'Student facilities|Shops and offices':'Student|housing')+(n?'':b(265,265,125,44,peach,'Restaurant')))}
+function hosp(){return svg(540,406,[0,1,2].map(n=>'<g transform="translate('+(n==2?140:n*275)+' '+(n==2?204:0)+')">'+txt(130,20,1960+n*20,19)+b(3,28,257,28,grey,'Main road')+b(138,62,122,59,peach,'Hospital')+(n?b(71,62,62,59,sand,'Pharmacy',12):b(3,62,129,59,sand,'Shopping centre',14))+(n===2?'<path d="M3 62H65V127H132V190H3Z" fill="#edb18d" stroke="#897e71"/>'+txt(66,160,'Cancer centre',14)+b(138,127,59,63,blue,'Nursing|school',12)+b(202,127,58,63,grey,'Car|park',13):(n?b(3,62,62,59,'#edb18d','Cancer|centre',14):'')+b(3,127,129,63,n?blue:sage,n?'Nursing school':'Farmland')+b(138,127,122,63,grey,'Car park'))+'</g>').join(''))}
+function nel(n){return '<g transform="translate('+0+' 0)">'+txt(175,22,n?'Today':'2000',20)+b(116,40,120,57,blue,'University')+b(242,40,104,75,n?peach:sage,n?'Shopping|centre':'Trees')+b(n?105:4,126,114,52,grey,n?'New train|station':'Train station')+b(116,203,119,89,sand,n?'City centre|Bike hire':'City centre')+b(4,235,106,57,peach,n?'New shop':'Old market')+b(4,300,342,33,grey,n?'Pedestrians only':'Road')+txt(175,388,'Port')+rect(4,399,342,16,'#79c1d3')+many(10,i=>ripple(21+34*i,405+4*(i%2)))+shape('M158 359h34l-6 7h-22Z','#a96546')+shape('M174 357v-20l-14 20Z','#6797a3')+(n?b(4,40,106,57,sand,'Hall of|residence')+b(242,228,104,64,peach,'Covered|market')+rail('M230 97V203')+txt(282,158,'Tramline')+b(4,346,110,46,peach,'Restaurant')+b(231,346,115,46,peach,'Bars & clubs'):'')+'</g>'}
+function site(g){return svg(500,435,rect(5,47,490,335,sage,38)+txt(250,24,g?'Garlsdon · 65,000 residents':'Canterbury · Two possible sites for a new school',16)+txt(255,66,'Countryside',14)+many(4,i=>tree(30+i*19,253+17*(i%2)))+many(3,i=>tree(415+i*27,211+18*(i%2)))+rect(115,82,272,271,g?'#c5c2bc':sand,77)+(g?b(184,87,135,54,sand,'Housing')+b(189,307,125,40,sand,'Housing')+txt(314,167,'Industry')+factory(180,153,.89)+factory(355,247,.72):b(165,83,112,43,blue,'University')+txt(166,169,'Housing')+house(289,125)+house(315,125)+house(167,213)+house(243,313)+house(277,313))+rect(188,179,128,95,peach,33)+txt(251,198,'Town centre',13)+txt(251,214,'No traffic',12)+(g?line('M30 74L148 135M26 371Q69 283 188 249M316 255L451 375')+rail('M8 96Q102 201 189 225Q326 234 482 373')+txt(100,41,'Hindon · 12 km · 10,000',13)+txt(105,404,'Bransdon · 16 km · 15,000',13)+txt(389,404,'Cransdon · 25 km · 29,000',13)+txt(75,222,'Railway',13)+line('M76 206L76 163',ink,1)+b(68,117,43,35,'white','S1'):line('M12 368L195 252M301 188L487 69')+txt(385,41,'Sturry · 5 km · 7,000',14)+txt(129,404,'Chartham · 7 km · 4,500',14)+b(402,132,46,36,'white','S1'))+b(208,237,42,30,'white','S2')+txt(459,321,'N ↑',15)+txt(250,428,'Solid grey lines show main roads · Figures show population',13))}
+const imgs=[svg(350,420,nel(0)),campus(0),campus(1),town(0),town(1),hosp(),site(false),site(true),station(0),station(1),svg(350,420,nel(1))]
+function mapPair(a,z,draw){
+return [0,1].map(n=>svg(440,300,txt(220,25,n?z:a,21)+draw(n)))}
+const water='#a1d9df'
+function road(d){return line(d,'#a19788',17)+line(d,'#f3eddb',1.8,'8 5')}
+function houses(x,y,num=4){return many(num,i=>house(x+i*29,y,1.08))}
+function grove(x,y,num=4){return many(num,i=>tree(x+i*24,y+6*(i%2),1.1))}
+function sea(){return rect(3,36,434,260,water,16)+many(6,j=>many(7,i=>ripple(25+i*62+(j%2)*18,55+j*44)))}
+function boat(x,y){return group(x,y,1,shape('M-17 0h34l-7 8h-20Z','#924438')+shape('M-2 -3v-22L-15 -3Z','#fff8ee')+shape('M1 -3v-15l10 15Z','#da8543'))}
+const slides=[
+mapPair('1930','2010',n=>rect(5,37,430,258,sage,12)+line('M24 48Q83 98 43 159T25 294',water,28)+road('M231 38V295')+road('M5 80H231')+houses(102,58,4)+b(263,48,n?147:99,63,blue,'School')+b(99,103,103,49,sand,'Post office')+(n?road('M95 220H230M231 196H407')+houses(103,192)+houses(103,248)+houses(267,166,5)+houses(267,228,5)+txt(151,281,'Housing')+txt(327,268,'Housing'):farm(75,166,139,112)+farm(252,132,165,146))),
+mapPair('Before development','After development',n=>sea()+shape('M31 143Q42 65 139 71T275 65Q393 45 417 127T318 228Q261 213 167 235T31 143Z','#f4e2ad','#bd9965')+shape('M67 143Q69 78 173 87T303 76Q395 73 400 139T300 215Q213 200 157 218T67 143Z',sage)+grove(332,119,3)+grove(311,177,4)+tree(123,135,1.5)+'<g transform="translate(55 149) rotate(-84)">'+txt(0,0,'Beach',15)+'</g>'+(n?line('M72 159H222V91M222 158V252H277','#916344',5)+b(166,84,108,43,peach,'Restaurant')+b(169,137,107,43,blue,'Reception')+houses(89,105,3)+houses(92,185,3)+houses(257,195,3)+txt(130,206,'Cabins',14)+txt(287,216,'Cabins',14)+txt(248,273,'Pier')+boat(306,252):'')),
+mapPair('1920','Today',n=>rect(5,37,430,258,sage,18)+line('M220 38V294M5 160H435','#fff4da',18)+grove(150,62,3)+grove(245,258,3)+b(16,54,116,54,'#f8d7ce','Rose garden')+many(4,i=>dot(37+i*24,66,4,'#c45b64'))+(n?rect(16,130,131,75,sand)+txt(82,189,'Amphitheatre',14)+many(3,i=>line('M'+(69+10*i)+' 139q-18 17 0 32','#b16c45',3))+b(162,122,116,76,'#f8d7ce','Rose garden')+many(5,i=>dot(178+i*20,139,5,'#c45b64'))+b(303,55,115,85,sand,'Play area')+b(313,186,100,66,peach,'Café'):b(23,125,108,59,sand,'Stage')+lake(162,128,116,65,'Fountain')+lake(293,50,128,89,'Pond')+b(304,180,118,62,blue,'Glasshouse')+b(16,221,116,53,'#f8d7ce','Rose garden'))),
+mapPair('Current layout','Proposed layout',n=>rect(5,37,430,258,sage,18)+(n?road('M50 156Q35 59 112 59H325Q405 59 392 155Q407 264 322 264H107Q36 264 50 156Z')+b(72,79,89,54,blue,'Bus station',13)+b(166,79,102,54,peach,'Shopping|centre',14)+b(273,79,92,54,grey,'Car park')+b(62,142,317,31,'#fff6dc','Pedestrians only')+houses(205,211,3)+txt(237,241,'New housing',13):road('M4 155H436')+txt(215,160,'Main road')+b(71,81,294,51,peach,'Shops')+txt(211,62,'Countryside'))+b(74,183,120,56,peach,'Shops')+grove(n?304:251,200,n?3:5)+txt(n?330:300,233,'Park')),
+mapPair('1998','2008',n=>rect(6,37,428,258,grey,5)+b(298,46,124,206,sand,'Permanent|exhibitions')+line('M318 77h85M318 211h85','#b69062',3,'13 5')+b(159,47,124,52,peach,'Café')+rect(158,108,126,133,sage)+txt(221,130,'Garden')+grove(183,222,4)+b(158,253,126,35,'white','Entrance')+(n?b(18,46,127,61,peach,'Restaurant')+b(18,116,127,81,blue,'Temporary|exhibitions')+b(18,207,127,67,peach,'Shop')+lake(178,140,85,41,'Fountain')+txt(221,200,'Café seating',14):b(18,46,127,145,sand,'Permanent|exhibitions')+b(18,199,127,80,blue,'Temporary|exhibitions')+b(299,258,121,30,peach,'Shop'))),
+mapPair('2000','Today',n=>sea()+shape('M4 37H436V102H139V295H4Z',sand)+road('M10 55H420')+line('M138 131H265M138 215H265','#916b4e',7)+boat(200,166)+boat(201,249)+txt(213,186,n?'Fishing boats':'Yachts')+txt(219,271,n?'Yachts':'Fishing boats')+b(16,129,111,63,grey,'Car park')+b(16,207,111,61,blue,'Lifeboat|station')+(n?b(25,70,162,36,peach,'Shops and cafés')+b(272,66,123,42,peach,'Hotel')+b(273,113,152,34,sand,'Hotel beach'):b(270,66,142,42,grey,'Ruined castle')+b(273,113,152,34,sand,'Public beach')))
+]
+slides.forEach(pair=>imgs.push(...pair))
+ 
+lessons[0][5].unshift(['The factory, the railway, a store, the café and the laundry: which two had gone completely by 1950?','Find each one on the 1910 map (they have dashed borders). Then look for it on the 1950 map. Three of them are still there, although some have moved.','touch'])
+lessons[0][5].splice(4,0,['What evidence supports each description?','Choose a description to light up the evidence. Explore both before continuing.','light'])
+lessons[3][5].splice(2,0,['Complete the overview.','Choose the phrase that fits both halves of the comparison.',['Medical facilities expanded, while the car park doubled in size.','Medical facilities expanded, while the space for parking fell by half.','The main hospital doubled in size, while parking stayed the same.'],[1],'It is the wider site that changed. The new nursing school took up half the parking space.'],['Which overview gives the clearest picture?','Look for a summary that connects several changes and distinguishes the building from the site.',['The hospital was near a road, and there was a car park behind it.','There were several significant changes over the period.','More land was used for healthcare and training, although the main building stayed the same size.'],[2],'The first is a snapshot. The second could describe almost any map. The third captures both development and continuity.'])
+lessons[3][5][4]=['Improve this weak overview','“There were lots of changes. There was a pharmacy in 1980 and a car park in 2000.” Replace the list with one or two sentences showing a pattern.']
+lessons[4][5].push(['Plan two body paragraphs','Group each change under one of two themes. You can organise the same report geographically, too.','group'])
+lessons[6][5].push(['Write a full report','Summarise the proposed supermarket locations in Garlsdon. Select the key features and compare them where relevant. Aim for at least 150 words in 20 minutes.','timed'])
+const stages=[[1,2,2,2,3,7],[4,4,4],[5,5],[6,6,6,7,8],[9,10,10],[11,11,11],[11,11,12]]
+ 
+const titles=['Spot the differences','Identify development','Highlight evidence','Group the changes','Main feature or detail?','Complete an overview','Choose an overview','Improve an overview','Write independently','Plan your paragraphs','Compare locations','Timed report']
+ 
+const focus=[
+[['Language focus: which verb fits?','Look at what replaced the cottages.',['The railway workers’ cottages were cut down to make way for the park and new stores.','The railway workers’ cottages were demolished to make way for the park and new stores.','The railway workers’ cottages were extended to make way for the park and new stores.'],[1],'Demolished (or knocked down) is for buildings. Cut down is only for trees.'],
+ ['Language focus: complete the sentence.','Something new now stands where the town houses were.',['Rows of town houses along Jordan Street were replaced by blocks of flats.','Rows of town houses along Jordan Street were reconstructed by blocks of flats.','Rows of town houses along Jordan Street were removed by blocks of flats.'],[0],'Replaced by tells the reader what came next.']],
+[['Language focus: which sentence suits a report better?','Does the plan tell us who built it?',['Someone has built a supermarket at the foot of the new platforms.','A supermarket has been built at the foot of the new platforms.'],[1],'We don’t know who built it, so the supermarket becomes the subject: passive.'],
+ ['Language focus: the toilet building …','The second plan shows now, and the building didn’t remove anything.',['has removed','has been remove','has been removed'],[2],'Has been + past participle: the toilet building has been removed.']],
+[['Language focus: the university offices … way for a science building.','The second plan shows now.',['have made','made','had made'],[0],'A plan of now takes the present perfect: the building has made way for a science building. Offices is plural here, so have.'],
+ ['Language focus: in 2010, students … in two buildings on the left of the plan.','This describes one finished year.',['have lived','lived','had lived'],[1],'A finished time on its own takes the past simple.']],
+[['Language focus: by 1980, the shopping centre … by a cancer centre and a pharmacy.','By + a past year, and the shopping centre didn’t replace anything.',['has been replaced','had replaced','had been replaced'],[2],'Had been + past participle.'],
+ ['Language focus: by 2000, the nursing school … to a smaller plot behind the hospital.','Relocated means moved to a new place.',['had been relocated','has been relocated','had relocated'],[0],'By 2000 needs the past perfect, and the school was moved by someone: had been relocated.']],
+[['Language focus: the road beside the port …','The second map shows today, and cars can no longer use the road.',['has pedestrianised','has been pedestrianised','had been pedestrianised'],[1],'Pedestrianised means closed to traffic. Today takes the present perfect, and the road was changed by someone: has been pedestrianised.'],
+ ['Language focus: the waterfront … with restaurants, bars and clubs.','Revamped means improved and given a new look.',['has been revamped','revamped','has revamped'],[0],'Has been + past participle: the waterfront has been revamped.']],
+[['Language focus: S1 … to the north-east of the town centre.','Lie doesn’t take an object.',['is lain','lies','is lying'],[1],'Lie is never passive: S1 lies. You can also say S1 is located or is situated.'],
+ ['Language focus: S2 … within the traffic-free zone.','Situate needs the passive here.',['is situated','situates','has situated'],[0],'Is situated (or is located) describes where something is.']]]
+focus.forEach((f,j)=>{lessons[j][5].push(...f);stages[j].push(13,13)})
+ 
+const EXTRA=[
+{tfn:[['The factory was replaced by a park.','F','The factory site is now Sherman Mansions. The park is south of Sherman Street.'],['There were more shops in 1950 than in 1910.','T','One store became three.'],['The flats on Jordan Street were built in the 1930s.','N','The maps only show 1910 and 1950, so we can’t say when.'],['The café was still in the area in 1950.','T','It moved north of Sherman Street.'],['Sherman Park was popular with families.','N','A play area suggests families, but the map can’t show how popular the park was.']],
+ order:[['The maps compare the layout of Langley in 1910 with the same area in 1950.','Overall, Langley became less industrial and more commercial, and a large area was set aside for recreation.','In 1910, a factory stood just north of Sherman Street.','By 1950, it had been replaced by Sherman Mansions.','The most striking change south of Sherman Street was the creation of Sherman Park.'],'Introduction, overview, then details. “It” in the fourth sentence refers back to the factory.'],
+ fix:{fix:'By 1950, the factory has been replaced by a park.',ans:'By 1950, the factory had been replaced by Sherman Mansions.',re:'^by 1950,? the factory had been replaced by (sherman mansions|flats|blocks of flats|housing|three blocks of flats|a housing development|three large buildings)$',hint:'There are two mistakes: one in the grammar and one in the facts. Check what stands on the factory site in 1950.',why:'By 1950 needs had been, and the factory site became Sherman Mansions, not the park.'}},
+{tfn:[['The station had seven platforms in 1998.','F','It had four. There are seven now.'],['The café is in roughly the same place.','T','It is still next to the original platforms.'],['The supermarket is the busiest shop in the station.','N','The plan can’t show how busy anything is.'],['The small shop next to the café has gone.','T','The ticket office now fills that space.'],['The new platforms are for high-speed trains.','N','The plan doesn’t say what the platforms are used for.']],
+ order:[['The two plans show how Pacific Railway Station has changed since 1998.','Overall, the station has expanded and offers passengers a much wider choice of places to shop and eat.','In 1998, all four platforms were on the right, with a separate toilet building to their left.','This area now contains three additional platforms, and the toilet building has gone.','Between the two groups of platforms, there is now a restaurant and a pair of shops.'],'“This area” points back to the space on the left described in the sentence before. “The two groups of platforms” only makes sense once the new platforms have been mentioned.'],
+ fix:{fix:'Three new platform has been build since 1998.',ans:'Three new platforms have been built since 1998.',re:'^three new platforms have been (built|constructed|added) since 1998$',hint:'There are three mistakes: a plural, has or have, and the past participle.',why:'Platforms is plural, so have been, and the past participle of build is built.'}},
+{tfn:[['The lake is still in the centre of the campus.','T','It is in the same place on both plans.'],['Arts and science now have separate buildings.','T','The old offices became a science building.'],['More students live on campus now.','N','There is more accommodation, but the plans show no student numbers.'],['The restaurant has been replaced by student housing.','F','The restaurant has gone. The new housing stands where the shops were.'],['The lawn and seats beside the lake have gone.','T','That area is empty on the second plan.']],
+ order:[['The plans illustrate the changes that have taken place on a university campus since 2010.','Overall, the university now provides more accommodation for students and has separate buildings for arts and science.','In 2010, the university offices stood at the top of the plan.','This building has since made way for a science building.','Meanwhile, the block on the right, which once housed both arts and science, is now used for arts alone.'],'“This building” points back to the offices. “Meanwhile” adds a second change that goes with the first.'],
+ fix:{fix:'The student housing on the left have been extend.',ans:'The student housing on the left has been extended.',re:'^the student housing (building )?on the left has been (extended|enlarged|expanded)$',hint:'Check has or have, and the past participle.',why:'Housing is singular, so has been, followed by the past participle extended.'}},
+{tfn:[['The main hospital building got bigger.','F','It stayed the same size in all three plans.'],['A pharmacy opened between 1960 and 1980.','T','It appears on the 1980 plan.'],['The cancer centre treated more patients in 2000.','N','The plans show buildings, not patient numbers.'],['The farmland had gone by 1980.','T','A nursing school was built on it.'],['Parking became more expensive.','N','There is less parking, but the plans say nothing about prices.']],
+ order:[['The plans show how the land around Queen Mary Hospital was used in 1960, 1980 and 2000.','Overall, medical and training facilities took up more of the site, while the space for parking fell by half.','In 1960, the hospital stood next to a shopping centre, with farmland behind the shopping centre.','By 1980, the shopping centre had been replaced by a cancer centre and a pharmacy, and a nursing school had been built on the farmland.','Over the following twenty years, the cancer centre expanded into the nursing school’s site.'],'The details follow the dates: 1960, then by 1980, then the following twenty years.'],
+ fix:{fix:'By 1980, the shopping centre has replaced by a cancer centre.',ans:'By 1980, the shopping centre had been replaced by a cancer centre.',re:'^by 1980,? the shopping centre had been replaced by a cancer centre( and a pharmacy)?$',hint:'Check the tense after By 1980, and who did the replacing.',why:'By 1980 needs the past perfect, and the shopping centre was replaced, so had been replaced.'}},
+{tfn:[['The train station has moved closer to the city centre.','T','The new station is just north of the centre.'],['The old market is now a shop.','T','A new shop stands on the old market site.'],['The tram is cheaper than the bus.','N','The map shows no prices, and no bus.'],['Cars can still drive along the waterfront.','F','The road at the port is now for pedestrians only.'],['The shopping centre was built where there used to be trees.','T','The trees east of the university have gone.']],
+ order:[['The maps show how Nelson has developed since 2000.','Overall, the city has become more commercial, and there are more ways to get around.','In 2000, an open market stood just west of the city centre.','A shop now occupies this site, while a covered market has opened on the other side of the centre.','At the port, the road has been closed to traffic, and a restaurant, bars and clubs have opened.'],'“This site” points back to the old market. The port comes last because it is a separate area of the map.'],
+ fix:{fix:'Since 2000, a tramline was built and bicycles can hired in the centre.',ans:'Since 2000, a tramline has been built, and bicycles can be hired in the centre.',re:'^since 2000,? a tramline has been (built|constructed|added|introduced),? and bicycles can (now )?be hired in the (city )?centre$',hint:'Check the tense after Since 2000, and look for a missing word.',why:'Since 2000 needs the present perfect: has been built. Can be hired is passive, so it needs be.'}},
+{tfn:[['S1 is outside the area covered by housing.','T','It is just beyond the housing, in the countryside.'],['Cars can drive right up to S2.','F','S2 is inside the zone with no traffic.'],['Sturry is closer to Canterbury than Chartham is.','T','Sturry is 5 km away and Chartham is 7 km.'],['More families live near S2.','N','The map shows housing around the centre, but no numbers of families.'],['Building at S1 would cost less.','N','The map gives no costs.']],
+ order:[['The map shows two possible sites for a new school in Canterbury.','Overall, the first site is in the countryside, whereas the second is in the town centre.','S1 lies to the north-east of the centre, just beyond the housing area.','It is close to the main road to Sturry, a town of 7,000 people five kilometres away.','By contrast, S2 is in the town centre, inside the zone where traffic is not allowed.'],'“It” refers back to S1. “By contrast” signals the move to the second site.'],
+ fix:{fix:'S1 is locate in the town centre.',ans:'S1 is located in the countryside.',re:'^s1 is (located|situated) (in the countryside|on the edge of (the town|canterbury)|outside the town|(to the )?north-east of the (town )?centre|outside the housing area|just beyond the housing area)$',hint:'One mistake is grammar and one is a fact. Where is S1 really?',why:'Is located needs the past participle, and S1 is in the countryside. It is S2 that is in the centre.'}},
+{tfn:[['S2 is inside the area where traffic is not allowed.','T','It is within the town centre zone marked “No traffic”.'],['There is a railway station at S1.','N','The railway passes nearby, but no station is marked.'],['Hindon is the closest of the three towns.','T','Hindon is 12 km away, Bransdon 16 km and Cransdon 25 km.'],['Cransdon has the largest population of the three towns.','T','It has 29,000 people.'],['Most shoppers would prefer S1.','N','That is a prediction. The map can’t show it.']],
+ order:[['The map shows two possible sites for a supermarket in Garlsdon.','Overall, S1 is in the countryside, whereas S2 is in the town centre.','S1 lies on the north-western side of the town, between the railway and the road to Hindon.','Hindon is 12 kilometres away and has 10,000 residents.','S2, by comparison, lies in the centre, within the zone where traffic is not allowed.'],'Hindon is introduced in the third sentence before the fourth gives its details. “By comparison” moves the reader to S2.'],
+ fix:{fix:'The railway pass near both site.',ans:'The railway passes near both sites.',re:'^the railway( line)? passes (near|close to) both sites$',hint:'Check the verb ending and the plural.',why:'The railway is singular, so passes. Both needs a plural noun: sites.'}}]
+EXTRA.forEach((x,j)=>{let L=lessons[j][5],S=stages[j]
+ L.splice(1,0,['True, false or not shown?','Read each statement. If the map can’t prove it, choose Not shown.','tfn',x.tfn]);S.splice(1,0,14)
+ let at=j===6?L.findIndex(q=>q[2]==='timed'):L.length-2
+ L.splice(at,0,['Put the sentences in order.','Use the arrows to build the start of a report: introduction, overview, then details.','order',x.order[0],x.order[1]]);S.splice(at,0,15)
+ let fx=['Correct the mistakes in this student’s sentence.','Edit the sentence in the box, then press Check.','fix',x.fix];if(j===6){L.splice(at+1,0,fx);S.splice(at+1,0,16)}else{L.push(fx);S.push(16)}})
+ 
+{let L=lessons[0][5],get=p=>L.find(p)
+let touch=L[0],tfn=get(q=>q[2]==='tfn'),light=get(q=>q[2]==='light'),together=get(q=>/brings the changes together/.test(q[0])),order=get(q=>q[2]==='order'),fixq=get(q=>q[2]==='fix'),focus=L.filter(q=>/^Language focus/.test(q[0]))
+let less=['The factory and the railway had gone by 1950. So, Langley became less …','Which word describes a place with factories?<br><b>Word bank:</b> industrial (factories) · commercial (shops and businesses) · agricultural (farms and fields)',['commercial','industrial','agricultural'],[1],'A factory is industrial, so losing it makes Langley less industrial.']
+let appeared=['Which two things are new on the 1950 map?','Look for things on the 1950 map that are new, or that there are more of.',['Three stores along New Lane','A park with a pond and a play area','A new factory','Farmland'],[0,1],'One store became three, and Sherman Park is new. There is no factory or farmland in 1950.']
+let more=['By 1950, there were more stores and a new park. So, Langley became more …','Which word describes a place with lots of shops?<br><b>Word bank:</b> industrial (factories) · commercial (shops and businesses) · agricultural (farms and fields) · geared towards tourism (hotels and facilities for visitors)',['agricultural','commercial','geared towards tourism'],[1],'More shops means more commercial. The park adds space for leisure, but a park on its own doesn’t make a town geared towards tourism.']
+lessons[0][5]=[touch,less,appeared,more,together,tfn,light,order,...focus,fixq]
+stages[0]=[1,2,2,2,7,14,3,15,13,13,16]}
+ 
+{const keep=[[0,1,2],[0,1,2],[1,2,3],[0,1,2],[0,2,3],[1,2,3],[0,1,2]]
+lessons.forEach((l,i)=>{let t=l[5].find(q=>q[2]==='tfn');if(t)t[3]=t[3].filter((r,j)=>keep[i].includes(j))})
+const O='This sums up a change across the whole map, so it belongs in the overview.',D='This is one specific feature. Save it for the detail paragraphs.'
+const OD=[
+[['Langley became less industrial and more commercial.','O',O],['The factory north of Sherman Street was replaced by Sherman Mansions.','D',D],['The type of housing changed, with flats replacing houses.','O',O],['Three stores stood along New Lane in 1950.','D',D]],
+[['The station has expanded and now has more platforms.','O',O],['A supermarket stands at the foot of the new platforms.','D',D],['Passengers have a much wider choice of places to eat and shop.','O',O],['The ticket office has been enlarged.','D',D]],
+[['There is more accommodation for students.','O',O],['The lawn and seats beside the lake have gone.','D',D],['Arts and science now have separate buildings.','O',O],['The restaurant in the bottom right-hand corner has been removed.','D',D]],
+[['Medical facilities took up more and more of the site.','O',O],['A pharmacy opened next to the hospital by 1980.','D',D],['The space for parking fell by half.','O',O],['The nursing school moved to a plot behind the hospital.','D',D]],
+[['The city has become more commercial.','O',O],['A covered market has opened east of the centre.','D',D],['There are more ways to get around the city.','O',O],['Bicycles can be hired in the city centre.','D',D]],
+[['S1 is in the countryside, whereas S2 is in the town centre.','O','This compares the two sites as a whole, so it belongs in the overview.'],['Sturry is five kilometres from Canterbury.','D',D],['Only S2 is inside the traffic-free zone.','O','This is a key difference between the two sites, so it belongs in the overview.'],['The university is to the west of S1.','D',D]],
+[['S1 is outside the town, whereas S2 is in the centre.','O','This compares the two sites as a whole, so it belongs in the overview.'],['Hindon has 10,000 residents.','D',D],['Both sites are close to the railway.','O','This is a key feature the sites share, so it belongs in the overview.'],['Cransdon is 25 kilometres away.','D',D]]]
+OD.forEach((x,i)=>{let L=lessons[i][5],S=stages[i],at=i===0?L.findIndex(q=>/brings the changes together/.test(q[0])):L.findIndex(q=>q[2]==='tfn')+1
+L.splice(at,0,['Overview or detail?','Read each sentence. Does it sum up the map, or describe one feature?','tfn',x,[['Overview','O'],['Detail','D']]]);S.splice(at,0,17)})}
+ 
+const TI=lessons[6][5].findIndex(q=>q[2]==='timed')
+function tfPick(j,c){let v=current(),Q=q3();if(v.ok)return;v.tf[j]=c;v.ok=Q.every((r,k)=>v.tf[k]===r[1]);v.error='';render()}
+function tfNext(){let v=current(),Q=q3(),n=Q.length,c=v.cur||0;for(let k=1;k<=n;k++){let t=(c+k)%n;if(v.tf[t]!==Q[t][1]){v.cur=t;break}}render()}
+function ordMove(p,d){let v=current();if(v.ok)return;let o=v.order,t=o[p];o[p]=o[p+d];o[p+d]=t;v.bad=[];v.error='';render()}
+function gfShow(){let v=current();v.shown=true;v.ok=true;v.t=lessons[state.i][5][state.r[state.i].q][3].ans;render()}
+ 
+const boxes=[[26,11,31,17,'Factory'],[1,91,98,8,'Railway'],[60,29,18,11,'Store'],[79,52,20,13,'Café'],[79,29,20,11,'Laundry']]
+function overlay(j,box,cls,label,action){
+let el=document.createElement(action?'button':'span');el.className='spot '+cls;el.style.cssText='left:'+box[0]+'%;top:'+box[1]+'%;width:'+box[2]+'%;height:'+box[3]+'%';if(action){el.onclick=action;el.setAttribute('aria-label',label);el.setAttribute('aria-pressed',String(cls.includes('picked')))}document.querySelectorAll('.panel')[j].appendChild(el)}
+
+function touchPick(j){let v=current();if(v.ok)return;if(v.pick.includes(j))v.pick=v.pick.filter(x=>x!==j);else if(v.pick.length<2)v.pick.push(j);else return feedback('You have chosen two. Deselect one first.',false);v.error='';render()}
+function skipQ(){state.r[state.i].q++;render();scrollTo(0,0)}
+function current(){let r=state.r[state.i];return r.answers[r.q]}
+function light(j){let v=current();v.focus=j;if(!v.pick.includes(j))v.pick.push(j);v.error='';render()}
+function groupIt(j,n){current().groups[j]=+n;save()}
+function q3(){return lessons[state.i][5][state.r[state.i].q][3]}
+
+const rounds=[
+['Stokeford','1930 and 2010','Which overview best describes the village?',1,
+[['The village became more commercial as shops replaced farmland on both sides of the road.',false,'Look at the buildings on the former fields. They are homes. There is no evidence of new shops.',[[1,74,164,141,121],[1,253,132,165,146]]],
+['The village became more residential as housing spread onto farmland and new roads were built.',true,'Both fields gave way to housing. The two new side roads connect these areas to the main road.',[[0,75,165,139,112],[0,252,131,165,147],[1,76,164,139,120],[1,251,131,168,149]]],
+['The school grew and the post office stayed in the same place.',false,'Both details are true. They leave out the largest change, which took place on both sides of the road south of the post office.',[[0,75,166,139,112],[1,75,168,139,112],[1,254,144,165,137]]]],
+''],
+['Island resort','Before and after','Which two features show that visitors can now stay overnight and eat on the island?',2,
+[['Beach',false,'The beach appears on both maps. It tells us nothing about accommodation or meals.',[[0,32,104,46,87],[1,32,104,38,86]]],
+['Cabins',true,'The cabins provide accommodation.',[[1,77,172,91,39],[1,244,181,96,39]]],
+['Pier',false,'The pier is new, but it shows how people can reach the island. What would they use once they arrived?',[[1,208,225,78,50]]],
+['Restaurant',true,'The restaurant provides meals.',[[1,165,82,111,47]]],
+['Trees',false,'The trees were already there. Look for buildings added for visitors.',[[0,326,95,81,49],[1,326,95,81,49]]]],
+'https://ieltsrizz.com/ielts-writing/island-for-tourists/','Overall, the island was developed for tourism, with accommodation and dining facilities for visitors.'],
+['Grange Park','1920 and today','Choose the two statements that best summarise the redevelopment.',2,
+[['The park now offers a wider range of leisure facilities.',true,'The amphitheatre and play area cater for different activities.',[[1,15,129,134,77],[1,302,54,118,88]]],
+['All the rose gardens disappeared.',false,'Check the top left of both plans. One garden remains, and a new one occupies the centre.',[[0,15,53,118,56],[1,15,53,118,56],[1,161,121,118,78]]],
+['The central feature changed from a fountain to a rose garden.',true,'The centre was redesigned around flowers.',[[0,154,125,132,73],[1,160,119,120,81]]],
+['The park now attracts more families than it did in 1920.',false,'A play area is evidence of a new facility. The map gives no visitor figures.',[[1,300,53,121,89]]]],
+'https://www.ielts-mentor.com/writing-sample/academic-writing-task-1/3442-a-public-park-in-1920-and-today','Overall, the park has gained a wider range of leisure facilities, and a rose garden now forms its centrepiece.'],
+['Islip town centre','Now and proposed','Which overview accurately describes the plans?',1,
+[['The town centre has become traffic-free and a ring road has been completed.',false,'Check the heading on the second plan. These changes are proposed. We do not know whether they have taken place.',[[1,101,2,238,32]]],
+['The proposals would remove all shops and turn the centre into a residential district.',false,'Shops would remain south of the pedestrian area, and a shopping centre is planned to the north.',[[1,164,77,105,58],[1,73,182,123,59]]],
+['Traffic would be routed around the centre, leaving the central street for pedestrians. New housing and shopping facilities are also planned.',true,'The new road goes around the centre. The pedestrian route, shopping centre and new homes are all inside it.',[[1,42,90,17,114],[1,382,95,21,107],[1,61,141,320,34],[1,165,77,104,58],[1,192,194,97,51]]]],
+'https://www.luyenieltsonline.com/public/ielts-writing/luyen-tap-viet-bai-mau-writing-task-1/268-ielts-writing-map-floor-plan/ielts-writing-ban-do/465-islip-town-centre.html'],
+['Museum','1998 and 2008','Which two statements describe the main changes to exhibition space and visitor facilities?',2,
+[['The entrance moved to the opposite side of the building.',false,'Find the entrance in each plan. It is still at the bottom, in the centre.',[[0,157,251,129,40],[1,157,251,129,40]]],
+['Permanent exhibitions were concentrated on the right.',true,'The rooms on the left were put to other uses.',[[0,16,44,130,148],[1,297,45,127,209]]],
+['The museum added more places to eat or sit.',true,'A restaurant opened on the left, and café seating was added in the garden.',[[1,17,45,129,63],[1,163,183,116,29]]],
+['The garden was removed to create exhibition rooms.',false,'The central garden is still there. A fountain and café seating were added to it.',[[0,157,107,128,136],[1,157,107,128,136]]]],
+'https://courageielts.com/museum-1998-2008/','Overall, permanent exhibitions were brought together on the right, while visitors gained a restaurant and outdoor café seating.'],
+['Porth Harbour','2000 and today','Which overview captures both the waterfront changes and the use of the harbour?',1,
+[['New facilities for visitors have been built along the waterfront, and fishing boats and yachts have exchanged places.',true,'The hotel, shops and cafés show a greater focus on visitors. Both types of boat remain, but their positions have been reversed.',[[1,22,68,170,41],[1,270,64,127,47],[0,145,137,123,142],[1,145,137,123,142]]],
+['Tourism has replaced fishing completely, and the harbour now serves only private yachts.',false,'Fishing boats have moved to the upper berth. Their presence rules out “completely” and “only”.',[[0,151,226,121,52],[1,147,139,123,56]]],
+['A new hotel has increased local incomes, while the public beach has become busier.',false,'The hotel is visible, but incomes and visitor numbers are not shown. The beach is now marked as a hotel beach.',[[0,270,111,159,38],[1,269,64,159,85]]]],
+'https://www.ielts-mentor.com/academic-writing-task-1-sample/the-plans-show-a-harbour-in-2000-and-today']
+]
+const qpModels=[
+`The maps show how the village of Stokeford changed between 1930 and 2010.
+ 
+Overall, Stokeford became far more residential, as housing was built on the farmland on both sides of the main road. Apart from an extension to the school, the other features of the village stayed largely the same.
+ 
+In 1930, a main road ran from north to south through the centre of the village, with a river to the west. A row of houses lined a smaller road in the north-west, and a post office stood just south of them. To the east of the main road was a school.
+ 
+By 2010, the two areas of farmland in the south had been replaced by housing, and a new side road had been constructed on each side of the main road to serve these homes. The school had also been extended. The post office, the houses in the north-west and the river all remained unchanged.`,
+`The two maps illustrate an island before and after it was developed for tourism.
+ 
+Overall, the island was turned into a small resort, with accommodation, a restaurant and a reception building linked by footpaths. The beach on the western side and the trees in the east were left largely untouched.
+ 
+Before the development, there were no buildings on the island. A beach ran along the western coast, there were several trees in the eastern half, and a single tree stood further west.
+ 
+After the development, a reception building was constructed in the centre of the island, with a restaurant immediately to the north. Cabins were built in three groups: two to the west of the reception, near the beach, and one to the south-east. A network of footpaths connected the beach with the reception and the restaurant, and continued south to a new pier, where boats could now arrive. The trees in the east were kept.`,
+`The plans compare the layout of Grange Park in 1920 with its layout today.
+ 
+Overall, the park has been revamped to offer a wider range of leisure facilities, and a rose garden has replaced the fountain at its centre. The basic layout, with two main paths crossing in the middle, has not changed.
+ 
+In 1920, a fountain stood where the two paths met. On the western side of the park there was a stage, with a rose garden to its north and another to its south. The eastern half contained a pond in the north-east and a glasshouse below it.
+ 
+Today, the fountain has been replaced by a rose garden, and an amphitheatre has been built where the stage used to be. The rose garden in the north-west remains, but the one in the south-west has been removed. In the east, the pond has made way for a play area, and a café now stands on the site of the glasshouse. The trees beside the paths have been kept.`,
+`The plans show the current layout of Islip town centre and the changes proposed for the future.
+ 
+Overall, the proposals would make the centre largely traffic-free by taking vehicles around it on a ring road. The centre would also gain new housing, more shopping facilities and better transport links.
+ 
+At present, a main road runs from east to west through the middle of the town. A row of shops lines its northern side, with countryside beyond it, while there are more shops in the south-west and a park in the south-east.
+ 
+Under the plans, a ring road would be constructed around the centre, and the main road would be pedestrianised. The shops to the north would be replaced by a bus station, a shopping centre and a car park, all reached from the ring road. In the south, the existing shops would remain, and new housing would be built between them and a slightly smaller park.`,
+`The plans show the ground floor of a museum in 1998 and in 2008.
+ 
+Overall, the permanent exhibitions were concentrated on the right-hand side of the building, which freed space on the left for visitor facilities. The entrance, the central garden and the café stayed in the same places.
+ 
+In 1998, visitors entered at the bottom of the plan, with a garden directly ahead and a café beyond it. Permanent exhibitions occupied both the left and right wings, and there was a temporary exhibition room in the bottom-left corner. The shop was in the bottom-right corner.
+ 
+By 2008, the permanent exhibition room on the left had been converted. A restaurant had opened at the top of the left wing, and the temporary exhibitions had moved into the middle. The shop had been relocated to the bottom-left corner, close to the entrance. A fountain and café seating had also been added to the garden.`,
+`The maps compare Porth Harbour in 2000 with the harbour today.
+ 
+Overall, the harbour has been developed for visitors, with a hotel, shops and cafés now along the waterfront. Fishing boats and yachts both still use the harbour, but they have swapped places.
+ 
+In 2000, a road ran along the northern edge of the harbour, with a ruined castle at its eastern end and a public beach below it. Two jetties extended into the water: yachts were moored at the upper one and fishing boats at the lower one. A car park and a lifeboat station stood on the western side.
+ 
+Today, the ruined castle has been replaced by a hotel, and the beach in front of it now belongs to the hotel. Shops and cafés have been built at the western end of the road. Fishing boats now use the upper jetty, while yachts are moored at the lower one. The car park and the lifeboat station have not changed.`]
+rounds.forEach((r,j)=>r[7]=qpModels[j])
+ 
+
+const LANG=[
+{t:'Verbs for change',intro:`<p>These verbs say what happened to a feature. They also stop you repeating “there was” and “there is”.</p><table class=lt><tr><th>Verb</th><th>Use it for</th><th>Example</th></tr>
+<tr><td><b>expand</b></td><td>a site, area or facility that grows</td><td>The station has expanded to the left.</td></tr>
+<tr><td><b>extend</b></td><td>one building or road made longer or bigger</td><td>The student residence has been extended.</td></tr>
+<tr><td><b>construct</b></td><td>something new, built where it wasn’t before</td><td>Three new platforms have been constructed.</td></tr>
+<tr><td><b>cut down</b></td><td>trees only (cut, cut, cut)</td><td>The trees were cut down.</td></tr>
+<tr><td><b>remove</b></td><td>something taken away</td><td>The railway line was removed.</td></tr>
+<tr><td><b>replace</b></td><td>one thing in the place of another</td><td>The shopping centre was replaced by a cancer centre.</td></tr>
+<tr><td><b>reconstruct</b></td><td>something built again after it was damaged or knocked down</td><td>The bridge was reconstructed.</td></tr></table><h3>More verbs for higher bands</h3><table class=lt><tr><th>Verb</th><th>Use it for</th><th>Example</th></tr>
+<tr><td><b>revamp</b></td><td>improve and give a new look</td><td>The park has been revamped.</td></tr>
+<tr><td><b>demolish / knock down</b></td><td>destroy a building on purpose</td><td>The cottages were demolished.</td></tr>
+<tr><td><b>relocate</b></td><td>move to a new place</td><td>The shop was relocated near the entrance.</td></tr>
+<tr><td><b>convert into</b></td><td>change what a building is used for</td><td>The left wing was converted into a restaurant.</td></tr>
+<tr><td><b>redevelop</b></td><td>change a whole area with new buildings</td><td>The waterfront has been redeveloped.</td></tr>
+<tr><td><b>enlarge</b></td><td>make a room or building bigger</td><td>The ticket office has been enlarged.</td></tr>
+<tr><td><b>pedestrianise</b></td><td>close a street to traffic</td><td>The main street would be pedestrianised.</td></tr>
+<tr><td><b>make way for</b></td><td>be removed so something new can go there</td><td>The pond made way for a play area.</td></tr></table>`,items:[
+{q:'The student residence above the road is bigger now. It has been …',m:['University campus','2010 and now',[1,2]],o:['extended','reconstructed','replaced'],a:0,hint:'It is the same building, just larger.',why:'Extend is for one building or road that gets bigger. Reconstructed would mean it was knocked down and built again.'},
+{q:'The trees east of the university were … to make way for a shopping centre.',m:['Nelson','2000 and today',[0,10]],o:['extended','cut down','constructed'],a:1,hint:'Which verb do we use for trees?',why:'Cut down is the verb for trees. Removed is possible too, but cut down is more precise.'},
+{q:'Three new platforms have been … to the left of the original four.',m:['Pacific Railway Station','1998 and now',[8,9]],o:['replaced','extended','constructed'],a:2,hint:'Was anything there before?',why:'Constructed means built new. There was only empty space there in 1998.'},
+{q:'Between 1960 and 1980, the shopping centre was … by a cancer centre and a pharmacy.',m:['Queen Mary Hospital','1960, 1980 and 2000',[5]],o:['removed','replaced','expanded'],a:1,hint:'Look at the word after the gap: “by”.',why:'Replaced by tells us what came next. Removed only says that something went.'},
+{q:'Between 1980 and 2000, the cancer centre … into the area previously occupied by the nursing school.',m:['Queen Mary Hospital','1960, 1980 and 2000',[5]],o:['reconstructed','replaced','expanded'],a:2,hint:'The cancer centre got bigger and took over more land.',why:'Expand works without the passive: the centre expanded into the space next to it.'},
+{q:'The railway line at the bottom of the map was …',m:['Langley','1910 and 1950',[3,4]],o:['cut down','removed','extended'],a:1,hint:'It is gone, and nothing on the map says what replaced it.',why:'Removed means taken away. Cut down is only for trees.'},
+{q:'The whole park was …, with new facilities such as a play area and an amphitheatre.',m:['Grange Park','1920 and today',[15,16]],o:['relocated','demolished','revamped'],a:2,hint:'The park is still there. It was improved.',why:'Revamped means improved and given a new look.'},
+{q:'The permanent exhibition room on the left was … a restaurant and a temporary exhibition room.',m:['Museum','1998 and 2008',[19,20]],o:['converted into','relocated into','cut down into'],a:0,hint:'The room is still there. Its use changed.',why:'Convert into is for a change of use.'},
+{q:'Under the plans, the main road would be …',m:['Islip town centre','Now and proposed',[17,18]],o:['extended','pedestrianised','reconstructed'],a:1,hint:'Look at the label on the second plan.',why:'Pedestrianised means closed to traffic.'},
+{q:'The old bridge collapsed in 1995 and was … in the same place two years later.',o:['reconstructed','cut down','expanded'],a:0,hint:'It was built again.',why:'Reconstructed means built again after it was damaged or knocked down.'}]},
+{t:'The passive',intro:`<p>On a map, we usually don’t know who did the work, and it doesn’t matter. So the feature becomes the subject, and the verb goes into the passive.</p><blockquote>be + past participle</blockquote><table class=lt><tr><th>Active</th><th>Passive</th></tr><tr><td>Someone cut down the trees.</td><td>The trees <b>were cut down</b>.</td></tr><tr><td>They removed the railway line.</td><td>The railway line <b>was removed</b>.</td></tr><tr><td>Builders constructed three platforms.</td><td>Three platforms <b>were constructed</b>.</td></tr></table><p>At the end of each part you’ll correct some common mistakes.</p><p>Some verbs are never passive: <b>disappear, remain, stand</b>. “The café was remained” is wrong. Expand works both ways: “The station expanded” and “The station was expanded” are both fine.</p>`,items:[
+{q:'Someone cut down the trees. Which passive sentence is correct?',o:['The trees cut down.','The trees were cut down.','The trees were cutted down.'],a:1,hint:'You need be + past participle. Check the past participle of cut.',why:'Be + past participle, and cut stays cut.'},
+{q:'The railway line … between 1910 and 1950.',m:['Langley','1910 and 1950',[3,4]],o:['removed','were removed','was removed'],a:2,hint:'The railway line didn’t remove anything. And is the subject singular or plural?',why:'The line was removed by someone. One line, so was.'},
+{q:'Three new platforms … built.',m:['Pacific Railway Station','1998 and now',[8,9]],o:['was','were','did'],a:1,hint:'Count the platforms.',why:'Plural subject, so were.'},
+{q:'The café … in the area in 1950.',m:['Langley','1910 and 1950',[3,4]],o:['was remained','remained','were remained'],a:1,hint:'Can remain go into the passive?',why:'Remain is never passive, so it stays active: the café remained.'},
+{q:'Which sentence suits a map report better?',m:['Langley','1910 and 1950',[3,4]],o:['Builders constructed a park south of Sherman Street.','A park was constructed south of Sherman Street.'],a:1,hint:'Does the map tell us who built it?',why:'We don’t know who built the park, so the park becomes the subject.'}]},
+{t:'Perfect forms',intro:`<p>The dates on the maps decide the tense.</p><table class=lt><tr><th>Dates on the map</th><th>Tense</th><th>Example</th></tr>
+<tr><td>2000 and today, since 1998</td><td><b>present perfect</b>: has/have + past participle</td><td>Since 2000, the city has become more commercial.</td></tr>
+<tr><td>By 1950, by the end of the period</td><td><b>past perfect</b>: had + past participle</td><td>By 1950, the factory had disappeared.</td></tr>
+<tr><td>In 1910, in 1960</td><td><b>past simple</b></td><td>In 1910, a factory stood north of Sherman Street.</td></tr></table>`,items:[
+{q:'Since 2000, the city … more commercial.',m:['Nelson','2000 and today',[0,10]],o:['became','had become','has become'],a:2,hint:'The second map shows today.',why:'The change connects to now, so use the present perfect.'},
+{q:'By 1950, the factory …',m:['Langley','1910 and 1950',[3,4]],o:['had disappeared','has disappeared','disappears'],a:0,hint:'“By 1950” looks back from a point in the past.',why:'By + a past year: past perfect.'},
+{q:'In 1960, a shopping centre … next to the hospital.',m:['Queen Mary Hospital','1960, 1980 and 2000',[5]],o:['has stood','stood','had stood'],a:1,hint:'This describes one finished year.',why:'A finished time on its own: past simple.'},
+{q:'The station … to the left of the original platforms.',m:['Pacific Railway Station','1998 and now',[8,9]],o:['expands','had expanded','has expanded'],a:2,hint:'Check the dates: 1998 and now.',why:'The second plan shows now, so use the present perfect.'},
+{q:'The lake … in the centre of the campus.',m:['University campus','2010 and now',[1,2]],o:['has remained','was remained','had remained'],a:0,hint:'The second plan shows now. Can remain be passive?',why:'Present perfect for a plan that shows now, and remain is never passive.'}]},
+{t:'Perfect + passive',intro:`<p>Now put the two together.</p><table class=lt><tr><th>Form</th><th>Example</th></tr><tr><td><b>has/have been</b> + past participle</td><td>A tramline has been constructed.</td></tr><tr><td><b>had been</b> + past participle</td><td>By 1950, the railway line had been removed.</td></tr></table><p>Check three things: has or have (singular or plural), been is there, and the past participle is right (cut, not cutted).</p>`,items:[
+{q:'A shopping centre … east of the university.',m:['Nelson','2000 and today',[0,10]],o:['has constructed','has been constructed','was been constructed'],a:1,hint:'The shopping centre didn’t construct anything.',why:'Has been + past participle.'},
+{q:'The building below the road … by a block of student facilities.',m:['University campus','2010 and now',[1,2]],o:['has been replaced','has replaced','had been replaced'],a:0,hint:'Two things to check: the dates on the plans, and who did the replacing.',why:'The plan shows now, so present perfect. Without been, the building would be doing the replacing.'},
+{q:'By 1950, the railway line …',m:['Langley','1910 and 1950',[3,4]],o:['has been removed','had removed','had been removed'],a:2,hint:'“By 1950” and passive.',why:'By + a past year, passive: had been + past participle.'},
+{q:'Since 1998, the ticket office …',m:['Pacific Railway Station','1998 and now',[8,9]],o:['had been extended','has been extended','has extended'],a:1,hint:'“Since 1998” and passive.',why:'Since 1998 connects to now, and the ticket office didn’t extend anything: has been extended.'},
+{q:'Three new platforms … since 1998.',m:['Pacific Railway Station','1998 and now',[8,9]],o:['has been constructed','have constructed','have been constructed'],a:2,hint:'Singular or plural? Active or passive?',why:'Plural subject, so have. The platforms were built, so have been constructed.'}]}]
+const FIX=[
+[{fix:'The railway line was cut down.',ans:'The railway line was removed.',ok:['the railway line was removed','the railway line was taken up','the railway line was dismantled'],hint:'Which verb do we use for trees only?',why:'Cut down is only for trees. For a railway line or a road, use removed.'},
+ {fix:'The trees were demolished to make way for a shopping centre.',ans:'The trees were cut down to make way for a shopping centre.',ok:['the trees were cut down to make way for a shopping centre','the trees were removed to make way for a shopping centre','the trees were felled to make way for a shopping centre'],hint:'Demolish is for buildings.',why:'Demolish is for buildings. For trees, use cut down.'},
+ {fix:'The student residence has been reconstructed, so it is now bigger.',ans:'The student residence has been extended, so it is now bigger.',ok:['the student residence has been extended, so it is now bigger','the student residence has been enlarged, so it is now bigger','the student residence has been expanded, so it is now bigger'],hint:'It wasn’t knocked down and built again.',why:'Reconstructed means built again. A building that gets bigger has been extended.'}],
+[{fix:'A new car park was build next to the hospital.',ans:'A new car park was built next to the hospital.',ok:['a new car park was built next to the hospital','a new car park was constructed next to the hospital'],hint:'Check the past participle.',why:'Be + past participle: build, built, built.'},
+ {fix:'The railway workers’ cottages were disappeared by 1950.',ans:'The railway workers’ cottages had disappeared by 1950.',ok:["the railway workers' cottages had disappeared by 1950","the railway workers' cottages disappeared by 1950","the railway workers' cottages had been demolished by 1950","the railway workers' cottages had been removed by 1950"],hint:'Can disappear be passive?',why:'Disappear is never passive. You could also say the cottages had been demolished.'},
+ {fix:'The railway line removed between 1910 and 1950.',ans:'The railway line was removed between 1910 and 1950.',ok:['the railway line was removed between 1910 and 1950'],hint:'Did the railway line remove something?',why:'The line didn’t do the removing, so it needs the passive: was removed.'},
+ {fix:'Two new platforms was constructed.',ans:'Two new platforms were constructed.',ok:['two new platforms were constructed','two new platforms were built'],hint:'Singular or plural?',why:'Platforms is plural, so were.'},
+ {fix:'The café was remained in the same place.',ans:'The café remained in the same place.',ok:['the café remained in the same place','the cafe remained in the same place'],hint:'Can remain be passive?',why:'Remain is never passive.'}],
+[{fix:'Since 2000, the city became more commercial.',ans:'Since 2000, the city has become more commercial.',ok:['since 2000, the city has become more commercial','since 2000 the city has become more commercial'],hint:'Since 2000 connects to now.',why:'Since + a past year, up to now: present perfect.'},
+ {fix:'By 1950, the factory has disappeared.',ans:'By 1950, the factory had disappeared.',ok:['by 1950, the factory had disappeared','by 1950 the factory had disappeared'],hint:'By 1950 looks back from a point in the past.',why:'By + a past year: past perfect.'},
+ {fix:'In 1960, a shopping centre has stood next to the hospital.',ans:'In 1960, a shopping centre stood next to the hospital.',ok:['in 1960, a shopping centre stood next to the hospital','in 1960 a shopping centre stood next to the hospital','in 1960, a shopping centre was next to the hospital','in 1960 a shopping centre was next to the hospital'],hint:'This is one finished year.',why:'A finished past time takes the past simple, not the present perfect.'},
+ {fix:'The lake has remain in the centre of the campus.',ans:'The lake has remained in the centre of the campus.',ok:['the lake has remained in the centre of the campus'],hint:'Has + which form of the verb?',why:'Has + past participle: remained.'}],
+[{fix:'A shopping centre has built east of the university.',ans:'A shopping centre has been built east of the university.',ok:['a shopping centre has been built east of the university','a shopping centre has been constructed east of the university'],hint:'Did the shopping centre build something?',why:'Present perfect passive: has been + past participle.'},
+ {fix:'By 1950, the railway line had removed.',ans:'By 1950, the railway line had been removed.',ok:['by 1950, the railway line had been removed','by 1950 the railway line had been removed'],hint:'One word is missing.',why:'Past perfect passive: had been + past participle.'},
+ {fix:'Three new platforms has been constructed.',ans:'Three new platforms have been constructed.',ok:['three new platforms have been constructed','three new platforms have been built'],hint:'Singular or plural?',why:'Platforms is plural, so have been.'},
+ {fix:'By 2000, the nursing school has been relocated.',ans:'By 2000, the nursing school had been relocated.',ok:['by 2000, the nursing school had been relocated','by 2000 the nursing school had been relocated'],hint:'Check the time phrase at the start.',why:'By + a past year: had been, not has been.'},
+ {fix:'The trees have been cutted down.',ans:'The trees have been cut down.',ok:['the trees have been cut down'],hint:'Check the past participle of cut.',why:'Cut, cut, cut: the trees have been cut down.'}]]
+FIX.forEach((f,j)=>LANG[j].items.push(...f))
+const fixNorm=t=>t.toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!]+$/,'').trim()
+LANG.push({t:'Prepositions of place',intro:`<p>Small words, big difference. These are the ones that cause the most trouble in map reports.</p><table class=lt><tr><th>Use</th><th>For</th><th>Example</th></tr>
+<tr><td><b>in the</b> north / south-east</td><td>a part of the area itself</td><td>The university is in the north of the city.</td></tr>
+<tr><td><b>to the</b> north of / <b>north of</b></td><td>outside something, in that direction</td><td>S1 is to the north-east of the town centre. S2 lies just south of the railway.</td></tr>
+<tr><td><b>in the</b> top left-hand corner</td><td>corners of a map or plan</td><td>Student housing stood in the top left-hand corner.</td></tr>
+<tr><td><b>on the</b> left / right</td><td>sides of a map or plan</td><td>The platforms were on the right of the plan.</td></tr>
+<tr><td><b>at the</b> top / bottom / end</td><td>edges and ends</td><td>The factory was at the top of the map. The castle stood at the eastern end of the road.</td></tr>
+<tr><td><b>in the</b> centre / middle</td><td>the middle of an area</td><td>The lake is in the centre of the campus.</td></tr>
+<tr><td><b>along, next to, opposite, between</b></td><td>position beside something</td><td>Three stores stood along New Lane.</td></tr></table><p>Check two things: is <b>the</b> there, and is it <b>in</b>, <b>on</b>, <b>at</b> or <b>to</b>?</p>`,items:[
+{q:'The university is … north of the city.',m:['Nelson','2000 and today',[0,10]],o:['at the','in the','on the'],a:1,hint:'The university is inside the city, in its northern part.',why:'In the north of: a part of the area itself.'},
+{q:'S1 is … north-east of the town centre.',m:['Canterbury','Two possible school sites',[6]],o:['to the','in the','on the'],a:0,hint:'Is S1 inside the town centre or outside it?',why:'S1 is outside the town centre, so to the north-east of.'},
+{q:'In 1998, all four platforms were … right of the plan.',m:['Pacific Railway Station','1998 and now',[8,9]],o:['in the','at the','on the'],a:2,hint:'Which preposition goes with left and right?',why:'On the left, on the right.'},
+{q:'In 1910, the factory was … top of the map.',m:['Langley','1910 and 1950',[3,4]],o:['at the','on the','in the'],a:0,hint:'Which preposition goes with top and bottom?',why:'At the top, at the bottom, at the end.'},
+{q:'In 2010, student housing stood … top left-hand corner of the plan.',m:['University campus','2010 and now',[1,2]],o:['on the','in the','at the'],a:1,hint:'Think of the corner as a space you are inside.',why:'In the top left-hand corner.'},
+{fix:'The university is in north of the city.',ans:'The university is in the north of the city.',ok:['the university is in the north of the city'],hint:'One small word is missing.',why:'In the north: don’t leave out the.'},
+{fix:'The platforms were in the right of the plan.',ans:'The platforms were on the right of the plan.',ok:['the platforms were on the right of the plan','the platforms were on the right-hand side of the plan','the platforms were on the right hand side of the plan'],hint:'Which preposition goes with right?',why:'On the left, on the right.'},
+{fix:'The car park is at the top left corner of the map.',ans:'The car park is in the top left-hand corner of the map.',ok:['the car park is in the top left-hand corner of the map','the car park is in the top left corner of the map','the car park is in the top left hand corner of the map'],hint:'Check the preposition before the corner.',why:'In the top left-hand corner.'},
+{fix:'A café stands on the centre of the park.',ans:'A café stands in the centre of the park.',ok:['a café stands in the centre of the park','a cafe stands in the centre of the park','a café stands in the middle of the park','a cafe stands in the middle of the park'],hint:'Which preposition goes with centre?',why:'In the centre, in the middle.'}]})
+ 
+
+
+/* === Learning-design refinements === */
+/* 1. Clarify Canterbury subtitle so it never nudges learners to pick a winner */
+lessons[5][1] = 'Two possible school sites: which is the better location?';
+
+/* 2. Re-sequence Lesson 1 (Langley), Lesson 5 (Nelson) and Lesson 7 (Garlsdon)
+      so noticing, evidence, fact-checking and sorting come BEFORE writing/choosing an overview. */
+function reorderBy(arr, stageArr, matchers) {
+  const used = new Set(), out = [], outS = [];
+  matchers.forEach(fn => {
+    const idx = arr.findIndex((item, i) => !used.has(i) && fn(item));
+    if (idx >= 0) { used.add(idx); out.push(arr[idx]); outS.push(stageArr[idx]); }
+  });
+  arr.forEach((item, i) => {
+    if (!used.has(i)) { out.push(item); outS.push(stageArr[i]); }
+  });
+  return [out, outS];
+}
+{
+  // Lesson 1: Spot -> Trends -> Highlight evidence -> Fact check -> Overview/Detail -> Choose overview -> Order -> Language -> Fix
+  const [nL, nS] = reorderBy(lessons[0][5], stages[0], [
+    q => q[2] === 'touch',
+    q => /became less/i.test(q[0]),
+    q => /two things are new/i.test(q[0]),
+    q => /became more/i.test(q[0]),
+    q => q[2] === 'light',
+    q => q[2] === 'tfn' && !q[4],
+    q => q[2] === 'tfn' && q[4],
+    q => /brings the changes together/i.test(q[0]),
+    q => q[2] === 'order',
+    q => /^Language focus: which verb/i.test(q[0]),
+    q => /^Language focus: complete/i.test(q[0]),
+    q => q[2] === 'fix'
+  ]);
+  lessons[0][5] = nL; stages[0] = nS;
+}
+{
+  // Lesson 5 (Nelson): Fact check -> Overview/Detail -> Support details -> Plan paragraphs -> Write overview -> Order -> Language -> Fix
+  const [nL, nS] = reorderBy(lessons[4][5], stages[4], [
+    q => q[2] === 'tfn' && !q[4],
+    q => q[2] === 'tfn' && q[4],
+    q => /three details support/i.test(q[0]),
+    q => q[2] === 'group',
+    q => !q[2],
+    q => q[2] === 'order',
+    q => /^Language focus: the road/i.test(q[0]),
+    q => /^Language focus: the waterfront/i.test(q[0]),
+    q => q[2] === 'fix'
+  ]);
+  lessons[4][5] = nL; stages[4] = nS;
+}
+{
+  // Lesson 7 (Garlsdon): Fact check -> Overview/Detail -> Remove unsupported claims -> Write overview -> Order -> Fix -> Timed report
+  const [nL, nS] = reorderBy(lessons[6][5], stages[6], [
+    q => q[2] === 'tfn' && !q[4],
+    q => q[2] === 'tfn' && q[4],
+    q => /remove from a factual report/i.test(q[0]),
+    q => !q[2],
+    q => q[2] === 'order',
+    q => q[2] === 'fix',
+    q => q[2] === 'timed'
+  ]);
+  lessons[6][5] = nL; stages[6] = nS;
+}
+/* Update TI to reflect new timed report index after reordering */
+const TI_NEW = lessons[6][5].findIndex(q => q[2] === 'timed');
+
+/* 3. Accept "S1 lies ..." (taught in Canterbury Language focus) and gentle AmE spelling tolerance */
+{
+  const cFix = lessons[5][5].find(q => q[2] === 'fix');
+  if (cFix && cFix[3]) {
+    cFix[3].re = '^s1 (is (located|situated)|lies) (in the countryside|on the edge of (the town|canterbury)|outside the town|(to the )?north-east of the (town )?centre|outside the housing area|just beyond the housing area)$';
+  }
+  const nFix = lessons[4][5].find(q => q[2] === 'fix');
+  if (nFix && nFix[3]) {
+    nFix[3].re = '^since 2000,? a tramline has been (built|constructed|added|introduced),? and bicycles can (now )?be hired in the (city )?cent(re|er)$';
+  }
+  const lFix = lessons[0][5].find(q => q[2] === 'fix');
+  if (lFix && lFix[3]) {
+    lFix[3].why = 'By 1950 needs had been (past perfect passive), and the factory site became Sherman Mansions, not the park.';
+  }
+}
+
+/* 4. Plain skill labels (no confusing "Stage 7 of 12" jumps) */
+function skillLabel(i, k) {
+  const q = lessons[i][5][k];
+  const st = stages[i][k];
+  if (q[2] === 'touch') return 'Spot the differences';
+  if (q[2] === 'light') return 'Highlight evidence';
+  if (q[2] === 'tfn') return q[4] ? 'Overview or detail?' : 'Fact check';
+  if (q[2] === 'group') return 'Plan your paragraphs';
+  if (q[2] === 'order') return 'Report structure';
+  if (q[2] === 'fix') return 'Edit a sentence';
+  if (q[2] === 'timed') return 'Timed report';
+  if (!q[2]) return /Improve/.test(q[0]) ? 'Improve a weak overview' : /comparison/i.test(q[0]) ? 'Write a comparison' : 'Write your overview';
+  if (st === 13) return 'Language focus';
+  if (st === 2) return 'Identify the trend';
+  if (st === 4) return 'Group the changes';
+  if (st === 5) return 'Main feature or detail?';
+  if (st === 6) return 'Build an overview';
+  if (st === 7) return 'Choose the best overview';
+  if (st === 10) return 'Plan your paragraphs';
+  if (st === 11) return 'Compare locations';
+  return 'Check understanding';
+}
+
+/* Sentence starter phrase banks (collapsed by default: just-in-time scaffolding) */
+function phraseBank(i) {
+  if (i >= 5) {
+    return '<details class="cue"><summary>Need a sentence starter?</summary>' +
+      '<p class="sub">Pick one structure and finish it with facts from the map:</p>' +
+      '<p><b>Contrast:</b> Whereas S1 lies …, S2 is situated …</p>' +
+      '<p><b>Shared feature:</b> Both sites are close to …, but only …</p>' +
+      '<p><b>Avoid:</b> recommending a winner or guessing journey times, prices or parking.</p></details>';
+  }
+  return '<details class="cue"><summary>Need a sentence starter?</summary>' +
+    '<p class="sub">Pick one frame to sum up the biggest changes across the whole map:</p>' +
+    '<p><b>Main shift:</b> Overall, the area became more / less …, with …</p>' +
+    '<p><b>Two changes:</b> Overall, … expanded / changed considerably, while …</p>' +
+    '<p><b>Continuity:</b> The main … remained unchanged, although …</p></details>';
+}
+
+/* Role labels revealed once a sentence-ordering task is solved */
+const ORDER_ROLES = ['Introduction', 'Overview', 'Detail 1', 'Detail 2', 'Detail 3'];
+
+const $ = id => document.getElementById(id),
+      names = ['Langley', 'Station', 'Campus', 'Hospital', 'Nelson', 'Canterbury', 'Garlsdon'],
+      key = 'oe-map-blog-13g';
+
+let state = {
+  i: 0,
+  r: lessons.map(() => ({ q: 0, answers: [], draft: '', checks: [], miss: 0 })),
+  lang: { k: 0, a: {}, w: '', c: [] }
+};
+let teacher = false, confirmReset = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && Array.isArray(saved.r) && saved.r.length === lessons.length) {
+    state = saved;
+    if (!state.lang || !state.lang.a) state.lang = { k: 0, a: {}, w: '', c: [] };
+  }
+} catch {}
+
+function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} }
+function updateBadges() {
+  const doneLessons = state.r.filter((v, j) => v.q >= lessons[j][5].length).length;
+  const doneQuick = attempts.filter(v => v.ok).length;
+  const doneParts = LANG.filter((p, pi) => partStats(pi).done === partStats(pi).total).length;
+  if ($('b-lesson')) $('b-lesson').textContent = doneLessons + '/' + lessons.length;
+  if ($('b-quick')) $('b-quick').textContent = doneQuick + '/' + rounds.length;
+  if ($('b-lang')) $('b-lang').textContent = doneParts + '/' + LANG.length;
+}
+function go(i) { state.i = i; teacher = false; langMode = false; confirmReset = false; render(); scrollTo(0, 0); }
+function guide() { langMode = false; teacher = !teacher; render(); scrollTo(0, 0); }
+function source(l) { return '<a target="_blank" rel="noopener" href="https://www.ielts-writing.info/EXAM/academic_writing_samples_task_1/' + l[3] + '/">Original map and model answer ↗</a>'; }
+function splitParas(t) { return String(t || '').trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean); }
+function model(l) {
+  let a = splitParas(l[9]);
+  return '<h3>Orange English model answer</h3><div class="sub">' + l[9].trim().split(/\s+/).length + ' words · Overview in green</div>' +
+    a.map((p, j) => j === 1 ? '<blockquote>' + p + '</blockquote>' : '<p>' + p + '</p>').join('');
+}
+function maps(l, mark = false) {
+  let touch = !langMode && slide < 0 && !teacher && state.i === 0 && state.r[0].q === 0;
+  return '<figure><div class="maps">' +
+    l[4].map((n, j) => '<div class="panel ' + ([5, 6, 7].includes(n) ? 'single' : '') + '"><img alt="' + l[0] + ', ' + l[1] + (l[4].length > 1 ? (j ? ', later plan' : ', earlier plan') : '') + '" src="' + imgs[n] + '"></div>').join('') +
+    '</div><div class="zoomtools">' +
+    l[4].map((n, j) => '<button onclick="enlarge(' + n + ')">Enlarge ' + (l[4].length === 1 ? 'map' : l[1].split(' and ')[j]) + '</button>').join('') +
+    '</div><figcaption>' +
+    (touch ? 'You can tap the features with dashed borders on the 1910 map.<br>' : '') +
+    (slide >= 0 ? 'Practice illustration · Not to scale' : 'Simplified from IELTS Exam · Not to scale') +
+    '</figcaption></figure>';
+}
+function enlarge(n) {
+  let z = $('zoom');
+  $('zquestion').textContent = document.querySelector('#task h2')?.textContent || '';
+  z.className = '';
+  z.dataset.map = n;
+  drawZoom(n);
+  z.showModal();
+  z.scrollTo(0, 0);
+}
+function drawZoom(n) {
+  let srcPanel = Array.from(document.querySelectorAll('#app .panel')).find(p => p.querySelector('img').getAttribute('src') === imgs[n]);
+  if (!srcPanel) return;
+  let copy = srcPanel.cloneNode(true);
+  copy.className = 'zoomMap';
+  let live = srcPanel.querySelectorAll('.spot');
+  copy.querySelectorAll('.spot').forEach((btn, j) => {
+    if (btn.tagName === 'BUTTON') btn.onclick = () => {
+      live[j].onclick();
+      drawZoom(n);
+      const nextBtn = $('pic').querySelectorAll('.spot')[j];
+      if (nextBtn) nextBtn.focus({ preventScroll: true });
+    };
+  });
+  $('pic').replaceChildren(copy);
+  let active = srcPanel.querySelector('button.spot');
+  if (slide >= 0) {
+    $('zmsg').textContent = active ? attempts[slide].p.map(j => rounds[slide][4][j][0]).join(' + ') : '';
+    $('zcheck').hidden = true;
+    return;
+  }
+  $('zmsg').textContent = active ? ($('feedback')?.textContent || $('entry')?.querySelector('b')?.textContent || '') : '';
+  $('zcheck').hidden = !active || !!current().ok;
+}
+function checkZoom() {
+  const n = Number($('zoom').dataset.map);
+  specialCheck();
+  drawZoom(Number.isFinite(n) ? n : 3);
+}
+function notes(l) {
+  return '<h3>What the source highlights</h3><p>' + l[6] + '</p><h3>Evidence on the map</h3><p>' + l[7] + '</p>' + source(l);
+}
+
+/* Override targeted feedback for True/False/Not shown & Overview/Detail */
+function tfnWrongMsg(q, r, chosen) {
+  if (q[4]) {
+    // Overview or Detail
+    return chosen === 'O'
+      ? 'Not quite. That sentence focuses on one specific building, number or corner. Save it for a body paragraph.'
+      : 'Not quite. That sentence sums up a big pattern across the map or compares both sites as a whole. That belongs in the overview.';
+  }
+  const ans = r[1];
+  if (ans === 'N') {
+    return chosen === 'F'
+      ? 'Not quite. The map doesn’t contradict this. It simply gives no evidence for it, so look for whether a label or figure exists.'
+      : 'Not quite. Check whether the map actually proves this, or whether you are assuming something that isn’t drawn.';
+  }
+  if (chosen === 'N') {
+    return 'This one can be checked on the map. Look closely at the labels, sizes and positions in each year.';
+  }
+  return 'Close: that detail is on the map, but double-check the year, position or label before choosing.';
+}
+
+/* Override special() to add role tags in solved order tasks, targeted tfn feedback, and spell note */
+function special(q, v, r) {
+  let e = $('entry'), type = q[2], msg = '';
+  if (type === 'touch') {
+    boxes.forEach((bx, j) => overlay(0, bx, v.pick.includes(j) ? 'picked' : 'target', bx[4], () => touchPick(j)));
+    e.innerHTML = '<p class="workcue">Choose two features</p><p class="sub">Tap them below or directly on the 1910 map (dashed borders).</p>' +
+      boxes.map((bx, j) => '<button class="option ' + (v.ok && j < 2 ? 'yes' : '') + '" aria-pressed="' + v.pick.includes(j) + '" ' + (v.ok ? 'disabled' : '') + ' onclick="touchPick(' + j + ')"><span>' + String.fromCharCode(65 + j) + '</span>' + bx[4] + '</button>').join('') +
+      '<p class="sub"><b>' + (v.pick.map(j => boxes[j][4]).join(' + ') || '0 of 2 selected') + '</b></p>';
+    msg = 'The factory and the railway had gone completely. The café moved north of Sherman Street, the laundry moved a little further north, and one store became three. Your overview will sum up changes like these.';
+  }
+  if (type === 'light') {
+    e.innerHTML = '<p class="workcue">Explore both descriptions</p>' +
+      ['Less industrial', 'More commercial'].map((s, j) => '<button class="option ' + (v.pick.includes(j) ? 'yes' : '') + '" aria-pressed="' + (v.focus === j) + '" onclick="light(' + j + ')"><span>' + (j + 1) + '</span>' + s + (v.pick.includes(j) ? ' ✓' : '') + '</button>').join('');
+    if (v.focus === 0) {
+      overlay(0, boxes[0], 'old');
+      overlay(1, [26, 11, 31, 18], 'new');
+      e.innerHTML += '<p class="note">The factory site (sage, 1910) is now part of a residential development (orange, 1950).</p>';
+    }
+    if (v.focus === 1) {
+      overlay(0, boxes[2], 'old');
+      overlay(1, [79, 52, 20, 45], 'new');
+      e.innerHTML += '<p class="note">One store in 1910 (sage) compared with three along New Lane in 1950 (orange).</p>';
+    }
+    msg = 'One word can summarise several labels. Use the individual examples later in your body paragraphs to support it.';
+  }
+  if (type === 'group') {
+    v.groups = v.groups || [];
+    e.innerHTML = '<p class="workcue">Sort each change into a body paragraph</p>' +
+      ['New shop in the west', 'Tramline', 'Covered market', 'Bicycle hire', 'New shopping centre', 'Pedestrian route'].map((s, j) =>
+        '<label class="row">' + s + '<select ' + (v.ok ? 'disabled' : '') + ' onchange="groupIt(' + j + ',this.value)">' +
+        ['Choose…', 'Shopping', 'Getting around'].map((t, n) => '<option value="' + n + '" ' + (+v.groups[j] === n ? 'selected' : '') + '>' + t + '</option>').join('') +
+        '</select></label>'
+      ).join('');
+    msg = 'Use one paragraph for the three shopping developments. In the other, link the tram, cycling and walking. The model also mentions the station.';
+  }
+  if (type === 'tfn') {
+    v.tf = v.tf || [];
+    let n = q[3].length, c = Math.min(v.cur || 0, n - 1), rowItem = q[3][c], a = v.tf[c], right = a === rowItem[1];
+    let opts = q[4] || [['True', 'T'], ['False', 'F'], ['Not shown', 'N']];
+    e.innerHTML = '<div class="tfdots">' + q[3].map((x, j) => '<span class="' + (v.tf[j] === x[1] ? 'ok' : j === c ? 'now' : '') + '">' + (v.tf[j] === x[1] ? '✓' : j + 1) + '</span>').join('') + '</div>' +
+      '<div class="tfrow"><p><b>' + (q[4] ? 'Sentence ' : 'Statement ') + (c + 1) + ' of ' + n + '</b></p><p class="tfs">' + rowItem[0] + '</p>' +
+      '<div class="tfb">' + opts.map(t => {
+        const cls = a === t[1] ? (right ? 'yes' : 'no') : '';
+        return '<button class="' + cls + '" aria-pressed="' + (a === t[1]) + '" ' + (right ? 'disabled' : '') + ' onclick="tfPick(' + c + ',\'' + t[1] + '\')">' + t[0] + '</button>';
+      }).join('') + '</div>' +
+      (a ? (right ? '<p class="note good"><b>That’s right.</b> ' + rowItem[2] + '</p>' : '<p class="note warn">' + tfnWrongMsg(q, rowItem, a) + '</p>') : '') +
+      '</div>' +
+      (right && !v.ok ? '<button class="primary" onclick="tfNext()">Next ' + (q[4] ? 'sentence' : 'statement') + ' →</button>' : '');
+    msg = q[4]
+      ? 'All sorted. Keep the overview for big patterns across the map and save individual features for your detail paragraphs.'
+      : 'All checked. If the map can’t prove something, leave it out of your report.';
+  }
+  if (type === 'order') {
+    let n = q[3].length;
+    if (!v.order) v.order = [2, 0, 4, 1, 3].filter(x => x < n);
+    e.innerHTML = '<p class="tipline">Blueprint: <b>Introduction → Overview → Supporting details</b></p>' +
+      '<ol class="ord">' + v.order.map((x, p) =>
+        '<li class="' + (v.ok ? 'good' : (v.bad || []).includes(p) ? 'bad' : '') + '">' +
+        '<span class="otxt">' + (v.ok ? '<span class="role">' + (ORDER_ROLES[p] || ('Detail ' + (p - 1))) + '</span><br>' : '') + q[3][x] + '</span>' +
+        (v.ok ? '' : '<span class="arr"><button aria-label="Move up" ' + (p ? '' : 'disabled') + ' onclick="ordMove(' + p + ',-1)">↑</button><button aria-label="Move down" ' + (p < n - 1 ? '' : 'disabled') + ' onclick="ordMove(' + p + ',1)">↓</button></span>') +
+        '</li>'
+      ).join('') + '</ol>';
+    msg = q[4];
+  }
+  if (type === 'fix') {
+    let it = q[3];
+    e.innerHTML = '<p class="workcue">Edit the sentence</p><blockquote class="wrong">' + it.fix + '</blockquote>' +
+      '<input id="fx" class="fx" aria-label="Your corrected sentence" autocomplete="off" spellcheck="false">' +
+      (v.tries && !v.ok ? '<button onclick="gfShow()">Show answer</button>' : '');
+    let x = $('fx');
+    x.value = v.t ?? it.fix;
+    x.readOnly = !!v.ok;
+    x.oninput = () => { current().t = x.value; save(); };
+    x.onkeydown = ev => { if (ev.key === 'Enter') specialCheck(); };
+    const ameNote = /\bcenter\b/i.test(v.t || '') ? ' Note: use British spelling (centre) in your exam writing.' : '';
+    msg = (v.shown ? 'Model correction: ' + it.ans + ' ' : 'That’s right. ') + it.why + ameNote;
+  }
+  if (type === 'timed') { timerUI(v); return; }
+  $('actions').innerHTML = '<button onclick="back()" ' + (!state.i && !r.q ? 'disabled' : '') + '>Back</button><span class="row">' +
+    (v.ok ? '' : '<button class="skip" onclick="skipQ()">Skip</button>') +
+    '<button class="primary" onclick="specialCheck()">' + (v.ok ? 'Continue →' : type === 'light' ? 'Review evidence' : 'Check answer') + '</button></span>';
+  if (type === 'tfn' && !v.ok) {
+    $('actions').innerHTML = '<button onclick="back()">Back</button><button class="skip" onclick="skipQ()">Skip</button>';
+  }
+  if (v.ok) feedback(msg, true);
+  else if (v.error) feedback(v.error, false);
+  save();
+}
+
+/* Override specialCheck to give sharper order hints */
+function specialCheck() {
+  let r = state.r[state.i], v = current(), t = lessons[state.i][5][r.q][2];
+  if (v.ok) { r.q++; render(); scrollTo(0, 0); return; }
+  if (t === 'order') {
+    v.bad = v.order.map((x, p) => x === p ? -1 : p).filter(p => p >= 0);
+    v.ok = !v.bad.length;
+    if (!v.ok) {
+      let extra = '';
+      if (v.order[0] !== 0) extra = ' Start with the sentence that introduces what the map shows.';
+      else if (v.order[1] !== 1) extra = ' Put the overview second (it usually starts with “Overall”).';
+      else extra = ' Check reference words like “it”, “this” and “by contrast” to link the details.';
+      v.error = (v.order.length - v.bad.length) + ' of ' + v.order.length + ' in the right place.' + extra;
+    }
+  } else if (t === 'fix') {
+    let it = q3();
+    v.t = $('fx').value;
+    v.ok = new RegExp(it.re).test(fixNorm(v.t));
+    if (!v.ok) {
+      v.tries = (v.tries || 0) + 1;
+      v.error = (fixNorm(v.t) === fixNorm(it.fix) ? 'Edit the sentence first. ' : 'Not quite. ') + it.hint;
+    }
+  } else if (t === 'group') {
+    let n = [1, 2, 1, 2, 1, 2].filter((x, j) => v.groups[j] === x).length;
+    v.ok = n === 6;
+    v.error = n + ' of 6 grouped correctly. Ask whether each change affects what people buy or how they travel.';
+  } else {
+    v.ok = v.pick.includes(0) && v.pick.includes(1);
+    v.error = t === 'light'
+      ? 'Click both “Less industrial” and “More commercial” to compare the evidence on the map.'
+      : v.pick.length < 2
+        ? 'Choose two features.'
+        : v.pick.filter(j => j > 1).map(j => ({
+            2: 'There are still stores in 1950: three of them, along New Lane.',
+            3: 'The café is still there. It moved north of Sherman Street.',
+            4: 'The laundry is still there, in the top right-hand corner.'
+          })[j]).join(' ') + ' Look for a feature you can’t find anywhere on the 1950 map.';
+  }
+  render();
+}
+
+/* Timed report with Pause/Resume, live 150-word bar, and overview signal check */
+function timerUI(v) {
+  let active = !!v.start;
+  $('entry').innerHTML = (active
+    ? '<div class="row"><b id="clock"></b><span class="row">' + (v.end ? '' : '<button onclick="togglePause()">' + (v.paused ? 'Resume' : 'Pause') + '</button>') + '<span id="wc"></span></span></div>' +
+      '<div class="wcbar"><div class="prog"><i id="wcfill" style="width:0%"></i></div><span id="pcount">0 paragraphs</span></div>' +
+      '<textarea style="min-height:270px" aria-label="Full report" placeholder="The map shows …" oninput="current().report=this.value;save();clock()"></textarea>' +
+      phraseBank(state.i) +
+      '<div id="stats"></div>'
+    : '<p class="habit"><b>Exam habit (first 20 seconds):</b> Read the title and key, notice both sites are proposed (no change over time), and list 2 main contrasts plus 1 shared feature before you write.</p>' +
+      '<p>You can pause the timer if you are interrupted, or keep writing past 20 minutes.</p>') +
+    '<div class="row"><button onclick="back()">Back</button><span class="row">' +
+    (active ? '' : '<button class="skip" onclick="skipQ()">Skip</button>') +
+    '<button class="primary" onclick="timeAction()">' + (!active ? 'Start 20 minutes' : v.end ? 'Review map →' : 'Check my report') + '</button></span></div>';
+  if (active) {
+    let el = document.querySelector('textarea');
+    el.value = v.report || '';
+    el.readOnly = !!v.end;
+    clock();
+  }
+  if (v.end) {
+    let s = v.report || '',
+        n = (s.trim().match(/\S+/g) || []).length,
+        p = s.split(/\n+/).filter(x => x.trim()).length,
+        hasOv = /\b(overall|in general|in summary|broadly)\b/i.test(s),
+        hasCmp = /\b(whereas|while|unlike|contrast|compared|comparison|both|however|more|less)\b/i.test(s);
+    $('stats').innerHTML = '<div class="note"><b>Automatic checks (not a band score)</b>' +
+      '<p>' + (n < 150 ? '<b>Length:</b> ' + n + ' words. Add at least ' + (150 - n) + ' more words. Support a contrast with a road or distance.' : '<b>Length:</b> ' + n + ' words (minimum 150 reached).') + '</p>' +
+      '<p>' + (p < 3 ? '<b>Paragraphs:</b> ' + p + ' block(s). Separate your introduction, overview and body paragraphs.' : '<b>Paragraphs:</b> ' + p + ' blocks. Check that each body paragraph covers one site or clear theme.') + '</p>' +
+      '<p>' + (hasOv ? '<b>Overview marker:</b> Found (e.g. “overall”). Check it gives the big picture without listing town populations.' : '<b>Overview marker:</b> None spotted. Start your overview paragraph with “Overall,”.') + '</p>' +
+      '<p>' + (hasCmp ? '<b>Comparison language:</b> Found. Check that both sites are compared accurately.' : '<b>Comparison language:</b> Try linking S1 and S2 with “whereas” or “both”.') + '</p></div>' +
+      '<h3>Check the content yourself</h3><p class="sub">Tick each point you genuinely included:</p>' +
+      ['I compare the rural and central settings.', 'I mention the traffic restriction.', 'I distinguish railway access from a confirmed station.', 'I support both sites with examples and avoid predictions.'].map((t, j) =>
+        '<label><input type="checkbox" ' + (v.audit?.[j] ? 'checked' : '') + ' onchange="(current().audit??=[])[' + j + ']=this.checked;save()"> ' + t + '</label>'
+      ).join('') +
+      '<button onclick="current().end=0;current().paused=0;render()">Revise report</button>';
+  }
+}
+function togglePause() {
+  let v = current();
+  if (!v.start || v.end) return;
+  if (v.paused) {
+    v.start += Date.now() - v.paused;
+    v.paused = 0;
+  } else {
+    v.paused = Date.now();
+  }
+  save(); render();
+}
+function clock() {
+  if (!$('clock')) return;
+  let v = current();
+  if (!v.start) return;
+  let now = v.end || v.paused || Date.now();
+  let left = 1200 - Math.floor((now - v.start) / 1000);
+  $('clock').textContent = (v.paused ? 'Paused · ' : left < 0 ? 'Over time +' : '') + Math.floor(Math.abs(left) / 60) + ':' + String(Math.abs(left) % 60).padStart(2, '0');
+  let txt = (v.report || '').trim();
+  let words = txt ? txt.split(/\s+/).length : 0;
+  let paras = txt ? txt.split(/\n+/).filter(x => x.trim()).length : 0;
+  $('wc').textContent = words + ' / 150 words';
+  if ($('wcfill')) {
+    $('wcfill').style.width = Math.min(100, Math.round(words / 1.5)) + '%';
+    $('wcfill').style.background = words >= 150 ? 'var(--sage)' : 'var(--orange-hi)';
+  }
+  if ($('pcount')) $('pcount').textContent = paras + (paras === 1 ? ' paragraph' : ' paragraphs');
+}
+setInterval(clock, 1000);
+function timeAction() {
+  let v = current();
+  if (!v.start) v.start = Date.now();
+  else if (!v.report?.trim()) return feedback('Write your report first.', false);
+  else if (!v.end) { v.report = v.report.trim(); v.end = Date.now(); v.paused = 0; }
+  else { state.r[6].q++; scrollTo(0, 0); }
+  render();
+}
+
+/* Quick practice deck */
+let slide = -1, attempts = rounds.map(() => ({ p: [], tries: 0 }));
+function deck(n) { slide = n; teacher = false; langMode = false; render(); scrollTo(0, 0); }
+function chooseSlide(j) {
+  let v = attempts[slide], q = rounds[slide];
+  if (v.ok) return;
+  if (v.p.includes(j)) v.p = v.p.filter(a => a !== j);
+  else if (q[3] === 1) v.p = [j];
+  else if (v.p.length < q[3]) v.p.push(j);
+  else return feedback('Deselect one answer before choosing another.', false);
+  v.show = false;
+  showSlides();
+}
+function submitSlide() {
+  let v = attempts[slide], q = rounds[slide];
+  if (v.p.length !== q[3]) return feedback('Choose ' + q[3] + ' ' + (q[3] === 1 ? 'answer.' : 'answers.'), false);
+  v.tries++; v.show = true; v.ok = v.p.every(j => q[4][j][1]);
+  showSlides();
+}
+function restartSlides() { attempts = rounds.map(() => ({ p: [], tries: 0 })); deck(0); }
+function showSlides() {
+  $('nav').hidden = true;
+  updateBadges();
+  let a = $('app'), v = attempts[slide], q = rounds[slide];
+  if (!q) {
+    const done = attempts.filter(x => x.ok).length;
+    const first = attempts.filter(x => x.ok && x.tries === 1).length;
+    const nextTip = first >= 5
+      ? 'Strong overview instinct. Try writing a full timed report in <b>Guided lesson → Garlsdon</b>.'
+      : first >= 3
+        ? 'Solid start. Practise explaining <i>why</i> each overview works in the <b>Guided lesson</b>.'
+        : 'Try <b>Guided lesson → Langley</b> first: it breaks an overview into smaller noticing steps.';
+    a.innerHTML = '<div class="paper"><small>Quick practice · Summary</small><h1>Your overviews</h1>' +
+      '<div class="sumgrid"><div class="sumcard"><strong>' + done + '/6</strong><span>Maps completed</span></div>' +
+      '<div class="sumcard"><strong>' + first + '/6</strong><span>Right on first try</span></div></div>' +
+      '<div class="note"><b>Suggested next step:</b> ' + nextTip + '</div>' +
+      rounds.map((t, j) => '<h3>' + t[0] + '</h3>' + (attempts[j].ok
+        ? '<p>' + (t[6] || t[4].find(x => x[1])[0]) + '</p><details><summary>Model answer</summary>' + model({ 9: t[7] }) + '</details>'
+        : '<p class="sub">Not completed yet.</p>') +
+        '<button onclick="deck(' + j + ')">' + (attempts[j].ok ? 'Review' : 'Try this map') + '</button>'
+      ).join('') +
+      '<div class="row foot"><button onclick="restartSlides()">Practise again</button><button class="primary" onclick="deck(-1)">Open guided lesson →</button></div></div>';
+    return;
+  }
+  let choices = q[4], m = 11 + slide * 2;
+  let pct = Math.round(((attempts.filter(x => x.ok).length) / rounds.length) * 100);
+  a.innerHTML = '<div class="slidewrap"><div class="row"><small>Quick practice · Map ' + (slide + 1) + ' of 6</small>' +
+    '<div class="dots">' + rounds.map((t, j) => '<button class="' + (attempts[j].ok ? 'ok' : '') + '" aria-label="' + t[0] + '" aria-current="' + (j === slide) + '" onclick="deck(' + j + ')">' + (attempts[j].ok ? '✓' : j + 1) + '</button>').join('') + '</div></div>' +
+    '<div class="prog" aria-label="Quick practice progress"><i style="width:' + pct + '%"></i></div>' +
+    '<h1>' + q[0] + '</h1>' +
+    '<section id="task"><div class="eyebrow"><small>' + q[1] + '</small></div><h2>' + q[2] + '</h2>' +
+    '<p>' + (slide === 1 ? 'Tap two outlined features on the later map or choose them below.' : 'Choose ' + (q[3] === 1 ? 'one answer.' : 'two answers.')) + '</p></section>' +
+    maps([q[0], q[1], 0, 0, [m, m + 1]]) +
+    '<div id="feedback" role="status"></div>' +
+    '<h3 class="qrep">' + q[2] + '</h3><div class="answers">' + choices.map((o, j) =>
+      '<button class="option ' + (v.show && v.p.includes(j) ? (o[1] ? 'yes' : 'no') : '') + '" aria-pressed="' + v.p.includes(j) + '" onclick="chooseSlide(' + j + ')" ' + (v.ok ? 'disabled' : '') + '><span>' + String.fromCharCode(65 + j) + '</span>' + o[0] + '</button>'
+    ).join('') + '</div>' +
+    '<div class="row"><button onclick="deck(' + (slide - 1) + ')">' + (slide ? 'Previous' : 'Guided lesson') + '</button>' +
+    (v.ok ? '<button class="primary" onclick="deck(' + (slide + 1) + ')">' + (slide === 5 ? 'See summary →' : 'Next map →') + '</button>'
+          : '<span class="row"><button class="skip" onclick="deck(' + (slide + 1) + ')">Skip</button><button class="primary" onclick="submitSlide()">Check answer</button></span>') +
+    '</div><p class="foot sub">Illustrated practice maps with selected features.' + (q[5] ? ' <a target="_blank" rel="noopener" href="' + q[5] + '">Original task ↗</a>' : '') + '</p></div>';
+  if (slide === 1) choices.forEach((o, j) => { let bx = o[3].find(x => x[0] === 1); zone(bx, v.p.includes(j) ? 'picked' : 'target', o[0], () => chooseSlide(j)); });
+  if (v.show) {
+    let wrong = v.p.filter(j => !choices[j][1]), ids = v.ok ? v.p : wrong;
+    ids.forEach(j => choices[j][3].forEach(bx => zone(bx, v.ok ? 'old' : 'new')));
+    let f = $('feedback');
+    f.className = 'note ' + (v.ok ? 'good' : 'warn');
+    f.innerHTML = '<b>' + (v.ok ? 'That’s right.' : q[3] === 2 && wrong.length === 1 ? 'One choice fits. Check the area outlined in orange.' : 'Check the areas outlined in orange.') + '</b>' +
+      ids.map(j => '<p><b>' + String.fromCharCode(65 + j) + '.</b> ' + choices[j][2] + '</p>').join('') +
+      (v.ok && q[6] ? '<blockquote>' + q[6] + '</blockquote>' : '') +
+      (v.ok ? '' : '<p>Change your choice and check again.</p>');
+    if (v.ok) {
+      let d = document.createElement('details');
+      d.className = 'modelbox';
+      d.innerHTML = '<summary>Read a full model answer</summary>' + model({ 9: q[7] });
+      document.querySelector('.slidewrap .foot').before(d);
+    }
+  }
+}
+function zone(bx, c, label, fn) { overlay(bx[0], [bx[1] / 4.4, bx[2] / 3, bx[3] / 4.4, bx[4] / 3], c, label, fn); }
+
+/* Language for maps with per-part progress, instant reference table, and part-complete summary */
+let langMode = false;
+const lseq = [];
+LANG.forEach((p, pi) => {
+  lseq.push({ p: pi, intro: 1 });
+  p.items.forEach((it, ii) => lseq.push({ p: pi, it, ii, total: p.items.length }));
+  lseq.push({ p: pi, summary: 1 });
+});
+lseq.push({ write: 1 });
+
+function partStats(pi) {
+  let idxs = [];
+  lseq.forEach((x, idx) => { if (x.p === pi && x.it) idxs.push(idx); });
+  let done = 0, first = 0;
+  idxs.forEach(idx => {
+    const a = state.lang.a[idx];
+    if (a && (a.ok || a.shown)) {
+      done++;
+      if (a.ok && !a.hadWrong) first++;
+    }
+  });
+  return { total: idxs.length, done, first };
+}
+
+function langGo(k) {
+  langMode = true; slide = -1; teacher = false;
+  state.lang.k = Math.max(0, Math.min(k, lseq.length - 1));
+  save(); render(); scrollTo(0, 0);
+}
+function langPick(j) {
+  let L = state.lang, it = lseq[L.k].it, v = L.a[L.k] = L.a[L.k] || {};
+  if (v.ok) return;
+  v.p = j;
+  if (j === it.a) v.ok = true;
+  else v.hadWrong = true;
+  save(); showLang();
+}
+function langHead() {
+  let L = state.lang, s = lseq[L.k];
+  let dots = LANG.map((p, pi) => {
+    const st = partStats(pi);
+    return '<button class="' + (st.done === st.total ? 'ok' : '') + '" aria-label="' + p.t + '" aria-current="' + (s.p === pi) + '" onclick="langGo(' + lseq.findIndex(x => x.p === pi) + ')">' + (st.done === st.total ? '✓' : pi + 1) + '</button>';
+  }).join('') + '<button aria-label="Put it together" aria-current="' + (!!s.write) + '" onclick="langGo(' + (lseq.length - 1) + ')">✎</button>';
+  let progHtml = '';
+  if (!s.write && s.p != null) {
+    const st = partStats(s.p);
+    const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+    const sub = s.intro ? 'Reference guide' : s.summary ? 'Part summary' : ('Question ' + (s.ii + 1) + ' of ' + s.total);
+    progHtml = '<div class="sub" style="margin-top:4px">' + sub + ' · ' + st.done + ' of ' + st.total + ' completed</div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>';
+  }
+  return '<div class="slidewrap"><div class="row"><small>Language for maps · ' + (s.write ? 'Put it together' : 'Part ' + (s.p + 1) + ' of ' + LANG.length) + '</small><div class="dots">' + dots + '</div></div>' +
+    progHtml + '<h1>' + (s.write ? 'Put it together' : LANG[s.p].t) + '</h1>';
+}
+function refToggle(pi) {
+  return '<details class="cue"><summary>Open ' + LANG[pi].t.toLowerCase() + ' reference</summary>' + LANG[pi].intro + '</details>';
+}
+function showFix(head) {
+  let L = state.lang, s = lseq[L.k], it = s.it, v = L.a[L.k] || {}, a = $('app');
+  a.innerHTML = head +
+    '<section id="task"><div class="eyebrow"><small>Common mistake</small></div><h2>Correct the sentence.</h2><p>Edit the sentence in the box, then press Check.</p></section>' +
+    refToggle(s.p) +
+    '<blockquote class="wrong">' + it.fix + '</blockquote>' +
+    '<input id="fx" class="fx" aria-label="Your corrected sentence" autocomplete="off" spellcheck="false">' +
+    '<div id="feedback" role="status"></div>' +
+    '<div class="row"><button onclick="langGo(' + (L.k - 1) + ')">Back</button>' +
+    (v.ok || v.shown
+      ? '<button class="primary" onclick="langGo(' + (L.k + 1) + ')">' + (lseq[L.k + 1]?.summary ? 'See part summary →' : 'Next →') + '</button>'
+      : '<span class="row"><button class="skip" onclick="langGo(' + (L.k + 1) + ')">Skip</button>' + (v.tries ? '<button onclick="fixShow()">Show answer</button>' : '') + '<button class="primary" onclick="fixCheck()">Check</button></span>') +
+    '</div></div>';
+  let x = $('fx');
+  x.value = v.t ?? it.fix;
+  x.onkeydown = e => { if (e.key === 'Enter') fixCheck(); };
+  x.oninput = () => { (state.lang.a[state.lang.k] = state.lang.a[state.lang.k] || {}).t = x.value; save(); };
+  let f = $('feedback');
+  if (v.ok || v.shown) {
+    x.readOnly = true;
+    f.className = 'note ' + (v.ok ? 'good' : '');
+    f.innerHTML = '<b>' + (v.ok ? 'That’s right.' : 'Correct version:') + '</b> ' + (v.ok ? '' : it.ans + ' ') + it.why;
+  } else if (v.tries) {
+    f.className = 'note warn';
+    f.innerHTML = '<b>Not quite.</b> ' + it.hint + ' Try again.';
+  }
+}
+function fixCheck() {
+  let L = state.lang, it = lseq[L.k].it, v = L.a[L.k] = L.a[L.k] || {};
+  v.t = $('fx').value;
+  if (fixNorm(v.t) === fixNorm(it.fix) && !v.tries) {
+    v.tries = 1; v.hadWrong = true; save(); return showFix(langHead());
+  }
+  const norm = fixNorm(v.t);
+  const okList = it.ok.map(fixNorm);
+  if (okList.includes(norm)) v.ok = true;
+  else { v.tries = (v.tries || 0) + 1; v.hadWrong = true; }
+  save(); showFix(langHead());
+}
+function fixShow() {
+  let L = state.lang, v = L.a[L.k] = L.a[L.k] || {};
+  v.shown = true; v.hadWrong = true; v.t = lseq[L.k].it.ans; save(); showFix(langHead());
+}
+function showLang() {
+  $('nav').hidden = true;
+  $('guide').hidden = true;
+  updateBadges();
+  let L = state.lang, s = lseq[L.k], a = $('app'), head = langHead();
+  if (s.it && s.it.fix) return showFix(head);
+  let nav = (next, label) => '<div class="row"><button onclick="langGo(' + (L.k - 1) + ')" ' + (L.k ? '' : 'disabled') + '>Back</button>' +
+    (next ? '<button class="primary" onclick="langGo(' + (L.k + 1) + ')">' + (label || 'Next →') + '</button>'
+          : '<button class="skip" onclick="langGo(' + (L.k + 1) + ')">Skip</button>') + '</div>';
+  if (s.summary) {
+    const st = partStats(s.p);
+    const nextName = s.p < LANG.length - 1 ? 'Next: ' + LANG[s.p + 1].t + ' →' : 'Put it together →';
+    a.innerHTML = head +
+      '<div class="note good"><b>Part ' + (s.p + 1) + ' complete.</b> Review anything you missed, or move on to the next building block.</div>' +
+      '<div class="sumgrid"><div class="sumcard"><strong>' + st.done + '/' + st.total + '</strong><span>Completed</span></div>' +
+      '<div class="sumcard"><strong>' + st.first + '/' + st.total + '</strong><span>Right on first try</span></div></div>' +
+      refToggle(s.p) +
+      '<div class="row"><button onclick="langGo(' + lseq.findIndex(x => x.p === s.p) + ')">Review this part</button>' +
+      '<button class="primary" onclick="langGo(' + (L.k + 1) + ')">' + nextName + '</button></div></div>';
+    return;
+  }
+  if (s.write) {
+    a.innerHTML = head +
+      '<section id="task"><h2>Write three or four sentences about how Langley changed between 1910 and 1950.</h2><p>Use verbs for change, the passive, and “By 1950” with had been.</p></section>' +
+      maps(['Langley', '1910 and 1950', 0, 0, [3, 4]]) +
+      '<textarea id="lw" aria-label="Your sentences" placeholder="In 1910, … By 1950, …"></textarea>' +
+      '<h3>Check your sentences</h3>' +
+      ['I used at least two verbs from Part 1.', 'I used the passive: was/were + past participle.', 'I used “By 1950” with had been + past participle.', 'I didn’t put disappear, remain or stand in the passive.'].map((t, j) =>
+        '<label><input type="checkbox" ' + (L.c[j] ? 'checked' : '') + ' onchange="state.lang.c[' + j + ']=this.checked;save()"> ' + t + '</label>'
+      ).join('') +
+      '<details><summary>See example sentences</summary><blockquote>In 1910, a factory stood north of Sherman Street. By 1950, it had been replaced by a large housing development known as Sherman Mansions, and the town houses along Jordan Street had been replaced by blocks of flats. The railway line and the workers’ cottages had been removed, and a park had been constructed south of Sherman Street. Three stores had also opened along New Lane.</blockquote></details>' +
+      '<div class="row"><button onclick="langGo(' + (L.k - 1) + ')">Back</button><button class="primary" onclick="deck(-1)">Back to guided lesson</button></div></div>';
+    let t = $('lw');
+    t.value = L.w || '';
+    t.oninput = () => { state.lang.w = t.value; save(); };
+    return;
+  }
+  if (!s.it) {
+    a.innerHTML = head + '<div class="lintro">' + LANG[s.p].intro + '</div>' + nav(1, 'Practise ' + LANG[s.p].t.toLowerCase() + ' →') + '</div>';
+    return;
+  }
+  let it = s.it, v = L.a[L.k] || {}, n = it.o.length, ord = [...Array(n).keys()];
+  a.innerHTML = head +
+    '<section id="task"><h2>' + it.q + '</h2><p>Choose the best answer.</p></section>' +
+    refToggle(s.p) +
+    (it.m ? maps([it.m[0], it.m[1], 0, 0, it.m[2]]) : '') +
+    '<div id="feedback" role="status"></div>' +
+    '<h3 class="qrep">' + it.q + '</h3><div class="answers">' + ord.map(j =>
+      '<button class="option ' + (v.p === j ? (j === it.a ? 'yes' : 'no') : '') + '" aria-pressed="' + (v.p === j) + '" ' + (v.ok ? 'disabled' : '') + ' onclick="langPick(' + j + ')"><span>' + String.fromCharCode(65 + j) + '</span>' + it.o[j] + '</button>'
+    ).join('') + '</div>' +
+    nav(v.ok, lseq[L.k + 1]?.summary ? 'See part summary →' : '') + '</div>';
+  if (v.p != null) {
+    let f = $('feedback');
+    f.className = 'note ' + (v.ok ? 'good' : 'warn');
+    f.innerHTML = '<b>' + (v.ok ? 'That’s right.' : 'Not quite.') + '</b> ' + (v.ok ? it.why : it.hint + ' Try another option.');
+  }
+}
+
+/* Main render for Guided Lesson (no duplicate question text, step progress rail, better feedback) */
+function render() {
+  $('lessonbtn').setAttribute('aria-pressed', slide < 0 && !langMode);
+  $('quickbtn').setAttribute('aria-pressed', slide >= 0);
+  $('langbtn').setAttribute('aria-pressed', langMode);
+  $('nav').hidden = false;
+  $('guide').hidden = slide >= 0;
+  updateBadges();
+  if (langMode) return showLang();
+  if (slide >= 0) return showSlides();
+  save();
+  let i = state.i, l = lessons[i], r = state.r[i], a = $('app');
+  $('guide').textContent = teacher ? 'Back to practice' : 'How to practise';
+  $('nav').innerHTML = names.map((n, j) => {
+    const fin = state.r[j].q >= lessons[j][5].length;
+    return '<button class="' + (j === i && !teacher ? 'here' : fin ? 'done' : '') + '" onclick="go(' + j + ')">' + (fin ? '✓ ' : (j + 1) + ' ') + n + '</button>';
+  }).join('');
+  if (teacher) {
+    a.innerHTML = '<div class="paper"><small>IELTS Academic · Writing Task 1</small><h1>How to practise</h1>' +
+      '<p>Start with “The town became more / less …”. Point to a feature that proves each word. A factory suggests industry, fields suggest agriculture, and shops suggest commerce. A park may serve local people. To describe a place as more geared towards tourism, look for evidence such as a new hotel and visitor centre.</p>' +
+      '<p>Consider what several changes have in common. If a sentence covers just one label, try moving it to a detail paragraph. A single major change can still deserve a place in the overview. Other groupings are possible when the map supports them.</p>' +
+      '<p>In the final two tasks, swap time for place. Consider what distinguishes S1 from S2 and which features they share. Keep predictions separate from what the key shows.</p>' +
+      '<p>The <b>Language for maps</b> tab practises verbs for change, the passive, perfect forms and prepositions of place using the same maps. Each map in the Guided lesson follows the same learning arc: notice, verify facts, sort overview vs detail, practise structure, practise language, then write or edit.</p>' +
+      lessons.map((b, j) => '<section><small>Map ' + (j + 1) + '</small><h2>' + b[0] + '</h2>' + notes(b) +
+        '<details><summary>View map and revised answer</summary>' + maps(b) + model(b) + '</details>' +
+        '<button onclick="go(' + j + ')">Practise this map</button></section>'
+      ).join('') + '</div>';
+    return;
+  }
+  if (!l) {
+    const done = state.r.filter((v, j) => v.q >= lessons[j][5].length).length;
+    a.innerHTML = '<div class="paper"><h1>Your map notebook</h1><p>' + done + ' of 7 maps complete. Select any map above to revisit it.</p>' +
+      lessons.map((b, j) => '<h3>' + b[0] + '</h3><div style="white-space:pre-wrap" id="d' + j + '"></div><details><summary>Compare with model overview</summary><blockquote>' + (splitParas(b[9])[1] || '') + '</blockquote></details>').join('') +
+      '<div class="foot" id="resetbox">' +
+      (confirmReset
+        ? '<span class="confirmbar">Clear all saved answers? <button class="primary" onclick="doReset()">Yes, clear</button><button onclick="confirmReset=false;render()">Cancel</button></span>'
+        : '<button onclick="confirmReset=true;render()">Start again</button>') +
+      '</div></div>';
+    state.r.forEach((v, j) => $('d' + j).textContent = [v.draft, v.answers[TI_NEW]?.report].filter(Boolean).join('\n\n'));
+    return;
+  }
+  let totalSteps = l[5].length, k = r.q, q = l[5][k], v = r.answers[k] || { pick: [] }, done = !q;
+  let pct = Math.round((Math.min(k, totalSteps) / totalSteps) * 100);
+  let rail = '<div class="steprail" aria-label="Steps in this map">' +
+    l[5].map((_, idx) => {
+      const av = r.answers[idx];
+      const cls = idx === k ? 'now' : (av && (av.ok || av.open || av.end)) ? 'ok' : idx < k ? 'seen' : '';
+      return '<button class="' + cls + '" title="' + skillLabel(i, idx) + '" onclick="jumpStep(' + idx + ')">' + (av && (av.ok || av.open || av.end) ? '✓' : idx + 1) + '</button>';
+    }).join('') +
+    '<span class="slabel">' + (done ? 'Map complete' : ('Step ' + (k + 1) + ' of ' + totalSteps + ' · ' + skillLabel(i, k))) + '</span></div>';
+
+  a.innerHTML = '<small>Academic Writing Task 1 · ' + (i < 5 ? 'Changes over time' : 'Comparing locations') + ' · Map ' + (i + 1) + ' of 7</small>' +
+    '<h1>' + l[0] + '</h1>' +
+    (i === 0 && k === 0 ? '<div class="habit"><b>Exam habit (first 20 seconds):</b> Check the title, the years (1910 and 1950), and what stayed the same before writing anything.</div>' : '') +
+    (i === 5 ? '<div class="note brief"><b>Choosing the best location.</b> A new school is planned for Canterbury, and the town has to decide where to build it. The map shows the two possible sites, S1 and S2. In IELTS Task 1 you don’t pick the winner yourself. Compare the two sites (their setting, the roads and what is nearby) so that the reader has what they need to make the decision.</div>' : '') +
+    '<div class="prog" aria-label="Map progress"><i style="width:' + pct + '%"></i></div>' +
+    rail +
+    '<section id="task"></section>' +
+    '<main><aside>' + maps(l, false) + '<div class="row" id="tools"><span class="sub">' + l[1] + '</span>' +
+    (l[4].length > 1 ? '<button onclick="document.querySelector(\'.maps\').classList.toggle(\'wide\')">Switch layout</button>' : '') +
+    '</div></aside><article id="work"></article></main>' +
+    (done ? '' : '<details class="modelbox"><summary>Need to check the full structure? Model answer (try the task first)</summary>' + model(l) + '</details>');
+
+  let w = $('work');
+  if (done) {
+    $('task').innerHTML = '';
+    const modelOv = splitParas(l[9])[1] || '';
+    w.innerHTML = '<small>Map complete</small><h2>' + (i < 5 ? 'The main changes to carry away' : 'The main contrasts to carry away') + '</h2>' +
+      '<p>' + l[7] + '</p>' +
+      (r.draft
+        ? '<div class="comparegrid"><div class="comparebox"><small>Your overview</small><p id="student"></p></div><div class="comparebox modelc"><small>Model overview</small><p>' + modelOv + '</p></div></div>'
+        : '<blockquote>' + modelOv + '</blockquote>') +
+      '<div class="tipline"><b>Key points:</b> ' + l[8].join(' · ') + '</div>' +
+      '<details><summary>Read the full revised answer</summary>' + model(l) + '</details>' +
+      '<details><summary>Compare with the source notes</summary>' + notes(l) + '</details>' +
+      '<div class="row"><button onclick="redo()">Retry map</button>' +
+      '<button class="primary" onclick="go(' + (i + 1) + ')">' + (i === 6 ? 'Open my notebook →' : i === 4 ? 'Compare locations →' : names[i + 1] + ' →') + '</button></div>';
+    if (r.draft) $('student').textContent = r.draft;
+    if (i === 6 && r.answers[TI_NEW]?.report) {
+      let rep = document.createElement('details');
+      rep.innerHTML = '<summary>Your timed report</summary><p style="white-space:pre-wrap"></p>';
+      rep.querySelector('p').textContent = r.answers[TI_NEW].report;
+      w.appendChild(rep);
+    }
+    return;
+  }
+
+  /* Prompt sits cleanly in #task (not repeated inside #work!) */
+  const showHintOpen = (i < 2 || q[2] === 'timed' || q[2] === 'group' || ['tfn', 'order', 'fix', 'touch', 'light'].includes(q[2]));
+  $('task').innerHTML = '<div class="eyebrow"><small>' + skillLabel(i, k) + ' · Step ' + (k + 1) + ' of ' + totalSteps + '</small></div>' +
+    '<h2>' + q[0] + '</h2>' +
+    (showHintOpen ? '<p>' + q[1] + '</p>' : '<details><summary>Give me a hint</summary><p>' + q[1] + '</p></details>');
+
+  w.innerHTML = '<h3 class="qrep">' + q[0] + '</h3><div id="entry"></div><div id="feedback" role="status"></div><div class="row" id="actions"></div>';
+  r.answers[k] = v;
+  if (typeof q[2] === 'string') { special(q, v, r); return; }
+  if (q[2]) {
+    v.wrongPicks = v.wrongPicks || [];
+    $('entry').innerHTML = '<p class="workcue">' + (q[3].length > 1 ? 'Choose ' + q[3].length + ' answers' : 'Choose one answer') + '</p>' +
+      q[2].map((o, j) => {
+        const picked = v.pick.includes(j);
+        const cls = v.ok ? (q[3].includes(j) ? 'yes' : '') : (v.error && picked && !q[3].includes(j) ? 'no' : v.wrongPicks.includes(j) && !picked ? 'wasbad' : '');
+        return '<button class="option ' + cls + '" aria-pressed="' + picked + '" onclick="pick(' + j + ')" ' + (v.ok ? 'disabled' : '') + '><span>' + String.fromCharCode(65 + j) + '</span>' + o + '</button>';
+      }).join('');
+    if (v.ok) feedback(q[4], true);
+    else if (v.error) feedback(v.error, false);
+  } else {
+    $('entry').innerHTML = '<p class="workcue">Write your own version</p>' +
+      '<textarea aria-label="Your overview" placeholder="Overall, …" oninput="draft(this.value)"></textarea>' +
+      '<div id="count" class="sub"></div>' +
+      phraseBank(i) +
+      (v.open ? '<h3>Check your own wording</h3><p class="sub">Tick the ideas you covered. You can edit your answer above. Different wording is fine.</p>' +
+        l[8].map((s, j) => '<label><input type="checkbox" ' + (r.checks[j] ? 'checked' : '') + ' onchange="tick(' + j + ',this.checked)"> ' + s + '</label>').join('') +
+        '<details><summary>See one possible overview</summary><blockquote>' + (splitParas(l[9])[1] || '') + '</blockquote></details>' : '');
+    document.querySelector('textarea').value = r.draft;
+    draft(r.draft);
+  }
+  $('actions').innerHTML = '<button onclick="back()" ' + (!k && !i ? 'disabled' : '') + '>Back</button><span class="row">' +
+    (v.ok || v.open ? '' : '<button class="skip" onclick="skipQ()">Skip</button>') +
+    '<button class="primary" onclick="check()">' + (v.ok || v.open ? (k === totalSteps - 1 ? 'Review map' : 'Continue') + ' →' : q[2] ? 'Check answer' : 'Compare my ideas') + '</button></span>';
+  save();
+}
+
+function jumpStep(idx) { state.r[state.i].q = idx; render(); }
+function draft(s) { state.r[state.i].draft = s; if ($('count')) $('count').textContent = (s.trim() ? s.trim().split(/\s+/).length : 0) + ' words · Self-assessed'; save(); }
+function tick(j, b) { state.r[state.i].checks[j] = b; save(); }
+function feedback(s, b) { let f = $('feedback'); if (!f) return; f.className = 'note ' + (b ? 'good' : 'warn'); f.textContent = s; }
+function pick(j) {
+  let r = state.r[state.i], q = lessons[state.i][5][r.q], v = r.answers[r.q];
+  if (v.ok) return;
+  if (v.pick.includes(j)) v.pick = v.pick.filter(n => n !== j);
+  else if (q[3].length === 1) v.pick = [j];
+  else if (v.pick.length < q[3].length) v.pick.push(j);
+  else return feedback('Deselect one answer before choosing another.', false);
+  v.error = '';
+  document.querySelectorAll('.option').forEach((el, n) => { el.setAttribute('aria-pressed', v.pick.includes(n)); el.classList.remove('no'); });
+  $('feedback').textContent = '';
+  save();
+}
+function check() {
+  let i = state.i, r = state.r[i], q = lessons[i][5][r.q], v = r.answers[r.q];
+  if (!q[2] && !r.draft.trim()) return feedback('Write a sentence or two before comparing your ideas.', false);
+  if (v.open || v.ok) {
+    if (v.open && !r.checks.some(Boolean) && !v.warn) {
+      v.warn = true;
+      return feedback('Tick any idea you included, edit your sentence, or click Continue to move on.', false);
+    }
+    r.q++; render(); scrollTo(0, 0); return;
+  }
+  if (!q[2]) { v.open = true; render(); return; }
+  if (v.pick.length !== q[3].length) return feedback('Choose ' + q[3].length + ' answer' + (q[3].length === 1 ? '' : 's') + ' first.', false);
+  if (q[3].every(n => v.pick.includes(n))) v.ok = true;
+  else {
+    v.tries = (v.tries || 0) + 1;
+    v.wrongPicks = v.wrongPicks || [];
+    v.pick.forEach(p => { if (!q[3].includes(p) && !v.wrongPicks.includes(p)) v.wrongPicks.push(p); });
+    let count = v.pick.filter(n => q[3].includes(n)).length;
+    v.error = (q[3].length > 1 ? count + ' of your choices fit. ' : 'Not quite. ') +
+      (v.tries > 1 ? q[4] : q[1] + ' ' + (q[3].length === 1 ? 'Compare the remaining options with the map.' : 'Change your selection and check again.'));
+  }
+  render();
+}
+function back() { let i = state.i, r = state.r[i]; if (r.q) { r.q--; render(); } else if (i) go(i - 1); }
+function redo() { state.r[state.i] = { q: 0, answers: [], draft: '', checks: [] }; render(); }
+function doReset() {
+  confirmReset = false;
+  state.r = lessons.map(() => ({ q: 0, answers: [], draft: '', checks: [] }));
+  go(0);
+}
+function resetAll() { confirmReset = true; render(); }
+
+render();
+if(window.parent!==window && typeof ResizeObserver!=="undefined"){let prev=0;new ResizeObserver(()=>{let height=document.body.offsetHeight+12;if(prev!==height){parent.postMessage({oeMapHeight:height},'*');prev=height}}).observe(document.body)}
+
+</script>
+</body>
+</html>
