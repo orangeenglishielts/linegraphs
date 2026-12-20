@@ -87,8 +87,14 @@
       else if(P==='/ielts-writing-course'){g.push({'@type':'Course','@id':U+P+'#course',name:'Complete IELTS Writing Course (Academic)',
         description:'Every IELTS Academic Writing question type for Task 1 and Task 2, with examiner-annotated model answers, practice, timed tasks and a mock exam. Opens in early 2027.',
         provider:ORG,inLanguage:'en',
-        offers:[offer(59,'USD','Complete Course'),offer(129,'USD','Course plus feedback on 3 answers'),offer(179,'USD','Course plus feedback on 5 answers')].map(function(o){o.availability='https://schema.org/PreOrder';return o}),
+        offers:[offer(39,'USD','Complete Course (founding member pre-order)'),offer(99,'USD','Course plus feedback on 3 answers (founding member pre-order)'),offer(139,'USD','Course plus feedback on 5 answers (founding member pre-order)')].map(function(o){o.availability='https://schema.org/PreOrder';return o}),
         hasCourseInstance:{'@type':'CourseInstance',courseMode:'online',instructor:ME}})}
+      else if(P==='/free-ielts-practice'){g.push({'@type':'CollectionPage','@id':U+P+'#page',url:U+P,name:'Free IELTS practice activities',
+        description:'Free interactive IELTS practice for Writing Task 1, Writing Task 2, Speaking and topic vocabulary, made by a former IELTS examiner.',
+        isAccessibleForFree:true,inLanguage:'en-GB',publisher:ORG,author:ME,
+        mainEntity:{'@type':'ItemList',itemListElement:[['What\'s your Task 1 band? quiz','https://learn.orangeenglish.nl/quiz/'],['Free Task 1 line graphs course',U+'/free-ielts-course'],
+          ['Practise your line graph overview',U+'/blog/f/practise-your-ielts-line-graph-overview-3-interactive-activities'],['Don\'t Say Umm: an IELTS Speaking game',U+'/blog/f/dont-say-umm-an-ielts-speaking-game-for-class-or-a-study-buddy'],
+          ['F and V pronunciation practice',U+'/blog/f/f-and-v-in-english-minimal-pairs-pronunciation-practice']].map(function(x,i){return {'@type':'ListItem',position:i+1,name:x[0],url:x[1]}})}})}
       else if(P==='/ielts-preparation'){lessons.name='One-to-one IELTS preparation';lessons.serviceType='IELTS preparation lessons';g.push(lessons)}
       else if(P==='/english-tutor-amsterdam'){lessons.name='English tutor in Amsterdam';g.push(lessons)}
       else if(P==='/business-english'){lessons.name='Business English lessons';lessons.serviceType='Business English lessons';g.push(lessons)}
