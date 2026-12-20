@@ -52,8 +52,59 @@
       var st=document.createElement('style');st.id='oe-nav-all';st.textContent=css;document.head.appendChild(st);
     }
   }catch(e){}
-  fix();
+  /* Structured data (search details) for Google and AI assistants.
+     The page copy lives in GoDaddy HTML sections (iframes), so this puts the facts in the real page's <head>.
+     Lindsey's surname is deliberately left out (she doesn't want it on the website). No street address. */
+  try{
+    if(!document.getElementById('oe-site-ld')){
+      var P=location.pathname.replace(/\/+$/,'')||'/', U='https://orangeenglish.nl', ORG={'@id':U+'/#org'}, ME={'@id':U+'/about#lindsey'};
+      var g=[
+        {'@type':['EducationalOrganization','LocalBusiness'],'@id':U+'/#org',name:'Orange English',url:U+'/',
+         logo:'https://learn.orangeenglish.nl/waitlist/logo-no-ielts.png',image:'https://learn.orangeenglish.nl/waitlist/logo-no-ielts.png',
+         description:'IELTS preparation, examiner-marked IELTS Writing feedback, Speaking mock tests and English lessons, online and in Amsterdam, from a former IELTS examiner.',
+         email:'hello@orangeenglish.nl',founder:ME,foundingDate:'2017-10-27',
+         address:{'@type':'PostalAddress',addressLocality:'Amsterdam',addressCountry:'NL'},
+         areaServed:['Amsterdam','Worldwide'],priceRange:'$18 to $179',
+         sameAs:['https://www.youtube.com/@Orange-English-IELTS','https://www.instagram.com/orange_english_ielts/','https://www.facebook.com/orangeenglish123','https://www.tiktok.com/@orangeenglishielts']},
+        {'@type':'Person','@id':U+'/about#lindsey',name:'Lindsey',url:U+'/about',image:'https://learn.orangeenglish.nl/site-images/lindsey-avatar.jpg',
+         jobTitle:'IELTS teacher and former IELTS examiner',worksFor:ORG,nationality:'British',
+         knowsAbout:['IELTS','IELTS Academic Writing','IELTS Speaking','Cambridge English exams','English language teaching','Instructional design'],
+         hasCredential:['DELTA','CELTA','PGCHE (Postgraduate Certificate in Higher Education)'].map(function(n){return {'@type':'EducationalOccupationalCredential',name:n}})}
+      ];
+      var offer=function(price,cur,name,url){var o={'@type':'Offer',price:String(price),priceCurrency:cur,url:url||U+P};if(name)o.name=name;return o};
+      var lessons={'@type':'Service','@id':U+P+'#service',provider:ORG,serviceType:'English lessons',areaServed:['Amsterdam','Online'],offers:offer(60,'EUR','60-minute one-to-one lesson')};
+      if(P==='/'){g.push({'@type':'WebSite','@id':U+'/#site',name:'Orange English',url:U+'/',inLanguage:'en-GB',publisher:ORG})}
+      else if(P==='/about'){g.push({'@type':'AboutPage',url:U+'/about',mainEntity:ME,about:ORG})}
+      else if(P==='/ielts-writing-feedback'){g.push({'@type':'Service','@id':U+P+'#service',name:'IELTS Writing feedback from a former examiner',serviceType:'IELTS Writing marking and feedback',provider:ORG,areaServed:'Worldwide',
+        description:'Every error corrected, a predicted band for each criterion, a video walkthrough and worksheets on your own mistakes, within 3 working days.',
+        offers:[offer(18,'USD','Task 1'),offer(29,'USD','Task 2'),offer(39,'USD','Task 1 and Task 2')]})}
+      else if(P==='/free-ielts-course'){g.push({'@type':'Course','@id':U+P+'#course',name:'Mastering Line Graphs: free IELTS Writing Task 1 course',
+        description:'Six short chapters on IELTS Academic Writing Task 1 line graphs, with videos, practice and a timed task, from a former IELTS examiner.',
+        provider:ORG,inLanguage:'en',isAccessibleForFree:true,educationalLevel:'Intermediate to advanced',
+        offers:offer(0,'USD',null,'https://orangeenglishielts.thinkific.com/enroll/3922279?et=free'),
+        hasCourseInstance:{'@type':'CourseInstance',courseMode:'online',courseWorkload:'PT20M',instructor:ME}})}
+      else if(P==='/ielts-writing-course'){g.push({'@type':'Course','@id':U+P+'#course',name:'Complete IELTS Writing Course (Academic)',
+        description:'Every IELTS Academic Writing question type for Task 1 and Task 2, with examiner-annotated model answers, practice, timed tasks and a mock exam. Opens in early 2027.',
+        provider:ORG,inLanguage:'en',
+        offers:[offer(59,'USD','Complete Course'),offer(129,'USD','Course plus feedback on 3 answers'),offer(179,'USD','Course plus feedback on 5 answers')].map(function(o){o.availability='https://schema.org/PreOrder';return o}),
+        hasCourseInstance:{'@type':'CourseInstance',courseMode:'online',instructor:ME}})}
+      else if(P==='/ielts-preparation'){lessons.name='One-to-one IELTS preparation';lessons.serviceType='IELTS preparation lessons';g.push(lessons)}
+      else if(P==='/english-tutor-amsterdam'){lessons.name='English tutor in Amsterdam';g.push(lessons)}
+      else if(P==='/business-english'){lessons.name='Business English lessons';lessons.serviceType='Business English lessons';g.push(lessons)}
+      var ld=document.createElement('script');ld.type='application/ld+json';ld.id='oe-site-ld';
+      ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':g});document.head.appendChild(ld);
+    }
+  }catch(e){}
+  /* Give each embedded section a title for screen readers, taken from its own heading. */
+  function titles(){
+    try{[].forEach.call(document.querySelectorAll('iframe:not([title])'),function(f){
+      var h=null;try{h=f.contentDocument&&f.contentDocument.querySelector('h1,h2,h3')}catch(e){}
+      var t=h&&h.textContent.replace(/\s+/g,' ').trim();
+      if(t)f.setAttribute('title',t.slice(0,80));
+    })}catch(e){}
+  }
+  fix();titles();
   var q=null;
-  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();},150); })
+  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();},150); })
     .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
