@@ -118,6 +118,11 @@
     '/free-ielts-course':'A page from the free line graph course: an activity asking which statements to include in a Task 1 answer'
   };
   var BLOG_ALT=[
+    ['task2-opinion-cover','Cover: Band 7, 8 or 9? IELTS Writing Task 2 opinion essay on phones at school, three answers compared'],
+    ['task2-discussion-cover','Cover: Band 7, 8 or 9? IELTS Writing Task 2 discussion essay on learning to cook, three answers compared'],
+    ['task2-advantages-disadvantages-cover','Cover: Band 7, 8 or 9? IELTS Writing Task 2 advantages and disadvantages essay on free fares and fewer buses'],
+    ['task2-problem-solution-cover','Cover: Band 7, 8 or 9? IELTS Writing Task 2 problem and solution essay on repairing or replacing appliances'],
+    ['task2-two-part-cover','Cover: Band 7, 8 or 9? IELTS Writing Task 2 two-part question on the history of your home'],
     ['header-ielts-changes-2027','Cover image: IELTS changes in 2027, what\u2019s new and what stays the same'],
     ['ielts-writing-task-2-topics-2027-featured','Cover image: 15 IELTS Writing Task 2 essay topics for 2027, with opinion, discussion and problem-solution questions'],
     ['ielts-speaking-topics-2027-featured','Cover image: 15 IELTS Speaking topics to practise for 2027, with Parts 1 and 2'],
