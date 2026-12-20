@@ -97,6 +97,8 @@ p{margin:0}
 .btn{display:block; width:100%; border:0; cursor:pointer; background:var(--orange); color:var(--ink); font:700 17px var(--f-body);
   padding:17px 18px; border-radius:12px; box-shadow:0 8px 18px -10px rgba(217,98,42,.8); transition:background .15s}
 .btn:hover{background:#F67C33}
+.urgent .btn{text-align:center;text-decoration:none;margin-top:10px}
+.urgent .btn.alt{background:transparent;border:2px solid var(--orange);}
 .btn:active{translate:0 1px}
 .btn[disabled]{opacity:.55; cursor:default}
 .link{align-self:center; border:0; background:none; font:600 14px var(--f-body); color:var(--ink-soft); text-decoration:underline; cursor:pointer; padding:8px}
@@ -290,6 +292,8 @@ function result(){
      <p class="lever">Your biggest lever: <b>${CRIT[weakest].name}</b></p>
     </div>
 
+   ${urgentHTML()}
+
    <div class="card">
     <p class="eyebrow g" style="margin-bottom:14px">Your breakdown by marking criterion</p>
     <div class="lockwrap">
@@ -304,6 +308,18 @@ function result(){
   </div>`;
   if(!state.unlocked) bindForm();
   document.getElementById("redo").onclick=()=>{state.i=-1;state.ans={};state.unlocked=false;render();};
+}
+
+/* Test in the next month: point straight to marked feedback and a mock test (audit, Week 3). */
+function urgentHTML(){
+  if(state.ans.testDate!==0) return "";
+  return `<div class="card tint urgent">
+    <p class="eyebrow">Your test is less than a month away</p>
+    <h2 class="h2">Find out exactly where your marks are going</h2>
+    <p class="sub" style="margin:0 0 6px;color:var(--ink)">With a test this close, the quickest way to improve is feedback on your own writing. Send me a Task 1 or Task 2 answer and I'll mark it as a former IELTS examiner: every error corrected, a band for each criterion and a video of me going through it, within 3 working days. From $18.</p>
+    <a class="btn" href="https://orangeenglish.nl/ielts-writing-feedback" target="_top">Get your writing marked →</a>
+    <a class="btn alt" href="https://orangeenglish.nl/ielts-speaking-mock-test" target="_top">Book a Speaking mock test ($45)</a>
+   </div>`;
 }
 
 function formHTML(){
