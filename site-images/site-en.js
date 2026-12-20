@@ -178,13 +178,13 @@
       if(acc&&dec&&acc.parentElement===dec.parentElement&&(dec.compareDocumentPosition(acc)&4))dec.parentElement.insertBefore(acc,dec);
       var m=b.querySelector('[data-aid="FOOTER_COOKIE_MESSAGE_RENDERED"] span');
       if(m&&!m.querySelector('a')&&m.textContent.indexOf('privacy policy')>-1)m.innerHTML=m.innerHTML.replace('privacy policy','<a href="/privacy-policy" style="color:inherit;text-decoration:underline">privacy policy</a>');
-      var vis=b.getBoundingClientRect().height>0&&getComputedStyle(b).display!=='none'&&getComputedStyle(b).visibility!=='hidden';
-      var pb=vis?Math.ceil(b.getBoundingClientRect().height)+'px':'';
+      var br=b.getBoundingClientRect(),vis=br.height>0&&br.top<window.innerHeight-5&&br.bottom>5&&getComputedStyle(b).display!=='none'&&getComputedStyle(b).visibility!=='hidden';
+      var pb=vis?Math.ceil(br.height)+'px':'';
       if(document.body.style.paddingBottom!==pb)document.body.style.paddingBottom=pb;
     }catch(e){}
   }
   fix();titles();alts();cookie();
-  var q=null;document.addEventListener('click',function(){setTimeout(cookie,400)},true);
+  var q=null;document.addEventListener('click',function(){setTimeout(cookie,400);setTimeout(cookie,1200)},true);setTimeout(cookie,1500);setTimeout(cookie,4000);
   new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();alts();cookie();},150); })
     .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
