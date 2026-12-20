@@ -245,20 +245,28 @@ function waitSame_(cache, sk) {
 }
 
 /** Ask the model, check its feedback in code, and ask once more if a quote is not in the answer. */
-function run_(key, taskId, t, answer) {
+function prompt_(taskId, t, answer) {
   const full = FULL.indexOf(taskId) >= 0;
   const words = answer.split(/\s+/).filter(String).length;
   const min = /at least (\d+) words/i.exec(t.task);
-  const base = 'TASK\n' + t.task + '\n\nGRAPH DATA (exact)\n' + t.data + '\n\nWHAT THIS EXERCISE ASKS FOR\n' + t.ask +
+  return 'TASK\n' + t.task + '\n\nGRAPH DATA (exact)\n' + t.data + '\n\nWHAT THIS EXERCISE ASKS FOR\n' + t.ask +
     (min ? '\n\nLENGTH\nThis answer has ' + words + ' words. The task asks for at least ' + min[1] + '.' : '') +
     '\n\n<answer>\n' + answer + '\n</answer>\n\n' +
     (full ? FULL_RULES + '\n' + FULL_TONE[taskId] + '\n\n' + FULL_SCHEMA : SHORT_RULES + '\n\n' + SHORT_SCHEMA);
+}
+
+function retryNote_(bad) {
+  return '\n\nIMPORTANT: In a first attempt, these quotes were not in the answer word for word: ' +
+    bad.map(function (q) { return '"' + q + '"'; }).join('; ') + '. Copy every quote exactly from the answer, and praise only what the answer says.';
+}
+
+function run_(key, taskId, t, answer) {
+  const base = prompt_(taskId, t, answer);
   const usage = { input_tokens: 0, output_tokens: 0 };
   let res = callClaude_(key, base), fb = res.text ? parse_(res.text, answer) : null, tries = 1;
   addUsage_(usage, res);
   if (fb && !fb.off_topic && fb.badQuotes.length) {
-    const again = callClaude_(key, base + '\n\nIMPORTANT: In a first attempt, these quotes were not in the answer word for word: ' +
-      fb.badQuotes.map(function (q) { return '"' + q + '"'; }).join('; ') + '. Copy every quote exactly from the answer, and praise only what the answer says.');
+    const again = callClaude_(key, base + retryNote_(fb.badQuotes));
     addUsage_(usage, again); tries = 2;
     const fb2 = again.text ? parse_(again.text, answer) : null;
     if (fb2) { fb = fb2; res = again; }
@@ -551,6 +559,65 @@ function testRegression2() { regression_(6, 10); }
 function testRegression3() { regression_(11, 15); }
 function testRegression4() { regression_(16, 20); }
 function testRegression5() { regression_(21, 25); }
+
+/** All 25 at once: the model is asked in parallel (UrlFetchApp.fetchAll), with the same checks and quote retry as live. About two minutes. */
+function testRegressionAll() {
+  const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  const rows = ss.getSheetByName('Log').getRange(2, 1, 25, 8).getValues();
+  const items = rows.map(function (r, i) {
+    const taskId = String(r[1]), t = TASKS[taskId], answer = answerText_(t, fieldsFromLog_(t, String(r[4])));
+    return { n: i + 1, r: r, taskId: taskId, t: t, answer: answer, prompt: prompt_(taskId, t, answer), usage: { input_tokens: 0, output_tokens: 0 }, tries: 1 };
+  });
+  const ask = function (list, extra) {
+    const reqs = list.map(function (it) {
+      return { url: 'https://api.anthropic.com/v1/messages', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+        payload: JSON.stringify({ model: MODEL, max_tokens: 12000, system: SYSTEM, thinking: { type: 'adaptive' }, output_config: { effort: 'high' },
+          messages: [{ role: 'user', content: it.prompt + (extra ? extra(it) : '') }] }) };
+    });
+    const out = [];
+    for (let i = 0; i < reqs.length; i += 10) out.push.apply(out, UrlFetchApp.fetchAll(reqs.slice(i, i + 10)));
+    out.forEach(function (res, i) {
+      const it = list[i], code = res.getResponseCode();
+      if (code !== 200) { it.code = code; return; }
+      const body = JSON.parse(res.getContentText());
+      addUsage_(it.usage, { usage: body.usage });
+      const text = (body.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
+      const fb = parse_(text, it.answer);
+      if (fb) { it.fb = fb; it.code = 200; }
+    });
+  };
+  ask(items);
+  const redo = items.filter(function (it) { return it.fb && !it.fb.off_topic && it.fb.badQuotes.length; });
+  redo.forEach(function (it) { it.tries = 2; it.bad = it.fb.badQuotes; });
+  if (redo.length) ask(redo, function (it) { return retryNote_(it.bad); });
+  items.forEach(function (it) {
+    const r = it.fb ? { fb: it.fb, out: build_(it.taskId, it.t, it.fb), res: { code: 200, usage: it.usage, tries: it.tries } } : { out: null, res: { code: it.code || 'no reply', usage: it.usage } };
+    writeRegression_(ss, it.n, it.r, it.taskId, it.answer, r);
+  });
+}
+
+function writeRegression_(ss, n, r, taskId, answer, res) {
+  let sh = ss.getSheetByName('Old vs new');
+  if (!sh) {
+    sh = ss.insertSheet('Old vs new');
+    sh.appendRow(['Test', 'Run (UTC)', 'Instructions version', 'Task', 'Answer', 'Old: what works', 'Old: comments', 'Old: try next',
+      'New: band', 'New: criteria', 'New: what works', 'New: points', 'New: polish your writing', 'New: try next', 'New: fix it yourself',
+      'Off topic', 'All points from the model', 'Asked twice', 'Cost (USD)', 'New: JSON']);
+    sh.setFrozenRows(1);
+  }
+  const o = res.out, u = (res.res && res.res.usage) || {};
+  const list = function (a) { return (a || []).map(function (p) { return (p.title ? p.title + ': ' : '') + (p.quote ? '"' + p.quote + '": ' : '') + p.comment; }).join('\n\n'); };
+  sh.appendRow([n, Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyy-MM-dd HH:mm'), INSTRUCTIONS_VERSION, taskId, answer,
+    r[5], r[6], r[7],
+    o ? o.band : '', o && o.criteria ? ['Task Achievement: ' + o.criteria.ta, 'Coherence and Cohesion: ' + o.criteria.cc, 'Lexical Resource: ' + o.criteria.lr, 'Grammatical Range and Accuracy: ' + o.criteria.gra].join('\n') : '',
+    o ? o.good : 'FAILED ' + ((res.res && res.res.code) || ''), o ? list(o.points) : '', o ? list(o.polish) : '', o ? o.next : '',
+    o ? (o.fixes || []).map(function (f) { return f.text + ' => ' + f.answers.join(' / '); }).join('\n') : '',
+    o && o.off_topic ? 'yes' : 'no', o ? commentsText_(res.fb, o) : '', res.res && res.res.tries > 1 ? 'yes' : 'no',
+    Math.round((Number(u.input_tokens || 0) * PRICE.input + Number(u.output_tokens || 0) * PRICE.output) / 1e6 * 1e6) / 1e6,
+    o ? JSON.stringify(o).slice(0, 45000) : '']);
+}
 
 function regression_(from, to) {
   const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
