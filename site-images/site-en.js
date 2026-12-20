@@ -103,8 +103,61 @@
       if(t)f.setAttribute('title',t.slice(0,80));
     })}catch(e){}
   }
-  fix();titles();
+  /* Alt text for images that GoDaddy gives no alt box for (section images) and blog images uploaded without one. */
+  var PAGE_ALT={
+    '/business-english':'Example Business English lesson card on disagreeing politely in meetings, with phrases to avoid and better ones to use',
+    '/ielts-preparation':'Example IELTS Writing feedback with a band for each criterion: Task response 7, Coherence and cohesion 7, Lexical resource 6.5, Grammatical range and accuracy 5.5',
+    '/free-ielts-course':'A page from the free line graph course: an activity asking which statements to include in a Task 1 answer'
+  };
+  var BLOG_ALT=[
+    ['header-ielts-changes-2027','Cover image: IELTS changes in 2027, what\u2019s new and what stays the same'],
+    ['ielts-writing-task-2-topics-2027-featured','Cover image: 15 IELTS Writing Task 2 essay topics for 2027, with opinion, discussion and problem-solution questions'],
+    ['ielts-speaking-topics-2027-featured','Cover image: 15 IELTS Speaking topics to practise for 2027, with Parts 1 and 2'],
+    ['f-and-v-cover','F and V pronunciation practice: top teeth on the bottom lip, with the minimal pairs fan, van, safe and save'],
+    ['ielts-speaking-game-dont-say-umm','Cover image: Don\u2019t Say \u201cUmm\u201d, a fluency game for class or a study buddy'],
+    ['blob-b24de09','A bright Amsterdam study with a laptop, an orange chair and a canal view'],
+    ['IELTS Courses amsterdam and online','A desk with a laptop and an orange chair by a window overlooking an Amsterdam canal'],
+    ['stock/6211','A budget spreadsheet with charts, a calculator and a pen'],
+    ['Cambridge exam preparation','A student studying at a desk with books'],
+    ['orange-english-speaking-part-2','IELTS Speaking Part 2: how to keep talking for two minutes, a simple plan for the long turn'],
+    ['Conversational English Amsterdam','Three people chatting in English over coffee and laptops in a bright Amsterdam room'],
+    ['orange-english-true-false-not-given','IELTS Reading True, False, Not Given: why it catches everyone out'],
+    ['orange-english-task-2-essay-types','IELTS Writing Task 2: how to recognise all five essay types'],
+    ['orange-english-academic-or-general','IELTS Academic or General Training: which test do you need?'],
+    ['orange-english-band-score-calculation','How your IELTS band score is calculated and rounded'],
+    ['ielts practice with buddy 1','Two people practising an IELTS Speaking test together at a table'],
+    ['Practice IELTS with a buddy','A study buddy plays the examiner in a practice IELTS Speaking test'],
+    ['on location business english training-6c3a730','A Business English trainer working one-to-one with a client in an Amsterdam office'],
+    ['on location business english training amsterd','A professional at a desk in an Amsterdam office with a canal view'],
+    ['articles in IELTS 1','A notebook and pen with the title Using Articles (a, an, the) Accurately in IELTS Writing'],
+    ['a the zero article ielts writing 2','Abstract glass shapes standing for a, an, the and the zero article'],
+    ['Mastering prepositions for IELTS writing task','A laptop showing an article on prepositions for describing data in IELTS Writing Task 1'],
+    ['Line graphs IELTS 3','A laptop on a desk showing a rising line graph'],
+    ['Line graphs IELTS','A simple line graph drawn over a bar chart'],
+    ['of or in prepositions IELTS data','Two glass jars filled to different levels, showing proportions'],
+    ['7 mistakes with business english','Cover image: 7 mistakes you\u2019re making with Business English and how to fix them'],
+    ['business english confidence','Two professionals talking in a meeting'],
+    ['business english clarity','A phone showing the word Clarity beside notes on a desk'],
+    ['modal verbs ielts 1','A student at a laptop working on IELTS Writing Task 2']
+  ];
+  function alts(){
+    try{
+      var P2=location.pathname.replace(/\/+$/,''),pa=PAGE_ALT[P2];
+      if(pa)[].forEach.call(document.querySelectorAll('img[data-aid="FLEX_IMG"]'),function(i){if(!(i.getAttribute('alt')||'').trim())i.setAttribute('alt',pa)});
+      if(/^\/blog\/f\//.test(P2)){
+        var h=document.querySelector('[data-ux=BlogMainHeading]'),tt=h?h.textContent.trim():'';
+        [].forEach.call(document.querySelectorAll('[data-ux=BlogContent] img'),function(i){
+          if((i.getAttribute('alt')||'').trim())return;
+          var s='';try{s=decodeURIComponent(i.getAttribute('src')||i.currentSrc||'')}catch(e){s=i.getAttribute('src')||''}
+          var a='';for(var k=0;k<BLOG_ALT.length;k++){if(s.indexOf(BLOG_ALT[k][0])>-1){a=BLOG_ALT[k][1];break}}
+          if(!a&&tt)a='Illustration for '+tt;
+          if(a)i.setAttribute('alt',a);
+        });
+      }
+    }catch(e){}
+  }
+  fix();titles();alts();
   var q=null;
-  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();},150); })
+  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();alts();},150); })
     .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
