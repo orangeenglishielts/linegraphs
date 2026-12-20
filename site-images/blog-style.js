@@ -541,7 +541,7 @@ function run(){
   [].forEach.call(d.querySelectorAll('h1'),function(h){if(h.classList.contains('oe-title'))return;var p=d.createElement('p');if(outer.contains(h)&&/^Orange English Blog$/.test(h.textContent.trim()))p.style.setProperty('display','none','important');p.className=h.className;p.innerHTML=h.innerHTML;h.replaceWith(p)});
   var t=outer.querySelector('[data-ux=BlogMainHeading]');
   if(t&&t.tagName!=='H1'){var h1=d.createElement('h1');[].forEach.call(t.attributes,function(a){h1.setAttribute(a.name,a.value)});h1.classList.add('oe-title');h1.innerHTML=t.innerHTML;t.replaceWith(h1)}
-  var pb=outer.querySelector('[data-ux=BlogContent]'),pc=outer.querySelector('[data-aid=RSS_POST_CATEGORIES]');if(pb&&w.oeDrills)w.oeDrills();if(pb){fixLinks(pb);consult(pb,((pc?pc.textContent:'')+' '+(t0()?t0().textContent:'')+' '+w.location.pathname).toLowerCase());embeds(pb);options(pb);labels(pb);quiz(pb);annot(pb);if(n>=3){panels(pb);toc(pb)}}if(pb)share(pb);if(pb&&t0())addCta(pb,(pc?pc.textContent:'').toLowerCase(),(t0().textContent||'').toLowerCase());
+  var pb=outer.querySelector('[data-ux=BlogContent]'),pc=outer.querySelector('[data-aid=RSS_POST_CATEGORIES]');if(pb&&w.oeDrills)w.oeDrills();if(pb){fixLinks(pb);consult(pb,((pc?pc.textContent:'')+' '+(t0()?t0().textContent:'')+' '+w.location.pathname).toLowerCase());embeds(pb);options(pb);labels(pb);quiz(pb);annot(pb);if(n>=3){panels(pb);toc(pb)}sp27(pb)}if(pb)share(pb);if(pb&&t0())addCta(pb,(pc?pc.textContent:'').toLowerCase(),(t0().textContent||'').toLowerCase());
   if(pb)rights(pb);
   if(pb){byline();bio(pb);schema(pb)}
   if(!top0){top0=1;w.scrollTo(0,0)}
@@ -619,6 +619,21 @@ function embeds(pb){
     f.style.height=Math.max(260,Math.round((box.clientWidth||700)*0.6)+50)+'px';
     w.addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.oeH5P&&e.data.height>100)f.style.height=Math.min(1400,e.data.height)+'px'});
   })}
+/* The four 2027 Speaking/topic posts overlap in Google, so each one names its own job and links to the others (audit, Month 2). */
+function sp27(pb){
+  if(d.querySelector('.oe-sp27'))return;
+  var P=[
+    ['ielts-speaking-topics-for-2027-15-topics-with-vocabulary','The main guide','15 IELTS Speaking topics for 2027, with the vocabulary for each'],
+    ['ielts-speaking-questions-2027-a-former-examiners-guide','Parts 1, 2 and 3','How each part of the Speaking test works, and how to practise answers that sound natural'],
+    ['ielts-speaking-part-2-cue-cards-for-2027-15-topics-to-practise','Part 2 only','15 cue cards to practise the two-minute talk, with a planning method'],
+    ['which-ielts-topics-could-come-up-in-2027-11-ideas-to-practise','Writing and Speaking','11 topics that could come up in 2027, with Task 2 and Part 3 practice questions']
+  ];
+  var slug=w.location.pathname.split('/').pop(),me=-1;P.forEach(function(x,i){if(x[0]===slug)me=i});if(me<0)return;
+  if(!d.getElementById('oe-sp27-css')){var c=d.createElement('style');c.id='oe-sp27-css';c.textContent='.oe-sp27{margin:28px 0;padding:18px 20px;border:1px solid #E6DCCD;border-radius:18px;background:#FBF7F0}.oe-sp27 .k{margin:0 0 4px!important;font-size:12.5px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A5A3C!important}.oe-sp27 h3{margin:0 0 10px!important;font-family:Fraunces,Georgia,serif;font-size:20px!important}.oe-sp27 ul{margin:0!important;padding:0!important;list-style:none!important}.oe-sp27 li{margin:0 0 10px!important;font-size:15.5px!important;line-height:1.45!important}.oe-sp27 li b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#B4501A}.oe-sp27 a{color:#C4521E!important;font-weight:700}.oe-sp27 .me{color:#6b6259}';d.head.appendChild(c)}
+  var b=d.createElement('aside');b.className='oe-sp27';b.setAttribute('aria-label','IELTS Speaking 2027 guides');
+  b.innerHTML='<p class="k">IELTS Speaking 2027</p><h3>My four guides, and what each one is for</h3><ul>'+P.map(function(x,i){return '<li><b>'+x[1]+'</b>'+(i===me?'<span class="me">'+x[2]+' (you\u2019re reading this one)</span>':'<a href="/blog/f/'+x[0]+'">'+x[2]+'</a>')+'</li>'}).join('')+'</ul>';
+  pb.appendChild(b);
+}
 function share(pb){
   if(d.querySelector('.oe-share'))return;
   if(!d.getElementById('oe-share-css')){var c=d.createElement('style');c.id='oe-share-css';c.textContent='.oe-share{margin:32px 0 8px;padding:18px 20px;border:1px solid #E6DCCD;border-radius:18px;background:#FFFDF8;font-family:inherit}.oe-share p{margin:0 0 12px!important;font-weight:700;font-size:16px;color:#292929}.oe-share div{display:flex;flex-wrap:wrap;gap:10px}.oe-share a,.oe-share button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #292929;background:#fff;color:#292929!important;font-family:inherit;font-size:15px;font-weight:600;line-height:1;text-decoration:none!important;cursor:pointer}.oe-share a:hover,.oe-share button:hover{background:#292929;color:#FBF7F0!important}.oe-share svg{width:18px;height:18px;flex:none}';d.head.appendChild(c)}
