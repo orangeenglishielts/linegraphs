@@ -157,6 +157,7 @@
     try{
       var P2=location.pathname.replace(/\/+$/,''),pa=PAGE_ALT[P2];
       if(pa)[].forEach.call(document.querySelectorAll('img[data-aid="FLEX_IMG"]'),function(i){if(!(i.getAttribute('alt')||'').trim())i.setAttribute('alt',pa)});
+      [].forEach.call(document.querySelectorAll('img'),function(i){if(!(i.getAttribute('alt')||'').trim()&&/lindsey-hero/.test(i.getAttribute('src')||i.currentSrc||''))i.setAttribute('alt','Lindsey, a former IELTS examiner and the teacher behind Orange English')});
       if(/^\/blog\/f\//.test(P2)){
         var h=document.querySelector('[data-ux=BlogMainHeading]'),tt=h?h.textContent.trim():'';
         [].forEach.call(document.querySelectorAll('[data-ux=BlogContent] img'),function(i){
@@ -169,8 +170,21 @@
       }
     }catch(e){}
   }
-  fix();titles();alts();
-  var q=null;
-  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();alts();},150); })
+  function cookie(){
+    try{
+      var b=document.querySelector('[data-aid="FOOTER_COOKIE_BANNER_RENDERED"]');
+      if(!b){if(document.body.style.paddingBottom)document.body.style.paddingBottom='';return}
+      var acc=b.querySelector('[data-aid="FOOTER_COOKIE_CLOSE_RENDERED"]'),dec=b.querySelector('[data-aid="FOOTER_COOKIE_DECLINE_RENDERED"]');
+      if(acc&&dec&&acc.parentElement===dec.parentElement&&(dec.compareDocumentPosition(acc)&4))dec.parentElement.insertBefore(acc,dec);
+      var m=b.querySelector('[data-aid="FOOTER_COOKIE_MESSAGE_RENDERED"] span');
+      if(m&&!m.querySelector('a')&&m.textContent.indexOf('privacy policy')>-1)m.innerHTML=m.innerHTML.replace('privacy policy','<a href="/privacy-policy" style="color:inherit;text-decoration:underline">privacy policy</a>');
+      var vis=b.getBoundingClientRect().height>0&&getComputedStyle(b).display!=='none'&&getComputedStyle(b).visibility!=='hidden';
+      var pb=vis?Math.ceil(b.getBoundingClientRect().height)+'px':'';
+      if(document.body.style.paddingBottom!==pb)document.body.style.paddingBottom=pb;
+    }catch(e){}
+  }
+  fix();titles();alts();cookie();
+  var q=null;document.addEventListener('click',function(){setTimeout(cookie,400)},true);
+  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();alts();cookie();},150); })
     .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
