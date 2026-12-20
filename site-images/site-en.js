@@ -20,7 +20,8 @@
       var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
       while((n=w.nextNode())){
         var t=n.nodeValue.trim();
-        if(NL) continue;
+        /* Dutch pages keep their Dutch text, but the menu is English everywhere, so its 'Meer' still becomes 'More'. */
+        if(NL && !(t==='Meer'||t==='MEER')) continue;
         if(MAP[t]) n.nodeValue=n.nodeValue.replace(t,MAP[t]);
         else if(/^Bijlagen \(\d+\)$/.test(t)) n.nodeValue=n.nodeValue.replace('Bijlagen','Attachments');
         else if(MON.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(MON,function(m,dd,mm,yy){return dd+' '+MM[mm.toLowerCase()]+' '+yy});
