@@ -101,7 +101,24 @@
       navigator.sendBeacon(URL_, new Blob([JSON.stringify({ action: 'save', email: who.email, code: who.code, state: collect(), summary: summary() })], { type: 'text/plain' }));
     }
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+  /* Visit days: one entry for each day the book is opened (Amsterdam dates, e.g. "2026-12-22"),
+     saved with the rest of the progress so we can see how many students return and how often. */
+  const VISITS = NS + 'visits';
+  function today() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function days(v) { try { const a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function joinDays(a, b) { return JSON.stringify(Array.from(new Set(days(a).concat(days(b)))).sort().slice(-400)); }
+  function noteVisit() {
+    try {
+      const had = days(ls.getItem(VISITS)), d = today();
+      if (had.indexOf(d) < 0) ls.setItem(VISITS, joinDays(JSON.stringify(had), JSON.stringify([d])));
+    } catch (e) {}
+  }
+  noteVisit();
+  if (ls.getItem('oe-sync-restored')) soon(); // just loaded from another device: send today's visit back too
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else noteVisit(); });
   window.addEventListener('pagehide', flush);
 
   const WORK = /^(d1-|d2-|a-|t-|w-|sc-|mt-|stage-|can-|journal|results|cert|goal|fb-|bm)/;
@@ -119,6 +136,8 @@
       if (!r.ok) return r;
       setId({ email, code: normCode(code), savedAt: r.savedAt });
       const local = collect(), remote = r.state || {};
+      // Visit days from both devices are added together, and never cause a reload by themselves.
+      if (!switching) { const v = joinDays(local[VISITS], remote[VISITS]); set(VISITS, v); local[VISITS] = v; remote[VISITS] = v; }
       // Never lose work: start from whichever side has more real work on it, then add anything only the other side has.
       const work = st => Object.keys(st).filter(isWork).length;
       const base = switching || work(remote) >= work(local) ? remote : local;
