@@ -2941,7 +2941,7 @@ STAGED.forEach(id=>{const o=C.ACTS[id],el=$(`[data-act="${id}"]`);if(!o||!el||(o
   let stage=Math.min(S.get('stage-'+id,0),end);if(o.order)tas.forEach((t,k)=>{if(k>stage&&t.value.trim())stage=k});
   f1.insertAdjacentHTML('beforebegin',`<p class="small stagenote">One part at a time. <a href="#" class="showall">Show all parts at once</a></p>`);
   let tip=null;if(o.steps){tip=document.createElement('p');tip.className='steptip';tip.setAttribute('aria-live','polite');tip.style.cssText='margin:12px 0 4px';f1.before(tip)}
-  let sb=null;if(o.starter){const st=tas[flds.findIndex(f=>f.k===o.starter.k)];sb=document.createElement('button');sb.type='button';sb.className='chip starter';sb.textContent='Give me a start';sb.style.margin='6px 0';st.before(sb);
+  let sb=null;if(o.starter){const st=tas[flds.findIndex(f=>f.k===o.starter.k)];sb=document.createElement('button');sb.type='button';sb.className='chip starter';sb.textContent='Start the sentence for me';sb.style.margin='6px 0';st.before(sb);
     const vis=()=>{sb.hidden=!!st.value.trim()};st.addEventListener('input',vis);sb.onclick=()=>{st.value=o.starter.t;st.dispatchEvent(new Event('input',{bubbles:true}));st.focus();st.setSelectionRange(st.value.length,st.value.length)};vis()}
   const nexts=flds.slice(1).map((f,k)=>{const b=document.createElement('div');b.className='stagenext';b.innerHTML=`<button type="button" class="btn ghost">Next: ${esc(f.label.split(':')[0])} →</button><span class="small hint" aria-live="polite"></span>`;wcs[k].after(b);return b});
   const show=()=>{flds.forEach((f,k)=>{const on=k<=stage;[labs[k],tas[k],wcs[k]].forEach(x=>{if(x)x.hidden=!on});if(nexts[k])nexts[k].hidden=k!==stage});if(row)row.hidden=stage<end;
