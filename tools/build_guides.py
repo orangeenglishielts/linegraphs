@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build plain-HTML copies of the Orange English Task 1 blog posts.
+"""Build plain-HTML copies of the Orange English IELTS Writing and Speaking blog posts.
 
 GoDaddy loads post text with JavaScript, which many AI crawlers do not run.
 Each copy here is ordinary HTML and names the original post as its canonical URL.
@@ -14,10 +14,22 @@ import xml.etree.ElementTree as ET
 SITE = "https://orangeenglish.nl"
 HOME = "https://learn.orangeenglish.nl/guides/"
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "guides")
-INCLUDE = re.compile(r"task 1|line graph|bar chart|pie chart", re.I)
+# Heading on the guides page, and the post titles that belong under it (first match wins)
+GROUPS = [
+    ("IELTS Writing Task 1", re.compile(r"task 1|line graph|bar chart|pie chart", re.I)),
+    ("IELTS Writing Task 2", re.compile(r"task 2|essay|develop ideas|ielts arguments", re.I)),
+    ("IELTS Speaking", re.compile(r"ielts.*speaking|speaking.*(ielts|test|score)|topics could come up", re.I)),
+]
 EXCLUDE = re.compile(r"english gym", re.I)
 UA = "Mozilla/5.0 (compatible; OrangeEnglishGuidesBuilder/1.0)"
 E = html.escape
+
+
+def group_of(title):
+    """Heading for this title, or None if the post doesn't get a guide."""
+    if EXCLUDE.search(title):
+        return None
+    return next((name for name, pattern in GROUPS if pattern.search(title)), None)
 
 
 def get(url):
@@ -172,12 +184,12 @@ input[type=email]{flex:1 1 220px;min-width:0;padding:14px 18px;border-radius:999
 .d h2{color:#2F6A40}.d{outline:0}.b{display:inline-block;background:#C4521E;color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px}.er{color:#A3361A;font-size:14px;margin:8px 0 0}[hidden]{display:none!important}
 @media(max-width:520px){h1{font-size:31px}h2{font-size:24px}}"""
 
-SIGNUP = """<section class="c"><h2>Get the free line graphs course</h2><p>Six short chapters with videos and practice, from a former IELTS examiner.</p>
-<form action="https://gem.godaddy.com/signups/subscribe/5cdfe95f1e574a818971f13fe0557ea2" method="post" target="_blank"><div class="r"><label class="h" for="e">Email address</label><input id="e" name="signup[email]" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Send me the free course</button></div>
-<div class="h" aria-hidden="true"><input type="text" name="d55f345b6aaa74773d072714bd2e52e0" tabindex="-1" autocomplete="off"><input type="checkbox" name="beacon" tabindex="-1"></div>
-<p class="er" id="er" hidden></p><small>Free, no card needed. I never share your email, and you can unsubscribe any time.</small></form>
-<div class="d" id="d" hidden tabindex="-1"><h2>Nearly done! Check your inbox</h2><p>Click the link in the email I\u2019ve just sent you to confirm your place. Can\u2019t see it? Look in your spam or promotions folder.</p><p>While you wait, find out where you are now:</p><a class="b" href="https://learn.orangeenglish.nl/quiz/">Take the Task 1 band quiz</a></div></section>
-<script>(function(){var f=document.querySelector('.c form'),d=document.getElementById('d'),er=document.getElementById('er'),m=document.getElementById('e');f.noValidate=true;f.addEventListener('submit',function(x){x.preventDefault();var v=m.value.trim();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)){er.textContent='Check your email address, for example name@gmail.com.';er.hidden=false;return}er.hidden=true;var q=[],i,el;for(i=0;i<f.elements.length;i++){el=f.elements[i];if(!el.name||(el.type==='checkbox'&&!el.checked))continue;q.push(encodeURIComponent(el.name)+'='+encodeURIComponent(el.value))}var cb='oecb'+Date.now(),s=document.createElement('script'),fin=false;function fb(){if(fin)return;fin=true;HTMLFormElement.prototype.submit.call(f)}window[cb]=function(r){if(fin)return;if(r&&r.success){fin=true;f.hidden=true;f.previousElementSibling.hidden=true;f.previousElementSibling.previousElementSibling.hidden=true;d.hidden=false;d.focus()}else fb()};s.onerror=fb;setTimeout(fb,8000);s.src=f.action+'.json?callback='+cb+'&'+q.join('&');document.body.appendChild(s)})})();</script>"""
+SIGNUP = """<section class="c"><div id="sf"><h2>Get the free line graphs course</h2><p>Six short chapters with videos and practice, from a former IELTS examiner.</p>
+<form id="f" action="https://app.kit.com/forms/10193083/subscriptions" method="post" target="_blank"><div class="r"><label class="h" for="e">Email address</label><input id="e" name="email_address" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" id="btn">Send me the free course</button></div>
+<p class="er" id="er" role="alert" hidden></p><small>Free, no card needed. By joining you agree to my <a href="https://orangeenglish.nl/privacy-policy">privacy policy</a>. I never share your email, and you can unsubscribe any time.</small></form></div>
+<div class="d" id="d" hidden tabindex="-1"><h2>You\u2019re in!</h2><p>The course is open, so you can start now. On the next page, sign up with Google (no new password) or your email. Your practice pack is in your inbox too.</p><a class="b" href="https://orangeenglishielts.thinkific.com/courses/mastering-line-graphs">Start the free course</a></div></section>
+<script>(function(){var f=document.getElementById('f'),d=document.getElementById('d'),er=document.getElementById('er'),m=document.getElementById('e'),b=document.getElementById('btn'),label=b.textContent;f.noValidate=true;function say(t){er.textContent=t;er.hidden=false;b.disabled=false;b.textContent=label}
+f.addEventListener('submit',function(x){x.preventDefault();var v=m.value.trim();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)){say('Check your email address, for example name@gmail.com.');m.focus();return}er.hidden=true;b.disabled=true;b.textContent='Sending\u2026';var fd=new FormData(),fin=false;fd.append('email_address',v);fd.append('referrer',location.href);function fb(){if(fin)return;fin=true;HTMLFormElement.prototype.submit.call(f);say('Opening the sign-up in a new tab\u2026')}var t=setTimeout(fb,12000);fetch(f.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(r){if(fin)return;fin=true;clearTimeout(t);if(r&&r.status==='success'){document.getElementById('sf').hidden=true;d.hidden=false;d.focus()}else say('Something went wrong. Check your email address and try again.')}).catch(function(){clearTimeout(t);fb()})})})();</script>"""
 
 
 def shell(title, desc, canonical, logo, main, schema):
@@ -197,7 +209,7 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     for link, title, desc in all_posts():
-        if title is not None and (not INCLUDE.search(title) or EXCLUDE.search(title)):
+        if title is not None and not group_of(title):
             continue
         slug = slug_of(link)
         try:
@@ -207,7 +219,7 @@ def main():
                 title, desc = head(page)
                 if not title:
                     raise ValueError("no title")
-                if not INCLUDE.search(title) or EXCLUDE.search(title):
+                if not group_of(title):
                     continue
             desc = desc[:155]
             info = post_data(page)
@@ -242,13 +254,19 @@ def main():
     if len(made) < 5:
         shutil.rmtree(tmp, ignore_errors=True)
         sys.exit(f"Only {len(made)} guides built, keeping the existing pages")
-    items = "\n".join(f'<li><a href="{s}/">{E(t)}</a><br><span class="m">{E(d)}</span></li>' for t, s, d in made)
-    title = "IELTS Academic Writing Task 1 Guides | Orange English"
-    desc = "Free IELTS Academic Writing Task 1 guides on line graphs, bar charts, pie charts, maps and overviews, from a former IELTS examiner."
+    lists = []
+    for name, _ in GROUPS:
+        items = "\n".join(f'<li><a href="{s}/">{E(t)}</a><br><span class="m">{E(d)}</span></li>'
+                          for t, s, d in made if group_of(t) == name)
+        if items:
+            lists.append(f'<h2>{E(name)}</h2>\n<ul class="g">\n{items}\n</ul>')
+    title = "Free IELTS Writing and Speaking Guides | Orange English"
+    desc = "Free IELTS guides to Academic Writing Task 1, Writing Task 2 and Speaking, written by a former IELTS examiner."
     schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": HOME,
               "publisher": {"@type": "EducationalOrganization", "name": "Orange English", "url": SITE + "/"}}
-    page = ('<h1>IELTS Writing Task 1 guides</h1><p>Free guides to IELTS Academic Writing Task 1, written by Lindsey, a former IELTS examiner and '
-            f'founder of <a href="{SITE}/">Orange English</a>.</p>\n<ul class="g">\n{items}\n</ul>')
+    page = ('<h1>Free IELTS Writing and Speaking guides</h1><p>Free guides to IELTS Academic Writing Task 1, Writing Task 2 and Speaking, '
+            'written by Lindsey, a former IELTS examiner and '
+            f'founder of <a href="{SITE}/">Orange English</a>.</p>\n' + "\n".join(lists))
     with open(os.path.join(tmp, "index.html"), "w", encoding="utf-8") as f:
         f.write(shell(title, desc, HOME, "../waitlist/logo-no-ielts.png", page, schema))
     shutil.rmtree(OUT, ignore_errors=True)
