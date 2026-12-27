@@ -764,7 +764,7 @@ body.printing{background:#fff}
 @media (min-width:820px){#morebtn,#moremenu{display:none!important}}
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}/* stops iPhone zooming in when typing */
 </style>
-<script src="progress-sync.js"></script>
+<script src="trail.js"></script><script src="progress-sync.js"></script>
 <script>window.OE_GAME_NO_INTRO=1</script><script src="diag-game.js" defer></script>
 <script src="voice-input.js" defer></script>
 <script src="../site-images/oe-clarity.js" data-ask="auto" data-bottom="84"></script>
@@ -967,7 +967,7 @@ const SPREADS=[
  right:`${head('Step 3 · Practice','Explore')}<div data-act="c1-sections"></div><div data-act="c1-overall" style="margin-top:16px"></div>`},
 
 /* 4 */ {id:'c1-s4',ch:1,chLabel:P1,chTitle:CT1,title:'Chapter challenge: introduction and overview',
- left:`${head('Step 4 · Apply','Learn')}<h2>Chapter challenge</h2><p>Now put the chapter together. Write the first two parts of a Task 1 answer: the <b>introduction</b> and the <b>overview</b>.</p><div class="oe-workshop" style="padding:0;border:0;background:none"><div class="taskbox">The graph below shows the average number of hours per week that people aged 16 to 24 in one country spent watching TV and streaming video between 2008 and 2024.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</div></div>${chart('screen')}${note('Use your own sentence. Keep labels, units and dates that can\'t change without changing the meaning. You don\'t need to replace every word.').replace('class="mnote"','class="mnote" style="float:none;width:auto;margin:0 0 14px"')}<ul class="clean" style="font-size:15px"><li>Introduction: one sentence. What, who, where, when.</li><li>Overview: two sentences. ${T('overall trend','The overall trend')} of both lines and the key comparison. No figures (years are fine).</li></ul><div class="clear"></div>`,
+ left:`${head('Step 4 · Apply','Learn')}<h2>Chapter challenge</h2><p>Now put the chapter together. Look at the graph, then <b>write just one sentence: the overview</b>. After that, you’ll add the introduction.</p><div class="oe-workshop" style="padding:0;border:0;background:none"><div class="taskbox">The graph below shows the average number of hours per week that people aged 16 to 24 in one country spent watching TV and streaming video between 2008 and 2024.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</div></div>${chart('screen')}${note('Use your own sentence. Keep labels, units and dates that can\'t change without changing the meaning. You don\'t need to replace every word.').replace('class="mnote"','class="mnote" style="float:none;width:auto;margin:0 0 14px"')}<ul class="clean" style="font-size:15px"><li><b>First, the overview.</b> ${T('overall trend','The overall trend')} of both lines and the key comparison. No figures (years are fine).</li><li><b>Then the introduction.</b> One sentence: what, who, where, when.</li></ul><div class="clear"></div>`,
  right:`${head('Step 4 · Writing task','Explore')}<div data-act="c1-write"></div>`},
 
 /* 6 */ {id:'c1-review',ch:1,chLabel:P1,chTitle:CT1,title:'Chapter 1 review',
@@ -1068,7 +1068,7 @@ const ACTS={
         {t:'Overall, visitor numbers doubled over the year, peaking in August.',ok:1,why:'It compares start and end (4,000 to 8,000) and names the highest point, without detailed figures.'},
         {t:'Overall, there were 12,000 visitors a day in August.',why:'That is one detail, not the big picture. An overview summarises the main trends; detailed figures usually go in the body paragraphs.'},
         {t:'Overall, visitor numbers fell in the second half of the year.',why:'They fell after August, but the year as a whole shows growth: December was double January.'}]},
-'c1-write':{type:'write',level:'Independent',skill:'Introduction and overview',decision:'Write your introduction and overview.',prompt:'Aim for one introduction sentence and two overview sentences. Then check your writing.',
+'c1-write':{type:'write',level:'Independent',skill:'Introduction and overview',decision:'Write your overview and introduction.',order:['ov','intro'],starter:{k:'ov',t:'Overall, time spent watching television '},steps:{ov:'<b>Start with one sentence: the overview.</b> What happened to TV, and what happened to streaming? No figures needed.',intro:'<b>Now add the introduction above it.</b> One sentence: what, who, where and when. In the test, the introduction comes first.'},prompt:'You only need one sentence to begin. You can improve it later.',
   fields:[{k:'intro',label:'Introduction',rows:3,ph:'The line graph compares…'},{k:'ov',label:'Overview',rows:4,ph:'Overall,…'}],
   checks:[{t:'Your introduction names both TV and streaming.',fix:'Name both things measured in your introduction: television and streaming video.',fn:v=>/(tv|television)/i.test(v.intro)&&/stream/i.test(v.intro)},
           {t:'Your introduction says who: young people aged 16 to 24.',fix:'Say who was measured: people aged 16 to 24.',fn:v=>/(16|young|sixteen)/i.test(v.intro)},
@@ -2935,14 +2935,19 @@ document.addEventListener('click',e=>{const c=e.target.closest('.vcycle'),b=e.ta
 /* writing: one part at a time, and an optional 5-minute timer */
 const STAGED=['c1-write','c5-write','c6-practice'];
 STAGED.forEach(id=>{const o=C.ACTS[id],el=$(`[data-act="${id}"]`);if(!o||!el||(o.fields||[]).length<2||S.get('d1-'+id,null))return;
-  const f1=$('.f1',el);if(!f1)return;const labs=$$(':scope>label',f1),tas=$$(':scope>textarea',f1),wcs=$$(':scope>.wc',f1),row=f1.nextElementSibling;
-  let stage=Math.min(S.get('stage-'+id,0),o.fields.length-1);
+  const f1=$('.f1',el);if(!f1)return;const L0=$$(':scope>label',f1),T0=$$(':scope>textarea',f1),W0=$$(':scope>.wc',f1),row=f1.nextElementSibling;
+  /* o.order: the order the boxes appear in (the page itself keeps the order of a real answer) */
+  const ord=(o.order||o.fields.map(f=>f.k)).map(k=>o.fields.findIndex(f=>f.k===k)),flds=ord.map(i=>o.fields[i]),labs=ord.map(i=>L0[i]),tas=ord.map(i=>T0[i]),wcs=ord.map(i=>W0[i]),end=flds.length-1;
+  let stage=Math.min(S.get('stage-'+id,0),end);if(o.order)tas.forEach((t,k)=>{if(k>stage&&t.value.trim())stage=k});
   f1.insertAdjacentHTML('beforebegin',`<p class="small stagenote">One part at a time. <a href="#" class="showall">Show all parts at once</a></p>`);
-  const nexts=o.fields.slice(1).map((f,k)=>{const b=document.createElement('div');b.className='stagenext';b.innerHTML=`<button type="button" class="btn ghost">Next: ${esc(f.label.split(':')[0])} →</button><span class="small hint" aria-live="polite"></span>`;wcs[k].after(b);return b});
-  const show=()=>{o.fields.forEach((f,k)=>{const on=k<=stage;[labs[k],tas[k],wcs[k]].forEach(x=>{if(x)x.hidden=!on});if(nexts[k])nexts[k].hidden=k!==stage});if(row)row.hidden=stage<o.fields.length-1;
-    $('.stagenote',el).hidden=stage>=o.fields.length-1;checkMore()};
-  nexts.forEach((b,k)=>$('button',b).onclick=()=>{if(words(tas[k].value)<5){$('.hint',b).textContent=' Write a first sentence. It doesn’t need to be perfect.';return}stage=k+1;S.set('stage-'+id,stage);show();tas[stage].focus()});
-  $('.showall',el).onclick=e=>{e.preventDefault();stage=o.fields.length-1;S.set('stage-'+id,stage);show()};show()});
+  let tip=null;if(o.steps){tip=document.createElement('p');tip.className='steptip';tip.setAttribute('aria-live','polite');tip.style.cssText='margin:12px 0 4px';f1.before(tip)}
+  let sb=null;if(o.starter){const st=tas[flds.findIndex(f=>f.k===o.starter.k)];sb=document.createElement('button');sb.type='button';sb.className='chip starter';sb.textContent='Start the sentence for me';sb.style.margin='6px 0';st.before(sb);
+    const vis=()=>{sb.hidden=!!st.value.trim()};st.addEventListener('input',vis);sb.onclick=()=>{st.value=o.starter.t;st.dispatchEvent(new Event('input',{bubbles:true}));st.focus();st.setSelectionRange(st.value.length,st.value.length)};vis()}
+  const nexts=flds.slice(1).map((f,k)=>{const b=document.createElement('div');b.className='stagenext';b.innerHTML=`<button type="button" class="btn ghost">Next: ${esc(f.label.split(':')[0])} →</button><span class="small hint" aria-live="polite"></span>`;wcs[k].after(b);return b});
+  const show=()=>{flds.forEach((f,k)=>{const on=k<=stage;[labs[k],tas[k],wcs[k]].forEach(x=>{if(x)x.hidden=!on});if(nexts[k])nexts[k].hidden=k!==stage});if(row)row.hidden=stage<end;
+    if(tip)tip.innerHTML=o.steps[flds[stage].k]||'';$('.stagenote',el).hidden=stage>=end;checkMore()};
+  nexts.forEach((b,k)=>$('button',b).onclick=()=>{if(words(tas[k].value)<5||(o.starter&&flds[k].k===o.starter.k&&tas[k].value.trim()===o.starter.t.trim())){$('.hint',b).textContent=' Write a first sentence. It doesn’t need to be perfect.';return}stage=k+1;S.set('stage-'+id,stage);show();tas[stage].focus()});
+  $('.showall',el).onclick=e=>{e.preventDefault();stage=end;S.set('stage-'+id,stage);show()};show()});
 /* phones: show the task and graph beside the writing box (added Nov 2026) */
 Object.values(C.ACTS).forEach(o=>{if(o.type!=='write')return;const el=$(`[data-act="${o.id}"]`);if(!el)return;const at=$('.f1',el),spd=el.closest('.spread');if(!at||!spd)return;
   const tasks=$$('.taskbox',spd).filter(t=>!el.contains(t)),figs=$$('figure.chart',spd).filter(f=>!el.contains(f)&&!f.closest('.oe-try'));if(!tasks.length&&!figs.length)return;
