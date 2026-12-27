@@ -3,8 +3,12 @@
 
 GoDaddy loads post text with JavaScript, which many AI crawlers do not run.
 Each copy here is ordinary HTML and names the original post as its canonical URL.
+
+The RSS feed only holds the newest 50 posts, so the blog sitemap supplies the rest.
+A guide is removed only when its post has left the sitemap; if a post can't be
+fetched or read, the existing guide is kept.
 """
-import datetime, html, json, os, re, shutil, sys, urllib.parse, urllib.request
+import datetime, html, json, os, re, shutil, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 SITE = "https://orangeenglish.nl"
@@ -18,8 +22,63 @@ E = html.escape
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read().decode("utf-8", "replace")
+    for wait in (5, 15, 40, None):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as exc:
+            # GoDaddy answers 429 when pages are requested too quickly
+            if wait is None or exc.code not in (429, 500, 502, 503, 504):
+                raise
+            time.sleep(wait)
+
+
+def slug_of(link):
+    return re.sub(r"[^a-z0-9-]+", "-", urllib.parse.unquote(link.rsplit("/", 1)[-1]).lower()).strip("-")
+
+
+def clean(text):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or "")).strip()
+
+
+def head(page):
+    """Title and meta description of a post page."""
+    title = re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
+    desc = ""
+    for tag in re.findall(r"<meta\b[^>]*>", page, re.I):
+        if re.search(r"""name=["']description["']""", tag, re.I):
+            m = re.search(r"""content=(["'])(.*?)\1""", tag, re.S | re.I)
+            desc = m.group(2) if m else ""
+            break
+    return html.unescape(title.group(1)).strip() if title else "", html.unescape(desc).strip()
+
+
+def all_posts():
+    """(link, title, description) for every post: feed first, then older ones from the sitemap."""
+    posts, seen = [], set()
+    for item in ET.fromstring(get(SITE + "/blog/f.rss")).iter("item"):
+        link = (item.findtext("link") or "").strip()
+        posts.append((link, (item.findtext("title") or "").strip(), clean(item.findtext("description"))))
+        seen.add(slug_of(link))
+    links = [(e.text or "").strip() for e in ET.fromstring(get(SITE + "/sitemap.blog.xml")).iter()
+             if isinstance(e.tag, str) and e.tag.rsplit("}", 1)[-1] == "loc"]
+    links = [link for link in links if "/blog/f/" in link]
+    if not links:
+        sys.exit("The blog sitemap lists no posts, keeping the existing pages")
+    for link in links:
+        if slug_of(link) not in seen:
+            posts.append((link, None, None))
+            seen.add(slug_of(link))
+    return posts
+
+
+def existing(slug):
+    """Title and description of the guide already published for this post, or None."""
+    path = os.path.join(OUT, slug, "index.html")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return head(f.read())
 
 
 def units(text, a, b):
@@ -133,26 +192,34 @@ def shell(title, desc, canonical, logo, main, schema):
 
 
 def main():
-    rss = ET.fromstring(get(SITE + "/blog/f.rss"))
     made, failed = [], []
     tmp = OUT + ".new"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
-    for item in rss.iter("item"):
-        title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        if not INCLUDE.search(title) or EXCLUDE.search(title):
+    for link, title, desc in all_posts():
+        if title is not None and (not INCLUDE.search(title) or EXCLUDE.search(title)):
             continue
-        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", item.findtext("description") or "")).strip()[:155]
-        slug = re.sub(r"[^a-z0-9-]+", "-", urllib.parse.unquote(link.rsplit("/", 1)[-1]).lower()).strip("-")
+        slug = slug_of(link)
         try:
-            info = post_data(get(link))
+            time.sleep(1)
+            page = get(link)
+            if title is None:
+                title, desc = head(page)
+                if not title:
+                    raise ValueError("no title")
+                if not INCLUDE.search(title) or EXCLUDE.search(title):
+                    continue
+            desc = desc[:155]
+            info = post_data(page)
             article = body(json.loads(info["fullContent"]), title)
+            if len(article) < 500:
+                raise ValueError("text too short")
         except Exception as exc:
-            failed.append(f"{title}: {exc}")
-            continue
-        if len(article) < 500:
-            failed.append(f"{title}: text too short")
+            failed.append(f"{title or link}: {exc}")
+            old = existing(slug)
+            if old:
+                shutil.copytree(os.path.join(OUT, slug), os.path.join(tmp, slug))
+                made.append((old[0], slug, old[1]))
             continue
         date = info.get("publishedDate", "")
         shown = date[:10]
