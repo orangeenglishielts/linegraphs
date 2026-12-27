@@ -253,7 +253,7 @@ var NEW_DRILLS=[
   {t:'Overall, internet use rose in Countries A and B while remaining broadly stable in Country C. The most striking change was in Country A, which went from the lowest figure to the highest.',why:'The strongest. It adds the biggest feature of the graph, Country A’s change in position.'}],
   done:'Notice that the last two climbs came from precision and from spotting the biggest feature, not from longer words.'}]},
 
-{title:/Task 1 Map: How to Describe|Task 1 Maps: Examples/i,head:/^Try it: find it on the map/i,until:/^6\. Use the language you know/i,steps:[
+{title:/Task 1 Map: How to Describe|Task 1 Maps: Describe|Task 1 Maps: Examples/i,head:/^Try it: find it on the map/i,until:/^6\. Use the language you know/i,steps:[
  {type:'spot',title:'Find it on the map',intro:'This is Ashby, another invented town. Read each description and tap the building it describes.',svg:ASHBY,items:[
   {q:'The library is opposite the station.',a:'6',why:'Opposite means facing it across something, here the main road. Building 6 faces the station from the other side of the road.'},
   {q:'The hotel is adjacent to the park, on its eastern side.',a:'3',why:'Adjacent to means right next to it, sharing a boundary. Building 3 touches the eastern edge of the park.'},
