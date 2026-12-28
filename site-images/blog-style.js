@@ -564,7 +564,7 @@ function bio(pb){
   var b=d.createElement('aside');b.className='oe-bio';b.setAttribute('aria-label','About the author');
   b.innerHTML='<img src="'+AU.img+'" alt="Lindsey, founder of Orange English" width="84" height="84" loading="lazy"><div>'+
    '<p class="oe-bio-k">About the author</p><p class="oe-bio-n">Hi, I\u2019m Lindsey</p>'+
-   '<p>I\u2019m a British English teacher based in Amsterdam and the founder of Orange English. I was an IELTS examiner for Writing and Speaking for four years, and I\u2019ve also examined Cambridge English exams (CPE, CAE and FCE). I\u2019ve been preparing students for IELTS for more than 15 years, in China, India, Italy, the UK and the Netherlands, and I hold the DELTA, the CELTA and a PGCHE.</p>'+
+   '<p>I\u2019m a British English teacher based in Amsterdam and the founder of Orange English. I was an IELTS examiner for Writing and Speaking, and I\u2019ve also examined Cambridge English exams (CPE, CAE and FCE). I\u2019ve been preparing students for IELTS for more than 15 years, in China, India, Italy, the UK and the Netherlands, and I hold the DELTA, the CELTA and a PGCHE.</p>'+
    '<p><a href="'+AU.url+'">More about Lindsey</a></p></div>';
   pb.parentNode.insertBefore(b,pb.nextSibling);
 }
