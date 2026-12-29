@@ -160,7 +160,7 @@
 
   /* ---------------- shell ---------------- */
   function build() {
-    var st = document.createElement('style'); st.id = 'warmup-css'; st.textContent = css; document.head.appendChild(st);
+    var st = document.createElement('style'); st.id = 'warmup-css'; st.textContent = css + 'body:has(#warmup) .oe-cq,body:has(#warmup) #tourhint{display:none!important}'; document.head.appendChild(st);
     root = h('div', 'oeg'); root.id = 'warmup'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Task 1 skills game');
     root.innerHTML = '<div class="bar"><button type="button" class="x" data-skip>' + (DEMAND ? 'Close' : 'Skip') + '</button><div class="prog" aria-hidden="true"><i></i></div><div class="combo" aria-hidden="true"></div><div class="xp" aria-live="polite">0 XP</div></div><div class="body"></div>';
     document.body.appendChild(root);
