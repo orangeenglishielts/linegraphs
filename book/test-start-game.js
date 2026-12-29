@@ -27,7 +27,7 @@
     var pos = get('pos'); if (pos && pos.s > 0) return false;
     return true;
   }
-  var DEMAND = !!window.OE_GAME_ON_DEMAND;
+  var DEMAND = !!window.OE_GAME_ON_DEMAND && !/[?&]game=1/.test(location.search);
   if (!DEMAND) { if (!shouldShow()) return; window.oeWarmupShown = true; }
 
   /* ---------------- content ---------------- */
@@ -416,8 +416,7 @@
     if (goId) { var a = document.createElement('a'); a.href = '#'; a.setAttribute('data-go', goId); if (goId === 'c1-s1') a.setAttribute('data-side', 'right'); a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); }
   }
 
-  if (DEMAND) {
-    window.oePlayGame = function () { if (!document.getElementById('warmup')) build(); };
-    document.addEventListener('click', function (e) { if (e.target.closest('[data-playgame]')) { e.preventDefault(); window.oePlayGame(); } });
-  } else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  window.oePlayGame = function () { DEMAND = true; if (!document.getElementById('warmup')) build(); };
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-playgame]')) { e.preventDefault(); window.oePlayGame(); } });
+  if (DEMAND) { /* opens from the end of Chapter 1 */ } else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

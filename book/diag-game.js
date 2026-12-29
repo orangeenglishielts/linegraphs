@@ -27,8 +27,8 @@
     var pos = get('pos'); if (pos && pos.s > 0) return false;
     return true;
   }
-  if (!shouldShow()) return;
-  window.oeWarmupShown = true;
+  var DEMAND = !!window.OE_GAME_ON_DEMAND && !/[?&]game=1/.test(location.search);
+  if (!DEMAND) { if (!shouldShow()) return; window.oeWarmupShown = true; }
 
   /* ---------------- content ---------------- */
   var NEWS = { x: ['2004', '2008', '2012', '2016', '2020', '2024'], online: [18, 30, 45, 58, 70, 74], print: [64, 60, 52, 41, 30, 26] };
@@ -160,13 +160,13 @@
 
   /* ---------------- shell ---------------- */
   function build() {
-    var st = document.createElement('style'); st.id = 'warmup-css'; st.textContent = css; document.head.appendChild(st);
+    var st = document.createElement('style'); st.id = 'warmup-css'; st.textContent = css + 'body:has(#warmup) .oe-cq,body:has(#warmup) #tourhint{display:none!important}'; document.head.appendChild(st);
     root = h('div', 'oeg'); root.id = 'warmup'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Task 1 skills game');
-    root.innerHTML = '<div class="bar"><button type="button" class="x" data-skip>Skip</button><div class="prog" aria-hidden="true"><i></i></div><div class="combo" aria-hidden="true"></div><div class="xp" aria-live="polite">0 XP</div></div><div class="body"></div>';
+    root.innerHTML = '<div class="bar"><button type="button" class="x" data-skip>' + (DEMAND ? 'Close' : 'Skip') + '</button><div class="prog" aria-hidden="true"><i></i></div><div class="combo" aria-hidden="true"></div><div class="xp" aria-live="polite">0 XP</div></div><div class="body"></div>';
     document.body.appendChild(root);
     document.documentElement.style.overflow = 'hidden';
     bodyEl = q(root, '.body'); progEl = q(root, '.prog i'); xpEl = q(root, '.xp'); comboEl = q(root, '.combo');
-    q(root, '[data-skip]').onclick = function () { finish({ skip: 1, round: round + 1 }, 'c1-s1'); };
+    q(root, '[data-skip]').onclick = function () { finish({ skip: 1, round: round + 1 }, DEMAND ? null : 'c1-s1'); };
     if (window.OE_GAME_NO_INTRO) { round = 0; xp = 0; combo = 0; best = 0; score = { read: 0, feat: 0, verb: 0, gram: 0, comp: 0 }; drawRound(true); } else intro();
   }
 
@@ -391,14 +391,14 @@
     var w = screen('<div class="tag">Your Task 1 profile</div><h1>' + (strong >= 4 ? 'You’ve got a <em>strong</em> base.' : strong >= 2 ? 'A <em>good</em> start.' : 'Lots to <em>gain</em> here.') + '</h1>' +
       '<div class="stats"><div><b>' + strong + ' / 5</b>skills strong</div><div><b>' + xp + '</b>XP</div><div><b>' + best + '</b>best streak</div></div>' +
       '<div class="prof">' + rows + '</div>' +
-      '<div class="focus">Your focus: <b>' + weakest.n.toLowerCase() + '</b>, in Chapter ' + weakest.ch + '. Work through the course in order, and give that chapter extra time. You can play again at the end of the course to see how far you’ve come.</div>' +
-      '<div class="push"><button type="button" class="btn or" data-start>Start Chapter 1 →</button>' +
-      (weakest.ch > 1 ? '<button type="button" class="link" data-jump>Jump to Chapter ' + weakest.ch + ' instead</button>' : '') +
+      '<div class="focus">Your focus: <b>' + weakest.n.toLowerCase() + '</b>, in Chapter ' + weakest.ch + '. ' + (DEMAND && weakest.ch === 1 ? 'Have another look at it before you move on.' : 'Work through the course in order, and give that chapter extra time.') + ' You can play again at the end of the course to see how far you’ve come.</div>' +
+      '<div class="push"><button type="button" class="btn or" data-start>' + (DEMAND ? 'Start Chapter 2 →' : 'Start Chapter 1 →') + '</button>' +
+      (weakest.ch > (DEMAND ? 2 : 1) ? '<button type="button" class="link" data-jump>Jump to Chapter ' + weakest.ch + ' instead</button>' : '') +
       '<div class="two" style="margin-top:6px"><button type="button" class="link" data-again>Play again</button><button type="button" class="link" data-share>Share my profile</button></div></div>');
     progEl.style.width = '100%';
     timers.push(setTimeout(function () { [].forEach.call(w.querySelectorAll('.meter i'), function (m) { m.style.width = m.dataset.w + '%'; }); }, 60));
     var state = { done: 1, total: total, xp: xp, best: best, focus: weakest.k };
-    q(w, '[data-start]').onclick = function () { finish(state, 'c1-s1'); };
+    q(w, '[data-start]').onclick = function () { finish(state, DEMAND ? 'c2-open' : 'c1-s1'); };
     if (q(w, '[data-jump]')) q(w, '[data-jump]').onclick = function () { finish(state, weakest.go); };
     q(w, '[data-again]').onclick = intro;
     q(w, '[data-share]').onclick = function () {
@@ -413,8 +413,10 @@
     root.remove(); var st = document.getElementById('warmup-css'); if (st) st.remove();
     document.documentElement.style.overflow = '';
     try { if (window.gtag && val.skip) gtag('event', 'game_skip', { round: val.round }); } catch (e) {}
-    if (goId) { var a = document.createElement('a'); a.href = '#'; a.setAttribute('data-go', goId); a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); }
+    if (goId) { var a = document.createElement('a'); a.href = '#'; a.setAttribute('data-go', goId); if (goId === 'c1-s1') a.setAttribute('data-side', 'right'); a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  window.oePlayGame = function () { DEMAND = true; if (!document.getElementById('warmup')) build(); };
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-playgame]')) { e.preventDefault(); window.oePlayGame(); } });
+  if (DEMAND) { /* opens from the end of Chapter 1 */ } else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

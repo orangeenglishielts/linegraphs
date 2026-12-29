@@ -765,9 +765,9 @@ body.printing{background:#fff}
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}/* stops iPhone zooming in when typing */
 </style>
 <script src="trail.js"></script><script src="progress-sync.js"></script>
-<script>window.OE_GAME_NO_INTRO=1</script><script src="diag-game.js" defer></script>
+<script>window.OE_GAME_NO_INTRO=1;window.OE_GAME_ON_DEMAND=1</script><script src="diag-game.js?v=20261229" defer></script>
 <script src="voice-input.js" defer></script>
-<script src="../site-images/oe-clarity.js" data-ask="auto" data-bottom="84"></script>
+<script src="../site-images/oe-clarity.js" data-ask="later" data-bottom="84"></script>
 <script>
 /* VIDEO_LINKS: paste a Loom or YouTube link between the quotes, or the path to an .mp4 in book/videos/ (a .jpg poster and .vtt subtitles with the same name are picked up automatically). The script note disappears once a link is set.
    0 Ch1 Spread 1 Meet the line graph · 1 Ch1 Spread 2 Read the axes · 2 Ch1 Spread 4 Find the overall trend
@@ -972,7 +972,7 @@ const SPREADS=[
 
 /* 6 */ {id:'c1-review',ch:1,chLabel:P1,chTitle:CT1,title:'Chapter 1 review',
  left:`${head('Chapter 1 · Improve','Review')}<h2>Chapter 1 review</h2><h3>What you learned</h3><ul class="clean"><li>Read the title, axes, units and legend first.</li><li>Report the key features, not every figure.</li><li>Overview: “Overall,” plus the main trends. No figures.</li></ul><div data-minitest="1"></div><div data-extras="1"></div><h3>Your results</h3><div data-review="1"></div>`,
- right:`${head('Chapter 1 · Portfolio','Review')}<div data-cannow="1"></div><h2>Your two drafts</h2><p class="small">Compare your first attempt with your revision. What did you change, and why?</p><div data-portfolio="c1-write"></div><p style="margin-top:14px">Your error dictionary has <b data-jcount>0 entries</b>. <a href="#" data-go="dict">Open it</a></p><div data-feedback="1"></div><div class="row" style="margin-top:16px"><button type="button" class="btn" data-go="c2-open">Start Chapter 2 →</button></div>`},
+ right:`${head('Chapter 1 · Portfolio','Review')}<div data-cannow="1"></div><h2>Your two drafts</h2><p class="small">Compare your first attempt with your revision. What did you change, and why?</p><div data-portfolio="c1-write"></div><p style="margin-top:14px">Your error dictionary has <b data-jcount>0 entries</b>. <a href="#" data-go="dict">Open it</a></p><div data-feedback="1"></div><div class="oe-insight" style="margin-top:16px"><span class="lab">Well done!</span>You’ve finished Chapter 1. Fancy a game? Five quick games show you which Task 1 skills are strong and which need work. No typing.<p style="margin:12px 0 0"><button type="button" class="btn ghost" data-playgame>Play the five games</button></p></div><div class="row" style="margin-top:16px"><button type="button" class="btn" data-go="c2-open">Start Chapter 2 →</button></div>`},
 
 /* 7 */ {id:'c2-open',ch:2,chLabel:P2,chTitle:CT2,title:'Chapter 2 opening',
  left:`<div class="opening"><div class="bignum">2</div><p class="chap">Chapter 2</p><h1>Describing Trends</h1><p class="lede">Vocabulary is a quarter of your Task 1 score. Here you'll learn to choose the word that matches the data exactly.</p><h3>By the end of this chapter, you can</h3><ul class="clean"><li>choose verbs for increases, decreases, stability and ${T('fluctuated','fluctuation')} that match the data</li><li>calculate a change, then show its size and speed with adverbs such as slightly, ${T('gradually')} and ${T('sharply')}</li><li>choose verbs whose tone suits the topic</li><li>use both patterns: verb + adverb (rose sharply) and adjective + noun (a sharp rise in)</li><li>describe every movement in a graph in one paragraph, with figures and time expressions</li></ul>${illus('M20,110 L100,104 L160,100 L200,40 L290,34 L380,30')}</div>`,
@@ -2504,12 +2504,14 @@ $$('.dict-print').forEach(b=>b.onclick=printDict);$$('.dict-pdf').forEach(b=>b.o
 
 /* ---------------- navigation ---------------- */
 const mq=window.matchMedia('(max-width:819px)');const mobile=()=>mq.matches;
-let pos=S.get('pos',{s:0,side:'left'});if(!C.SPREADS[pos.s])pos={s:0,side:'left'};
+/* new students start on the first question, not the opening page */
+const freshStart=!(S.get('pos',null)||{}).s&&!Object.keys(results).length&&/^(#(chapter-1|c1-open)?)?$/.test(location.hash||'');
+let pos=freshStart?{s:1,side:'right'}:S.get('pos',{s:0,side:'left'});if(!C.SPREADS[pos.s])pos={s:0,side:'left'};
 const HASHGO={'chapter-1':'c1-open','chapter-2':'c2-open','chapter-3':'c3-open','chapter-4':'c4-open','chapter-5':'c5-open','chapter-6':'c6-open','error-dictionary':'dict','review-1':'c1-review','review-2':'c2-review','review-3':'c3-review','review-4':'c4-review','review-5':'c5-review','review-6':'c6-review'};
 const hashSpread=()=>{const h=decodeURIComponent((location.hash||'').slice(1));if(!h)return -1;const id=HASHGO[h]||h;return /^\d+$/.test(id)?-1:spreadIndex(id)};
 const GOHASH=Object.fromEntries(Object.entries(HASHGO).map(([k,v])=>[v,k]));
 const setHash=sp=>{try{const h='#'+(GOHASH[sp.id]||sp.id);if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}};
-{const h=hashSpread();if(h>=0)pos={s:h,side:'left'}}
+{const h=freshStart?-1:hashSpread();if(h>=0&&h!==pos.s)pos={s:h,side:h===1?'right':'left'}}
 window.addEventListener('hashchange',()=>{const h=hashSpread();if(h>=0){try{closeOverlay()}catch(e){}go(h,'left',1)}});
 function views(){const v=[];C.SPREADS.forEach((sp,i)=>{if(!mobile())v.push({s:i,side:'left'});else(sp.exploreFirst?['right','left']:['left','right']).forEach(side=>v.push({s:i,side}))});return v}
 function vIndex(){const v=views();const k=v.findIndex(x=>x.s===pos.s&&(!mobile()||x.side===pos.side));return k<0?v.findIndex(x=>x.s===pos.s):k}
@@ -3044,7 +3046,7 @@ function fbGate(){const sp=C.SPREADS[pos.s]||{};const did1=Object.values(results
 {const _r2=render;render=function(dir,focus){_r2(dir,focus);paintFb1Nudge();setTimeout(fbGate,400)}}
 /* Test copy (Dec 2026): chapter feedback pops up when a student reaches a chapter review page and hasn't sent it yet. */
 const FB_POPPED={};
-function fbPop(){const sp=C.SPREADS[pos.s]||{};const m=/^c(\d)-review$/.exec(sp.id||'');if(!m)return;const n=m[1];
+function fbPop(){if(document.getElementById('warmup'))return;const sp=C.SPREADS[pos.s]||{};const m=/^c(\d)-review$/.exec(sp.id||'');if(!m)return;const n=m[1];
   if(S.get('fb-'+n,null)||FB_POPPED[n]||!$('#ov').hidden||!FB_URL||FB_URL.startsWith('__'))return;FB_POPPED[n]=1;
   openOverlay(`<span class="eyebrow">You’ve finished Chapter ${n}! 🎉</span><div data-feedback="${n}" class="fbgate"></div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="fbp-later">${n==='1'?'Back to the review page':'Not now'}</button></div>`,'Feedback on Chapter '+n);
   const cd=$('#ov .card');if(cd)cd.classList.add('wide');const pageBoxes=$$('.spread [data-feedback="'+n+'"]');pageBoxes.forEach(x=>x.innerHTML='');fbBox($('#ov [data-feedback="'+n+'"]'));
@@ -3138,7 +3140,10 @@ setupFolds();
 
 /* ---------------- start ---------------- */
 const prevLast=S.get('last',0);render(0,0);
-const returning=S.get('bm',null)||pos.s>0;
+const returning=!freshStart&&(S.get('bm',null)||pos.s>0);
+/* ask about recording only after the first page turn, so the bar never covers the first question */
+const askRec=()=>{try{if(window.oeClarity)oeClarity.ask()}catch(e){}};
+if(Object.keys(results).length||pos.s>1)askRec();else{const _rn=render;render=function(d,f){_rn(d,f);if(d)setTimeout(askRec,1500)}}
 if(returning){if(prevLast&&Date.now()-prevLast>12*3600*1000)retrieval();else if(hashSpread()<0)resumeCard()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')S.set('last',Date.now())});
 
@@ -3291,7 +3296,7 @@ if(window.OESync&&OESync.mountPanel){
   /* Phones: no full-screen tour on arrival (Clarity, Dec 2026). After the student's first tap, show a small hint they can open or dismiss. */
   const phone=window.oeWarmupShown||matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches;
   if(phone){const once=()=>{removeEventListener('pointerdown',once,true);setTimeout(hint,1200)};addEventListener('pointerdown',once,true);return}
-  setTimeout(()=>{if(!seen()&&!root)start()},500)};setTimeout(auto,1400);
+  setTimeout(()=>{if(document.getElementById('warmup')){auto();return}if(!seen()&&!root)start()},500)};setTimeout(auto,1400);
  function hint(){if(seen()||root||document.getElementById('tourhint'))return;const h=document.createElement('div');h.id='tourhint';h.setAttribute('role','status');
   h.innerHTML='<span style="flex:1;min-width:0">New here? Take the 1-minute tour</span><button type="button" class="th-go">Show me</button><button type="button" class="th-x" aria-label="Close">×</button>';
   const pg=document.querySelector('.pager');const pb=(pg&&pg.getBoundingClientRect().height||72)+10;h.style.cssText='position:fixed;left:12px;right:12px;margin:0 auto;bottom:'+pb+'px;width:auto;max-width:420px;box-sizing:border-box;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:16px;background:#292929;color:#fff;font:500 14px/1.3 var(--ui,system-ui,sans-serif);box-shadow:0 6px 20px rgba(0,0,0,.2)';

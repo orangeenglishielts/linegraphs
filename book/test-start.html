@@ -2512,13 +2512,13 @@ $$('.dict-print').forEach(b=>b.onclick=printDict);$$('.dict-pdf').forEach(b=>b.o
 /* ---------------- navigation ---------------- */
 const mq=window.matchMedia('(max-width:819px)');const mobile=()=>mq.matches;
 /* new students start on the first question, not the opening page */
-const freshStart=!S.get('pos',null)&&!Object.keys(results).length&&!(location.hash||'').slice(1);
+const freshStart=!(S.get('pos',null)||{}).s&&!Object.keys(results).length&&/^(#(chapter-1|c1-open)?)?$/.test(location.hash||'');
 let pos=freshStart?{s:1,side:'right'}:S.get('pos',{s:0,side:'left'});if(!C.SPREADS[pos.s])pos={s:0,side:'left'};
 const HASHGO={'chapter-1':'c1-open','chapter-2':'c2-open','chapter-3':'c3-open','chapter-4':'c4-open','chapter-5':'c5-open','chapter-6':'c6-open','error-dictionary':'dict','review-1':'c1-review','review-2':'c2-review','review-3':'c3-review','review-4':'c4-review','review-5':'c5-review','review-6':'c6-review'};
 const hashSpread=()=>{const h=decodeURIComponent((location.hash||'').slice(1));if(!h)return -1;const id=HASHGO[h]||h;return /^\d+$/.test(id)?-1:spreadIndex(id)};
 const GOHASH=Object.fromEntries(Object.entries(HASHGO).map(([k,v])=>[v,k]));
 const setHash=sp=>{try{const h='#'+(GOHASH[sp.id]||sp.id);if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}};
-{const h=hashSpread();if(h>=0)pos={s:h,side:'left'}}
+{const h=freshStart?-1:hashSpread();if(h>=0&&h!==pos.s)pos={s:h,side:h===1?'right':'left'}}
 window.addEventListener('hashchange',()=>{const h=hashSpread();if(h>=0){try{closeOverlay()}catch(e){}go(h,'left',1)}});
 function views(){const v=[];C.SPREADS.forEach((sp,i)=>{if(!mobile())v.push({s:i,side:'left'});else(sp.exploreFirst?['right','left']:['left','right']).forEach(side=>v.push({s:i,side}))});return v}
 function vIndex(){const v=views();const k=v.findIndex(x=>x.s===pos.s&&(!mobile()||x.side===pos.side));return k<0?v.findIndex(x=>x.s===pos.s):k}
@@ -3150,7 +3150,7 @@ const prevLast=S.get('last',0);render(0,0);
 const returning=!freshStart&&(S.get('bm',null)||pos.s>0);
 /* ask about recording only after the first page turn, so the bar never covers the first question */
 const askRec=()=>{try{if(window.oeClarity)oeClarity.ask()}catch(e){}};
-if(!freshStart)askRec();else{const _rn=render;render=function(d,f){_rn(d,f);if(d)setTimeout(askRec,1500)}}
+if(Object.keys(results).length||pos.s>1)askRec();else{const _rn=render;render=function(d,f){_rn(d,f);if(d)setTimeout(askRec,1500)}}
 if(returning){if(prevLast&&Date.now()-prevLast>12*3600*1000)retrieval();else if(hashSpread()<0)resumeCard()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')S.set('last',Date.now())});
 
