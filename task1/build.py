@@ -61,6 +61,7 @@ def build(slug):
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t} · IELTS Academic Writing Task 1 · Orange English</title>
 <meta name="description" content="{desc}">
