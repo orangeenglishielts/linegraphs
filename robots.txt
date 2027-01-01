@@ -1,3 +1,7 @@
 User-agent: *
 # Draft HTML fragments of blog posts that are published on orangeenglish.nl
 Disallow: /blog-drafts/
+# Pieces of code pasted into orangeenglish.nl sections, not pages (images and scripts stay open)
+Disallow: /site-images/*.html
+
+Sitemap: https://learn.orangeenglish.nl/sitemap.xml
