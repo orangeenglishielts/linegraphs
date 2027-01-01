@@ -17,7 +17,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 # Heading on the guides page, and the post titles that belong under it (first match wins)
 GROUPS = [
     ("IELTS Writing Task 1", re.compile(r"task 1|line graph|bar chart|pie chart", re.I)),
-    ("IELTS Writing Task 2", re.compile(r"task 2|essay|develop ideas|ielts arguments", re.I)),
+    ("IELTS Writing Task 2", re.compile(r"task 2|essay|develop ideas|ielts arguments|uncountable nouns|more academic in ielts|examiners wince", re.I)),
     ("IELTS Speaking", re.compile(r"ielts.*speaking|speaking.*(ielts|test|score)|topics could come up", re.I)),
 ]
 EXCLUDE = re.compile(r"english gym", re.I)
