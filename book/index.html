@@ -3195,7 +3195,18 @@ const returning=!freshStart&&(S.get('bm',null)||pos.s>0);
 /* ask about recording only after the first page turn, so the bar never covers the first question */
 const askRec=()=>{try{if(window.oeClarity)oeClarity.ask()}catch(e){}};
 if(Object.keys(results).length||pos.s>1)askRec();else{const _rn=render;render=function(d,f){_rn(d,f);if(d)setTimeout(askRec,1500)}}
-if(returning){if(prevLast&&Date.now()-prevLast>12*3600*1000)retrieval();else if(hashSpread()<0)resumeCard()}
+/* Welcome back (Jan 2027): a student who returns after 3 days or more is asked once, in one tap, what stopped them.
+   Optional, never repeated, and sent to the feedback sheet as a page row without any name. Add ?wb=1 to the address to see it. */
+function wbCard(next){const days=prevLast?Math.floor((Date.now()-prevLast)/864e5):0,force=/[?&]wb=1/.test(location.search);
+  if(!force&&(S.get('wb',null)||days<3||!FB_URL||FB_URL.startsWith('__'))){next();return}
+  const opts=['I didn’t have time','I forgot about the course','It was too difficult','It was too easy','I wanted more exam practice','Something didn’t work on my phone or computer','I’m not preparing for IELTS any more','Something else'];
+  openOverlay(`<span class="eyebrow">Welcome back!</span><h3 style="margin:4px 0 6px">What stopped you last time?</h3><p class="small" style="margin:0 0 12px">One tap. It helps me make the course better, and then you carry on where you stopped.</p><div class="wb-opts" style="display:flex;flex-wrap:wrap;gap:8px">${opts.map(o=>`<button type="button" class="chip" data-wb="${esc(o)}">${o}</button>`).join('')}</div><div class="row" style="margin-top:14px"><button type="button" class="btn ghost" id="wb-skip">Skip</button></div>`,'Welcome back');
+  let gone=0;const fin=reason=>{if(gone)return;gone=1;S.set('wb',{t:Date.now(),r:reason||''});
+    if(reason){try{fetch(FB_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'page',chapter:String((C.SPREADS[pos.s]||{}).ch||''),page:'Welcome back · away '+days+' days · stopped at '+((C.SPREADS[pos.s]||{}).id||''),problemsAny:'Yes',problems:reason,sid:fbSid()})}).catch(()=>{})}catch(e){}
+      try{ga('welcome_back',{reason,days_away:days})}catch(e){}}
+    closeOverlay();next()};
+  $$('#ov [data-wb]').forEach(b=>b.onclick=()=>fin(b.dataset.wb));const sk=$('#wb-skip');if(sk)sk.onclick=()=>fin('');}
+wbCard(()=>{if(returning){if(prevLast&&Date.now()-prevLast>12*3600*1000)retrieval();else if(hashSpread()<0)resumeCard()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')S.set('last',Date.now())});
 
 /* progress sync across devices: saves to the Orange English progress Sheet (book/progress-sync.js).
