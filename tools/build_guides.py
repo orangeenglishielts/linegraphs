@@ -203,8 +203,28 @@ def shell(title, desc, canonical, logo, main, schema):
 """
 
 
+STOP = set("a an and the for in of to on with how what why your you i is it do at by or from which ielts task writing band free".split())
+
+
+def words(title):
+    return set(re.findall(r"[a-z0-9]+", title.lower())) - STOP
+
+
+def related(slug, title, article, made, limit=5):
+    """Other guides to link to: the posts this one mentions, then the closest titles in the same group."""
+    titles = {s: t for t, s, _ in made if s != slug}
+    picks = []
+    for href in re.findall(r'href="([^"]+/blog/f/[^"]+)"', article):
+        s = slug_of(re.split(r"[?#]", html.unescape(href))[0])
+        if s in titles and s not in picks:
+            picks.append(s)
+    same = [s for s, t in titles.items() if group_of(t) == group_of(title) and s not in picks]
+    same.sort(key=lambda s: -len(words(titles[s]) & words(title)))
+    return [(s, titles[s]) for s in (picks + same)[:limit]]
+
+
 def main():
-    made, failed = [], []
+    made, failed, pages = [], [], []
     tmp = OUT + ".new"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
@@ -245,10 +265,16 @@ def main():
                   "publisher": {"@type": "EducationalOrganization", "name": "Orange English", "url": SITE + "/"}}
         page = (f'<h1>{E(title)}</h1><p class="m">By Lindsey, former IELTS examiner. {E(shown)}. '
                 f'<a href="{E(link)}">Read this post with its interactive exercises</a>.</p>\n{article}')
+        pages.append((slug, title, desc, link, page, schema, article))
+        made.append((title, slug, desc))
+    for slug, title, desc, link, page, schema, article in pages:
+        # Links inside the article go to GoDaddy, so these give crawlers a readable next step
+        items = "\n".join(f'<li><a href="../{s}/">{E(t)}</a></li>' for s, t in related(slug, title, article, made))
+        if items:
+            page += f'\n<h2>Related guides</h2>\n<ul>\n{items}\n</ul>'
         os.makedirs(os.path.join(tmp, slug))
         with open(os.path.join(tmp, slug, "index.html"), "w", encoding="utf-8") as f:
             f.write(shell(title, desc, link, "../../waitlist/logo-no-ielts.png", page, schema))
-        made.append((title, slug, desc))
     for f in failed:
         print("FAILED", f, file=sys.stderr)
     if len(made) < 5:
