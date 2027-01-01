@@ -92,7 +92,7 @@
          hasCredential:['DELTA','CELTA','PGCHE (Postgraduate Certificate in Higher Education)'].map(function(n){return {'@type':'EducationalOccupationalCredential',name:n}})}
       ];
       var offer=function(price,cur,name,url){var o={'@type':'Offer',price:String(price),priceCurrency:cur,url:url||U+P};if(name)o.name=name;return o};
-      var lessons={'@type':'Service','@id':U+P+'#service',provider:ORG,serviceType:'English lessons',areaServed:['Amsterdam','Online'],offers:offer(60,'EUR','60-minute one-to-one lesson')};
+      var lessons={'@type':'Service','@id':U+P+'#service',provider:ORG,serviceType:'English lessons',areaServed:['Amsterdam','Online'],offers:[offer(65,'EUR','60-minute one-to-one lesson, online'),offer(75,'EUR','60-minute one-to-one lesson, face to face in Amsterdam')]};
       if(P==='/free-ielts-practice'){try{document.title='Free IELTS Practice Activities for Writing and Speaking | Orange English';var md=document.querySelector('meta[name=description]');if(!md){md=document.createElement('meta');md.name='description';document.head.appendChild(md)}md.content='Free interactive IELTS practice made by a former IELTS examiner: Writing Task 1 charts and maps, Task 2 language, Speaking games and topic vocabulary. No sign-up needed.'}catch(e){}}
       if(P==='/'){g.push({'@type':'WebSite','@id':U+'/#site',name:'Orange English',url:U+'/',inLanguage:'en-GB',publisher:ORG})}
       else if(P==='/about'){g.push({'@type':'AboutPage',url:U+'/about',mainEntity:ME,about:ORG})}
@@ -214,7 +214,7 @@
       if(acc&&dec&&acc.parentElement===dec.parentElement&&(dec.compareDocumentPosition(acc)&4))dec.parentElement.insertBefore(acc,dec);
       var m=b.querySelector('[data-aid="FOOTER_COOKIE_MESSAGE_RENDERED"] span');
       if(m&&!b.getAttribute('data-oe-short')){b.setAttribute('data-oe-short','1');b.setAttribute('role','region');b.setAttribute('aria-label','Cookies');
-        m.innerHTML='Can I use analytics cookies to see how people use my site? <a href="/privacy-policy" style="color:inherit;text-decoration:underline">Privacy policy</a>'}
+        m.innerHTML='Can I use cookies to see how people use my site and whether my ads work? <a href="/privacy-policy" style="color:inherit;text-decoration:underline">Privacy policy</a>'}
       var br=b.getBoundingClientRect(),vis=br.height>0&&br.top<window.innerHeight-5&&br.bottom>5&&getComputedStyle(b).display!=='none'&&getComputedStyle(b).visibility!=='hidden';
       var pb=vis?Math.ceil(br.height)+'px':'';
       if(document.body.style.paddingBottom!==pb)document.body.style.paddingBottom=pb;
