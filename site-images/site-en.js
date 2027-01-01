@@ -53,6 +53,25 @@
       var st=document.createElement('style');st.id='oe-nav-all';st.textContent=css;document.head.appendChild(st);
     }
   }catch(e){}
+  /* Homepage only (1 Jan 2027): one line under "Get the free course" with quick links to the paid one-off services.
+     It sits in the empty space below the button (position:absolute), so nothing on the page moves when it appears.
+     Phones have a 48px gap there, so they get a shorter one-line version. */
+  function quickLinks(){
+    try{
+      if(!/^\/(index\.html)?$/.test(location.pathname)||document.getElementById('oe-quick')) return;
+      var b=[].filter.call(document.querySelectorAll('[data-aid="CTA_BUTTON_RENDERED"]'),function(a){return /get the free course/i.test(a.textContent)})[0];
+      if(!b) return;
+      if(!document.getElementById('oe-quick-css')){
+        var s=document.createElement('style');s.id='oe-quick-css';
+        s.textContent='#oe-quick{position:absolute;left:0;right:0;top:100%;margin:16px 0 0;font:400 16px/1.5 "DM Sans",sans-serif;color:#4A4A4A}#oe-quick a{color:#B4501A;text-decoration:underline;padding:6px 0}#oe-quick .s{display:none}@media (max-width:767px){#oe-quick{margin:8px 0 0;font-size:14px;line-height:20px;white-space:nowrap}#oe-quick .l{display:none}#oe-quick .s{display:inline}}';
+        document.head.appendChild(s);
+      }
+      var w='<a href="/ielts-writing-feedback">',k='<a href="/ielts-speaking-mock-test">',p=document.createElement('p');p.id='oe-quick';
+      p.innerHTML='<span class="l">Test coming up soon? '+w+'Get your writing marked</a> or '+k+'take a Speaking mock test</a>.</span><span class="s">Test soon? '+w+'Writing feedback</a> or '+k+'mock test</a></span>';
+      b.parentElement.style.position='relative';b.parentElement.appendChild(p);
+    }catch(e){}
+  }
+  quickLinks();setTimeout(quickLinks,600);setTimeout(quickLinks,2000);
   /* Structured data (search details) for Google and AI assistants.
      The page copy lives in GoDaddy HTML sections (iframes), so this puts the facts in the real page's <head>.
      Lindsey's surname is deliberately left out (she doesn't want it on the website). No street address. */
