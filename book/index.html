@@ -2642,6 +2642,17 @@ $$('[data-extras]').forEach(extrasBox);$$('[data-cannow]').forEach(canBox);$$('[
 $$('[data-minitest]').forEach(miniCard);
 /* ---------------- feedback cards (one per chapter, plus end of course) ---------------- */
 const FB_URL='https://script.google.com/macros/s/AKfycbywq7vZSYzAbXk_a8na06pvbnNxuJLMFWnJzyONNZCiiyi6FJRJRyPuzkcUGCwOdnDR/exec';
+/* Sends one form and waits for the sheet's reply ("ok"). A failed save throws, so the form stays open. */
+function fbSend(d){return fetch(FB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.text().then(t=>{if(!r.ok||/^\s*(<|error|fail)/i.test(t))throw new Error('not saved')}))}
+/* Forms that could not be saved wait here and are sent again on the next visit. Kept outside the progress
+   keys on purpose, so feedback answers are never copied to a student's saved progress. */
+const FBQ_KEY='oe-fb-queue';
+function fbQueueGet(){try{const q=JSON.parse(localStorage.getItem(FBQ_KEY)||'[]');return Array.isArray(q)?q:[]}catch(e){return []}}
+function fbQueueSet(q){try{if(q.length)localStorage.setItem(FBQ_KEY,JSON.stringify(q.slice(-8)));else localStorage.removeItem(FBQ_KEY)}catch(e){}}
+function fbQueue(d){const q=fbQueueGet();q.push(d);fbQueueSet(q)}
+function fbFlush(){if(!FB_URL||FB_URL.startsWith('__'))return;const q=fbQueueGet();if(!q.length)return;
+  const one=q[0];fbSend(one).then(()=>{fbQueueSet(fbQueueGet().filter(x=>JSON.stringify(x)!==JSON.stringify(one)));fbFlush()}).catch(()=>{})}
+setTimeout(fbFlush,4000);
 function fbSid(){let id=S.get('fb-sid',null);if(!id){id=Math.random().toString(36).slice(2,10);S.set('fb-sid',id)}return id}
 function fbRadio(name,opts,cls){return `<div class="opts${cls?' '+cls:''}">${opts.map(([v,t,aria])=>`<label><input type="radio" name="${name}" value="${v}"${aria?` aria-label="${aria}"`:''}><span>${t}</span></label>`).join('')}</div>`}
 function fbCheck(name,opts){return `<div class="opts">${opts.map(t=>`<label><input type="checkbox" name="${name}" value="${t}"><span>${t}</span></label>`).join('')}</div>`}
@@ -2709,10 +2720,14 @@ function fbBox(box){if(!FB_URL||FB_URL.startsWith('__'))return;const key=box.dat
       if(n==='1'&&!d.ready){err.textContent='Please tap a number first.';return}
       if(!d.ready&&!d.clarity&&!d.problemsAny&&!d.change){err.textContent='Please answer at least one question first.';return}}
     const b=$('button[type=submit]',f);f._sending=1;b.disabled=true;b.textContent='Sending…';err.textContent='';
+    /* The form is only marked as sent once the sheet confirms the save (Jan 2027). If two tries fail, the answers are
+       kept in this browser and sent on a later visit, so a student is never stuck at the Chapter 1 or certificate gate. */
+    const finish=()=>{S.set('fb-'+key,Date.now());f.outerHTML=`<div class="oe-fb">${head}${thanks}</div>`};
     try{if(!FB_URL||FB_URL.startsWith('__'))throw new Error('no endpoint');
-      await fetch(FB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-      S.set('fb-'+key,Date.now());f.outerHTML=`<div class="oe-fb">${head}${thanks}</div>`}
-    catch(e){f._sending=0;b.disabled=false;b.textContent='Send my feedback';err.textContent='Sorry, that didn’t send. Check your connection and try again.'}};
+      await fbSend(d);finish()}
+    catch(e){f._fails=(f._fails||0)+1;
+      if(f._fails>=2){fbQueue(d);finish();return}
+      f._sending=0;b.disabled=false;b.textContent='Send my feedback';err.textContent='Sorry, that didn’t send. Check your connection and try again.'}};
 }
 $$('[data-feedback]').forEach(fbBox);
 /* quick check under a worked example (test, Dec 2026): one tap, then the explanation appears */
@@ -2983,7 +2998,7 @@ function paintCert(){const box=$('[data-cert]');if(!box)return;const done=CERT_T
   $('#cert-go',box).onclick=()=>{const name=$('#cert-name',box).value.replace(/\s+/g,' ').trim();if(name.length<2){$('.cert-err',box).textContent='Please type your name first.';return}
     let cc=S.get('cert',null);if(!cc){const d=new Date();cc={id:'OE-LG-'+String(d.getFullYear()).slice(2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),date:d.toISOString().slice(0,10)}}
     cc.name=name;S.set('cert',cc);try{ga('certificate_created',{})}catch(e){}certGate(cc)}}
-/* course survey shown once before the certificate; skipping goes straight to the certificate */
+/* course survey shown once before the certificate; the certificate opens only after the survey is sent */
 function certGate(cc){if(S.get('fb-course',null)||!FB_URL||FB_URL.startsWith('__')){openCert(cc);return}
   openOverlay(`<span class="eyebrow">One last thing before your certificate</span><div data-feedback="course" class="fbgate"></div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="fbc-back">Not now</button></div>`,'Course survey');
   const cd=$('#ov .card');if(cd)cd.classList.add('wide');const pageBoxes=$$('.spread [data-feedback="course"]');pageBoxes.forEach(x=>x.innerHTML='');fbBox($('#ov [data-feedback="course"]'));
