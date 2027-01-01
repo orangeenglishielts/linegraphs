@@ -86,7 +86,7 @@
         offers:offer(0,'USD',null,'https://orangeenglishielts.thinkific.com/enroll/3922279?et=free'),
         hasCourseInstance:{'@type':'CourseInstance',courseMode:'online',courseWorkload:'PT20M',instructor:ME}})}
       else if(P==='/ielts-writing-course'){g.push({'@type':'Course','@id':U+P+'#course',name:'Complete IELTS Writing Course (Academic)',
-        description:'Every IELTS Academic Writing question type for Task 1 and Task 2, with examiner-annotated model answers, practice, timed tasks and a mock exam. Opens in early 2027.',
+        description:'Every IELTS Academic Writing question type for Task 1 and Task 2, with examiner-annotated model answers, practice, timed tasks and a mock exam. Opens in stages: Task 1 in spring 2027, then Task 2.',
         provider:ORG,inLanguage:'en',
         offers:[offer(39,'USD','Complete Course (founding member pre-order)'),offer(99,'USD','Course plus feedback on 3 answers (founding member pre-order)'),offer(139,'USD','Course plus feedback on 5 answers (founding member pre-order)')].map(function(o){o.availability='https://schema.org/PreOrder';return o}),
         hasCourseInstance:{'@type':'CourseInstance',courseMode:'online',instructor:ME}})}
