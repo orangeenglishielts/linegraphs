@@ -198,7 +198,7 @@
       +B+'>[data-aid="FOOTER_COOKIE_MESSAGE_RENDERED"]{margin:0 0 10px!important;padding:0!important;font-size:14px!important;line-height:20px!important;max-height:none!important}'+B+' span,'+B+' span a{font-size:14px!important;line-height:20px!important}'
       +B+'>[data-ux="Block"]{display:flex!important;gap:10px!important;margin:0!important;padding:0!important}'
       +B+'>[data-ux="Block"]>a{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:0 12px!important;display:flex!important;align-items:center;justify-content:center}'
-      +'@media (min-width:768px){'+B+'{width:330px!important}}'
+      +'@media (min-width:768px){'+B+'{width:330px!important'+(/^\/(index\.html)?$/.test(location.pathname)?';right:auto!important;left:24px!important':'')+'}}'
       +'@media (max-width:767px){html.oe-cookie-wait '+B+'{visibility:hidden!important}}';
     document.head.appendChild(cs);
     var show=function(){H.classList.remove('oe-cookie-wait');window.removeEventListener('scroll',onS);setTimeout(cookie,50)},onS=function(){if(window.pageYOffset>40)show()};
