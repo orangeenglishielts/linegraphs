@@ -269,6 +269,11 @@ def main():
             f'founder of <a href="{SITE}/">Orange English</a>.</p>\n' + "\n".join(lists))
     with open(os.path.join(tmp, "index.html"), "w", encoding="utf-8") as f:
         f.write(shell(title, desc, HOME, "../waitlist/logo-no-ielts.png", page, schema))
+    # Submitted to Bing Webmaster Tools so Bing can find the readable copies
+    urls = "\n".join(f"<url><loc>{E(HOME + s + '/' if s else HOME)}</loc></url>" for s in [""] + [m[1] for m in made])
+    with open(os.path.join(tmp, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f"{urls}\n</urlset>\n")
     shutil.rmtree(OUT, ignore_errors=True)
     os.replace(tmp, OUT)
     print(f"Built {len(made)} guides, {len(failed)} failed")
