@@ -189,6 +189,22 @@
       }
     }catch(e){}
   }
+  /* Smaller cookie banner (1 Jan 2027). On phones it waits for the first scroll, so it doesn't cover the
+     main button on arrival. Nothing is switched on until someone clicks Accept, whether or not they have seen it. */
+  try{
+    var H=document.documentElement,B='[data-aid="FOOTER_COOKIE_BANNER_RENDERED"]';
+    var cs=document.createElement('style');cs.id='oe-cookie-css';
+    cs.textContent=B+'{padding:12px 16px!important;min-height:0!important}'+B+'>[data-aid="FOOTER_COOKIE_TITLE_RENDERED"]{display:none!important}'
+      +B+'>[data-aid="FOOTER_COOKIE_MESSAGE_RENDERED"]{margin:0 0 10px!important;padding:0!important;font-size:14px!important;line-height:20px!important;max-height:none!important}'+B+' span,'+B+' span a{font-size:14px!important;line-height:20px!important}'
+      +B+'>[data-ux="Block"]{display:flex!important;gap:10px!important;margin:0!important;padding:0!important}'
+      +B+'>[data-ux="Block"]>a{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:0 12px!important;display:flex!important;align-items:center;justify-content:center}'
+      +'@media (max-width:767px){html.oe-cookie-wait '+B+'{visibility:hidden!important}}';
+    document.head.appendChild(cs);
+    var show=function(){H.classList.remove('oe-cookie-wait');window.removeEventListener('scroll',onS);setTimeout(cookie,50)},onS=function(){if(window.pageYOffset>40)show()};
+    if(window.pageYOffset<=40){H.classList.add('oe-cookie-wait');window.addEventListener('scroll',onS,{passive:true});
+      /* A page too short to scroll shows it straight away. */
+      setTimeout(function(){if(H.scrollHeight<=window.innerHeight+80)show()},2500)}
+  }catch(e){}
   function cookie(){
     try{
       var b=document.querySelector('[data-aid="FOOTER_COOKIE_BANNER_RENDERED"]');
@@ -196,7 +212,8 @@
       var acc=b.querySelector('[data-aid="FOOTER_COOKIE_CLOSE_RENDERED"]'),dec=b.querySelector('[data-aid="FOOTER_COOKIE_DECLINE_RENDERED"]');
       if(acc&&dec&&acc.parentElement===dec.parentElement&&(dec.compareDocumentPosition(acc)&4))dec.parentElement.insertBefore(acc,dec);
       var m=b.querySelector('[data-aid="FOOTER_COOKIE_MESSAGE_RENDERED"] span');
-      if(m&&!m.querySelector('a')&&m.textContent.indexOf('privacy policy')>-1)m.innerHTML=m.innerHTML.replace('privacy policy','<a href="/privacy-policy" style="color:inherit;text-decoration:underline">privacy policy</a>');
+      if(m&&!b.getAttribute('data-oe-short')){b.setAttribute('data-oe-short','1');b.setAttribute('role','region');b.setAttribute('aria-label','Cookies');
+        m.innerHTML='Can I use analytics cookies to see how people use my site? <a href="/privacy-policy" style="color:inherit;text-decoration:underline">Privacy policy</a>'}
       var br=b.getBoundingClientRect(),vis=br.height>0&&br.top<window.innerHeight-5&&br.bottom>5&&getComputedStyle(b).display!=='none'&&getComputedStyle(b).visibility!=='hidden';
       var pb=vis?Math.ceil(br.height)+'px':'';
       if(document.body.style.paddingBottom!==pb)document.body.style.paddingBottom=pb;
