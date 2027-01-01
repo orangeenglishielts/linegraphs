@@ -76,12 +76,16 @@
   function write(v){var f=field();if(!f)return;picked=v;Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(f,v);f.dispatchEvent(new w.Event('input',{bubbles:true}));f.dispatchEvent(new w.Event('change',{bubbles:true}));
     [].forEach.call(d.querySelectorAll('#oe-course input'),function(r){r.checked=r.value===v})}
   function build(){var f=field();if(!f||d.getElementById('oe-course'))return;
-    var box=f.closest('[data-ux="InputFloatLabel"]')||f.parentElement,s=d.createElement('fieldset');s.id='oe-course';
+    var s=d.createElement('fieldset');s.id='oe-course';
     s.style.cssText='border:0;margin:0 0 8px;padding:0;text-align:left;font:400 16px/1.5 "DM Sans",Arial,sans-serif;color:#292929';
     s.innerHTML='<legend style="padding:0;margin:0 0 6px;font-weight:700">Which course would you like? *</legend>'+OPT.map(function(o){return '<label style="display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer"><input type="radio" name="oe-course" value="'+o+'" style="width:20px;height:20px;margin:0;accent-color:#B4501A">'+o+'</label>'}).join('');
     s.addEventListener('change',function(e){if(e.target.value)write(e.target.value)});
-    box.parentElement.insertBefore(s,box);box.style.display='none';
+    var l=f.nextElementSibling;f.parentElement.insertBefore(s,f);f.style.display='none';if(l&&l.tagName==='LABEL')l.style.display='none';
     if(f.value)picked=f.value;if(picked)write(picked)}
+  /* GoDaddy's own form messages come out in Dutch. */
+  var EN={'Vul dit vereiste veld in':'Please fill in this field','Voer alstublieft een geldig email adres in.':'Please enter a valid email address.'};
+  function english(){var fm=(field()||{}).form;if(!fm)return;var k=d.createTreeWalker(fm,4,null),x;while(x=k.nextNode()){var e=EN[x.nodeValue.trim()];if(e)x.nodeValue=e}}
+  new w.MutationObserver(english).observe(d.body,{childList:true,subtree:true,characterData:true});
   build();var n=0,t=setInterval(function(){build();if(++n>40)clearInterval(t)},500);
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-course]');if(!a)return;build();var f=field();if(!f)return;e.preventDefault();write(a.getAttribute('data-course'));
     var sec=f.closest('section')||f.closest('form')||f;w.scrollTo({top:sec.getBoundingClientRect().top+w.pageYOffset-16,behavior:'smooth'})});
