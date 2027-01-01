@@ -2756,7 +2756,35 @@ const SHARE={
  '4':{g:'rent',h:'Write one sentence comparing rents in the two cities (the graph below), using a multiple or a fraction, or describe how the gap changed.',start:'In [year], rent in … was … times as high as in …</i> or <i>The gap between … widened from … to …',stretch:'Make sure you compare like with like.'},
  '5':{g:'social',h:'Write the overview for the chapter challenge graph below in one or two sentences. Summarise the main patterns; save detailed figures for the body.',start:'Overall, …',stretch:'Include two main features.'},
  '6':{h:'Share your timing. How many minutes did you need to plan, write and check your full answer? Which part took longest?',start:'I planned for … minutes, wrote for … and checked for … . The hardest part was …',stretch:'Post your overview too and get a second opinion.'}};
+/* Reflect and revise (Jan 2027): students who open the book outside Thinkific have no Discussions, so they compare
+   their sentence with examples and revise it in the book. Every example is checked against the graph data. */
+const REFLECT={
+ '1':{ex:['Overall, time spent watching TV fell steadily, while time spent streaming video rose sharply.','Overall, streaming overtook TV as the more popular activity among 16- to 24-year-olds between 2008 and 2024.'],chk:['It gives the big picture, not one detail.','It describes the direction in words, without detailed figures.','It covers both lines.']},
+ '2':{ex:['Between 2020 and 2022, the average price of a cup of coffee rose sharply, from €2.10 to €3.00.','Between 2018 and 2020, the average price fell slightly, from €2.30 to €2.10.'],chk:['The verb is precise (not “went up” or “went down”).','The adverb matches the size of the change.','It gives both years and both prices.']},
+ '3':{ex:['Cycling rose to 34% of journeys by 2020, while car use fell to 37%.','Car use fell from 58% to 37%, whereas cycling rose by 22 percentage points.'],chk:['A linking word joins the two trends (while, whereas).','“To” gives the end point, “by” gives the size of the change, “from … to …” gives both.','The verbs are in the past simple.']},
+ '4':{ex:['In 2024, rent in Harbourton was twice as high as in Millbridge.','The gap between the two cities widened from €200 in 2012 to €700 in 2024.'],chk:['It compares like with like (rent with rent, “as in Millbridge”).','The multiple, fraction or gap matches the figures on the graph.','It says which year or period.']},
+ '5':{ex:['Overall, time spent on social media increased in all three age groups, and the youngest group spent the most time in every year.','Overall, social media use rose across the period, with the largest rise among 16- to 24-year-olds.'],chk:['It gives two main features.','It has no detailed figures.','It covers all three age groups.']},
+ '6':{ex:['A plan many students use: about 2 minutes to plan, 15 to write and 3 to check.'],exLab:'A timing to compare with',chk:['I planned before I started writing.','I left time to check my answer.','I know which part I want to speed up.'],rev:'Write one thing you will do differently next time.',revStart:'Next time, I will …'}};
+function reflectBox(box,n,c){const r=REFLECT[n],key='oe-share-'+n,rkey=key+'-rev';let saved='',rev='';try{saved=localStorage.getItem(key)||'';rev=localStorage.getItem(rkey)||''}catch(e){}
+  const word=n==='6'?'answer':'sentence';box.className='oe-share';
+  box.innerHTML=`<span class="lab">Reflect and revise</span><h3>${c.h}</h3>${c.g&&C.CHARTS[c.g]?`<div class="sh-graph">${chartBox(C.CHARTS[c.g]).replace(/id="([^"]+)-t"/g,'id="sh$1-t"').replace(/aria-labelledby="([^"]+)-t"/g,'aria-labelledby="sh$1-t"')}</div>`:''}<p class="start">Start with: <i>${c.start}</i></p><p class="stretch"><b>Stretch:</b> ${c.stretch}</p>
+  <label class="small" for="sh${n}" style="display:block;margin-bottom:4px">1. Write your ${word}</label><textarea id="sh${n}" placeholder="Type your ${word} here">${esc(saved)}</textarea>
+  <div class="row" style="margin-top:10px;align-items:center"><button type="button" class="btn sh-cmp">Compare with ${n==='6'?'the plan':'examples'}</button><span class="msg" aria-live="polite"></span></div>
+  <div class="sh-after" hidden><p class="small" style="margin:14px 0 4px"><b>2. ${r.exLab||'Two ways to say it'}</b></p>${r.ex.map(x=>`<p class="start" style="margin:0 0 6px"><i>${x}</i></p>`).join('')}
+  <p class="small" style="margin:12px 0 4px"><b>3. Check yours</b></p>${r.chk.map((x,i)=>`<label class="small" style="display:block;margin:0 0 4px"><input type="checkbox" data-ck="${i}"> ${x}</label>`).join('')}
+  <label class="small" for="sh${n}r" style="display:block;margin:12px 0 4px"><b>4. ${r.rev||'Now improve your '+word+'. Change at least one thing.'}</b></label><textarea id="sh${n}r" placeholder="${r.revStart||'Type your improved '+word+' here'}">${esc(rev)}</textarea>
+  <p class="small sh-done" aria-live="polite" style="margin:8px 0 0"></p></div>`;
+  try{enhanceCharts(box)}catch(e){}
+  const ta=box.querySelector('#sh'+n),tr=box.querySelector('#sh'+n+'r'),msg=box.querySelector('.msg'),after=box.querySelector('.sh-after'),done=box.querySelector('.sh-done');
+  const open=()=>{after.hidden=false;if(n!=='6'&&!tr.value)tr.value=ta.value};
+  ta.addEventListener('input',()=>{try{localStorage.setItem(key,ta.value)}catch(e){}});
+  tr.addEventListener('input',()=>{try{localStorage.setItem(rkey,tr.value)}catch(e){}done.textContent=tr.value.trim()&&tr.value.trim()!==ta.value.trim()?'Saved. Rewriting your own sentence is one of the fastest ways to improve.':''});
+  box.querySelector('.sh-cmp').onclick=()=>{if(!ta.value.trim()){msg.style.color='var(--orange-ink)';msg.textContent='Write your '+word+' first.';ta.focus();return}
+    msg.textContent='';open();try{ga('reflect_compare',{chapter:n})}catch(e){}};
+  if(saved&&rev)open();}
 function shareBox(box){const n=box.dataset.share,c=SHARE[n];if(!c)return;const key='oe-share-'+n;let saved='';try{saved=localStorage.getItem(key)||''}catch(e){}
+  let inTk=false;try{inTk=!!(window.OESync&&OESync.status&&OESync.status().thinkific)}catch(e){}
+  if(!inTk&&REFLECT[n]){reflectBox(box,n,c);return}
   box.className='oe-share';
   box.innerHTML=`<span class="lab">Share with the class</span><h3>${c.h}</h3>${c.g&&C.CHARTS[c.g]?`<div class="sh-graph">${chartBox(C.CHARTS[c.g]).replace(/id="([^"]+)-t"/g,'id="sh$1-t"').replace(/aria-labelledby="([^"]+)-t"/g,'aria-labelledby="sh$1-t"')}</div>`:''}<p class="start">Start with: <i>${c.start}</i></p><p class="stretch"><b>Stretch:</b> ${c.stretch}</p>
   <label class="small" for="sh${n}" style="display:block;margin-bottom:4px">Write it here first</label><textarea id="sh${n}" placeholder="Type your ${n==='6'?'answer':'sentence'} here">${esc(saved)}</textarea>
