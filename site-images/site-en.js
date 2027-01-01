@@ -63,7 +63,7 @@
       if(!b) return;
       if(!document.getElementById('oe-quick-css')){
         var s=document.createElement('style');s.id='oe-quick-css';
-        s.textContent='#oe-quick{position:absolute;left:0;right:0;top:100%;margin:16px 0 0;font:400 16px/1.5 "DM Sans",sans-serif;color:#4A4A4A}#oe-quick a{color:#B4501A;text-decoration:underline;padding:6px 0}#oe-quick .s{display:none}@media (max-width:1399px){#oe-quick{white-space:nowrap}#oe-quick .l{display:none}#oe-quick .s{display:inline}}@media (max-width:767px){#oe-quick{margin:8px 0 0;font-size:14px;line-height:20px;white-space:nowrap}#oe-quick .l{display:none}#oe-quick .s{display:inline}}';
+        s.textContent='#oe-quick{position:absolute;left:0;right:0;top:100%;margin:16px 0 0;font:400 16px/1.5 "DM Sans",sans-serif;color:#4A4A4A}#oe-quick a{color:#B4501A;text-decoration:underline;padding:6px 0}#oe-quick .s{display:none}@media (max-width:1439px){#oe-quick{white-space:nowrap;margin:6px 0 0;font-size:15px;line-height:22px}#oe-quick .l{display:none}#oe-quick .s{display:inline}}@media (max-width:767px){#oe-quick{margin:8px 0 0;font-size:14px;line-height:20px;white-space:nowrap}#oe-quick .l{display:none}#oe-quick .s{display:inline}}';
         document.head.appendChild(s);
       }
       var w='<a href="/ielts-writing-feedback">',k='<a href="/ielts-speaking-mock-test">',p=document.createElement('p');p.id='oe-quick';
