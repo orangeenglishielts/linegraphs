@@ -394,8 +394,10 @@ function mockBox(id){var b=d.createElement('aside');b.id=id;b.className='oe-cta'
 var FB='/ielts-writing-feedback';
 function fbBox(id,t2){var b=d.createElement('aside');b.id=id;b.className='oe-cta';b.innerHTML=t2?'<p class="k">Essay marking by a former IELTS examiner</p><p class="h">Want to know what band your essay would get?</p><p class="p">Send me your Task 2 essay. I\u2019ll correct every error, give you a predicted band for each criterion and record a video going through it with you. Back within 3 working days, $29.</p><a class="b" href="'+FB+'">Get your essay marked &rarr;</a>':'<p class="k">Task 1 marking by a former IELTS examiner</p><p class="h">Is your Task 1 answer good enough for a 7?</p><p class="p">Send me your Task 1 answer. I\u2019ll correct every error, give you a predicted band for each criterion and record a video going through it with you. Back within 3 working days, $18.</p><a class="b" href="'+FB+'">Get your Task 1 marked &rarr;</a>';b.querySelector('a').addEventListener('click',function(){ev('blog_feedback_click')});return b}
 function fbKind(topic,title){var t=topic+' '+title;if(/2027/.test(title))return 0;if(/speaking/.test(title)&&!/writing/.test(title))return 0;
+  /* Writing posts labelled Exam Strategy (1 Jan 2027) */
+  if(/ai checker or examiner|band 6 to 7|develop ideas|more academic in ielts|makes examiners wince/.test(title))return 2;
   if(/task 2\b|essay|opinion|discussion|advantages|problem.*solution/.test(t))return 2;
-  if(/task 1\b|pie chart|bar chart|bar graph|\bmaps?\b|table|process|diagram|combined|mixed chart/.test(t)&&/pie|bar|\bmaps?\b|table|process|diagram|combined|mixed/.test(title)&&!/line graph/.test(title))return 1;
+  if(/task 1\b|pie chart|bar chart|bar graph|\bmaps?\b|\btables?\b|process|diagram|combined|mixed chart/.test(t)&&/pie|bar|\bmaps?\b|\btables?\b|process|diagram|combined|mixed/.test(title)&&!/line graph/.test(title))return 1;
   if(/writing/.test(t)&&!/task 1\b|line graph/.test(t))return 2;return 0}
 function midOf(body,make){if(d.getElementById('oe-cta-mid'))return;
   var hs=[].slice.call(body.children).filter(function(e){return isHead(e)&&/^H2$|^H2/.test((e.tagName==='H2'?'H2':(e.firstElementChild&&e.firstElementChild.tagName)||''))});
