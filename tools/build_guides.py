@@ -19,6 +19,7 @@ GROUPS = [
     ("IELTS Writing Task 1", re.compile(r"task 1|line graph|bar chart|pie chart", re.I)),
     ("IELTS Writing Task 2", re.compile(r"task 2|essay|develop ideas|ielts arguments|uncountable nouns|more academic in ielts|examiners wince", re.I)),
     ("IELTS Speaking", re.compile(r"ielts.*speaking|speaking.*(ielts|test|score)|topics could come up", re.I)),
+    ("Other English exams", re.compile(r"oet vs toefl", re.I)),
 ]
 EXCLUDE = re.compile(r"english gym", re.I)
 UA = "Mozilla/5.0 (compatible; OrangeEnglishGuidesBuilder/1.0)"
