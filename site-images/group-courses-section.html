@@ -72,7 +72,7 @@
 (function(){try{
   var w=window.parent,d=w.document;if(w===window||/godaddy\.com/.test(w.location.hostname))return;
   var OPT=['IELTS Academic','Business English','Both'],picked='';
-  function field(){return [].filter.call(d.querySelectorAll('form input'),function(i){return /^IELTS Academic or Business English/.test(i.placeholder||i.getAttribute('aria-label')||'')})[0]}
+  function field(){return [].filter.call(d.querySelectorAll('form input'),function(i){return /^IELTS Academic or Business English/.test(i.getAttribute('data-aid')||i.placeholder||i.getAttribute('aria-label')||'')})[0]}
   function write(v){var f=field();if(!f)return;picked=v;Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(f,v);f.dispatchEvent(new w.Event('input',{bubbles:true}));f.dispatchEvent(new w.Event('change',{bubbles:true}));
     [].forEach.call(d.querySelectorAll('#oe-course input'),function(r){r.checked=r.value===v})}
   function build(){var f=field();if(!f||d.getElementById('oe-course'))return;
