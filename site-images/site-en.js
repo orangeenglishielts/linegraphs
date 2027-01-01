@@ -221,8 +221,37 @@
       if(document.body.style.paddingBottom!==pb)document.body.style.paddingBottom=pb;
     }catch(e){}
   }
-  fix();titles();alts();cookie();
+  /* Screen readers (1 Jan 2027). Nothing changes visually.
+     1. Social icons: GoDaddy reads them out in Dutch ("Sociale Facebook-link").
+     2. Logo: read out as "Orange English, undefined".
+     3. Headings that skip a level (H2 then H4) get the right level, and small labels above a heading (H6) stop counting as headings. */
+  function a11y(){
+    try{
+      var NET=['Facebook','Instagram','TikTok','YouTube','LinkedIn','Pinterest'],put=function(e,k,v){if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
+      [].forEach.call(document.querySelectorAll('[aria-label],[alt],[title]'),function(e){
+        ['aria-label','alt','title'].forEach(function(k){
+          var v=e.getAttribute(k);if(!v)return;
+          if(/,\s*undefined$/.test(v)){put(e,k,'Orange English home');return}
+          var m=/^Sociale (.+?)-link$/.exec(v)||(e.tagName==='A'&&NET.indexOf(v)>-1?[v,v]:null);
+          if(m)put(e,k,'Orange English '+(NL?'op ':'on ')+m[1]);
+        });
+      });
+      if(/^\/blog(\/|$)/.test(location.pathname)) return;
+      var st=[];
+      [].forEach.call(document.querySelectorAll('h1,h2,h3,h4,h5,h6'),function(h){
+        var n=+h.tagName.charAt(1);
+        if(h.closest('[data-aid="FOOTER_COOKIE_BANNER_RENDERED"]')) return;
+        if(n===6){put(h,'role','paragraph');if(h.hasAttribute('aria-level'))h.removeAttribute('aria-level');return}
+        while(st.length&&st[st.length-1][0]>=n) st.pop();
+        var want=n<=2?n:Math.min(n,(st.length?st[st.length-1][1]:1)+1);
+        st.push([n,want]);
+        if(want!==n||h.hasAttribute('aria-level')) put(h,'aria-level',String(want));
+        if(want!==n) put(h,'role','heading');
+      });
+    }catch(e){}
+  }
+  fix();titles();alts();cookie();a11y();
   var q=null;document.addEventListener('click',function(){setTimeout(cookie,400);setTimeout(cookie,1200)},true);setTimeout(cookie,1500);setTimeout(cookie,4000);
-  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();alts();cookie();},150); })
+  new MutationObserver(function(){ if(q) return; q=setTimeout(function(){q=null;fix();titles();alts();cookie();a11y();},150); })
     .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
