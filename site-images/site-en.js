@@ -214,7 +214,7 @@
       if(acc&&dec&&acc.parentElement===dec.parentElement&&(dec.compareDocumentPosition(acc)&4))dec.parentElement.insertBefore(acc,dec);
       var m=b.querySelector('[data-aid="FOOTER_COOKIE_MESSAGE_RENDERED"] span');
       if(m&&!b.getAttribute('data-oe-short')){b.setAttribute('data-oe-short','1');b.setAttribute('role','region');b.setAttribute('aria-label','Cookies');
-        m.innerHTML='Can I use cookies to see how people use my site and whether my ads work? <a href="/privacy-policy" style="color:inherit;text-decoration:underline">Privacy policy</a>'}
+        m.innerHTML='Can I use cookies to measure visits and ads? <a href="/privacy-policy" style="color:inherit;text-decoration:underline">Privacy policy</a>'}
       var br=b.getBoundingClientRect(),vis=br.height>0&&br.top<window.innerHeight-5&&br.bottom>5&&getComputedStyle(b).display!=='none'&&getComputedStyle(b).visibility!=='hidden';
       var pb=vis?Math.ceil(br.height)+'px':'';
       if(document.body.style.paddingBottom!==pb)document.body.style.paddingBottom=pb;
